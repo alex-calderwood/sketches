@@ -143,6 +143,19 @@ end
 GOOD_ENDINGS = ('.', ';', ',', ':', '!', '?', '-', '—', '–', '…',
                 '"', '\u201d', "'", '\u2019')
 
+# Clip tags (anywhere in a clip; removed from the text):
+#   #nopunct     -> no punctuation added to this clip
+#   #punct:X     -> end the clip with X instead (e.g. #punct:… or #punct:?!),
+#                   added even when it already ends in punctuation
+# Added punctuation sits between \x10 ... \x11 so it can take the
+# punctuation_palette color.
+NOPUNCT_TAG = re.compile(r'[ \t]*#nopunct\b', re.I)
+PUNCT_TAG = re.compile(r'[ \t]*#punct:(\S+)', re.I)
+
+
+def added(mark):
+    return '\x10%s\x11' % mark
+
 # ---------------------------------------------------------------- cleaning
 
 
@@ -160,17 +173,20 @@ def strip_markdown(chunk):
     s = re.sub(r'\[([^\]]+)\]\((?:\\.|"[^"]*"|[^()])*\)', r'\1', s)
     # bare urls go away
     s = re.sub(r'https?://\S+', '', s)
-    # emphasis / strikethrough markers drop, text stays
+    # strikethrough markers drop, text stays; *italic* / **bold** become
+    # sentinel chars so they survive latex_escape (expanded in emph_tex)
     s = re.sub(r'~~(.+?)~~', r'\1', s, flags=re.S)
-    s = re.sub(r'\*\*(.+?)\*\*', r'\1', s, flags=re.S)
-    s = re.sub(r'\*([^*\n]+)\*', r'\1', s)
-    s = re.sub(r'(?<![\w\\])_([^_\n]+)_(?!\w)', r'\1', s)
+    s = re.sub(r'\*\*(.+?)\*\*', '\x02\\1\x03', s, flags=re.S)
+    s = re.sub(r'\*([^*\n]+)\*', '\x0e\\1\x0f', s)
+    s = re.sub(r'(?<![\w\\])_([^_\n]+)_(?!\w)', '\x0e\\1\x0f', s)
     # heading / blockquote / list furniture at line starts
     s = re.sub(r'^\s*#{1,6}\s*', '', s, flags=re.M)
     s = re.sub(r'^\s*>\s?', '', s, flags=re.M)
     s = re.sub(r'^\s*[-*+]\s+', '', s, flags=re.M)
-    # compact to one line
-    s = re.sub(r'\s+', ' ', s).strip()
+    # compact whitespace, but keep single newlines: they become forced
+    # line breaks in the PDF (blank lines still split phrases upstream)
+    s = re.sub(r'[ \t]+', ' ', s)
+    s = re.sub(r' *\n *', '\n', s).strip()
     # straight quotes -> curly (LaTeX sets a straight " as a right quote)
     s = re.sub(r'(^|[\s(\[{\u2013\u2014-])"', '\\1\u201c', s)
     s = s.replace('"', '\u201d')
@@ -185,7 +201,9 @@ def is_noise(s):
 
 
 def punctuate(s):
-    return s if s.endswith(GOOD_ENDINGS) else s + '.'
+    # ignore trailing emphasis sentinels when judging the ending
+    return (s if s.rstrip('\x02\x03\x0e\x0f').endswith(GOOD_ENDINGS)
+            else s + added('.'))
 
 
 def latex_escape(s):
@@ -195,6 +213,16 @@ def latex_escape(s):
                     ('~', r'\textasciitilde{}'), ('^', r'\textasciicircum{}')):
         s = s.replace(ch, rep)
     return s.replace('\x00', r'\textbackslash{}')
+
+
+def emph_tex(s):
+    """Expand the emphasis sentinels placed by strip_markdown into LaTeX.
+
+    Call on latex_escape()d text headed into the document."""
+    for ch, rep in (('\x02', r'\textbf{'), ('\x03', '}'),
+                    ('\x0e', r'\textit{'), ('\x0f', '}')):
+        s = s.replace(ch, rep)
+    return s
 
 # ---------------------------------------------------------------- chapters
 
@@ -230,13 +258,37 @@ def parse_chapter(path, section_name, add_punct):
         source = text
     phrases = []
     for chunk in re.split(r'\n\s*\n', source):
+        custom = [m.group(1) for m in PUNCT_TAG.finditer(chunk)]
+        chunk = PUNCT_TAG.sub('', chunk)
+        chunk, exempt = NOPUNCT_TAG.subn('', chunk)
+        # a tag alone on its line shouldn't leave an empty line behind
+        chunk = re.sub(r'\n[ \t]*(?=\n)', '', chunk).strip()
         s = strip_markdown(chunk)
         if is_noise(s):
             continue
-        if add_punct:
+        if custom:
+            s += added(custom[-1])
+        elif add_punct and not exempt:
             s = punctuate(s)
         phrases.append(s)
     return extract_title(text, path), phrases
+
+
+def parse_prose(path):
+    """Return (name, [paragraphs]) for a plain-prose file like the preface.
+
+    The body is the `# Body` section if there is one, otherwise everything
+    outside a `# Title` section. Blank lines separate paragraphs; nothing
+    is colored or punctuated."""
+    text = path.read_text(encoding='utf-8')
+    body = extract_section(text, 'Body')
+    if body is None:
+        body = re.sub(r'^#\s*Title\s*$.*?(?=^#(?!#)|\Z)', '', text,
+                      flags=re.M | re.S | re.I)
+    paras = [s for s in (strip_markdown(c)
+                         for c in re.split(r'\n\s*\n', body))
+             if not is_noise(s)]
+    return extract_title(text, path), paras
 
 # ---------------------------------------------------------------- settings
 
@@ -299,10 +351,24 @@ def needs_lua(chapters):
     return False
 
 
-def colored(phrases, pid, ncolors):
-    return ' '.join('\\textcolor{p%dc%d}{%s}' % (pid, i % ncolors,
-                                                 latex_escape(p))
-                    for i, p in enumerate(phrases))
+def colored(phrases, pid, ncolors, cid=None, npunct=0):
+    """Phrases cycle palette p{pid}; added punctuation cycles pu{cid}
+    (or keeps its phrase's color when the chapter has no punctuation color)."""
+    count = [0]
+
+    def punct(m):
+        if not npunct:
+            return m.group(1)
+        c = count[0] % npunct
+        count[0] += 1
+        return '\\textcolor{pu%dc%d}{%s}' % (cid, c, m.group(1))
+
+    out = []
+    for i, p in enumerate(phrases):
+        tex = re.sub('\x10(.*?)\x11', punct, emph_tex(latex_escape(p)))
+        out.append('\\textcolor{p%dc%d}{%s}'
+                   % (pid, i % ncolors, tex.replace('\n', '\\newline ')))
+    return ' '.join(out)
 
 
 def lines_on_page(textheight_pt, baseline_pt, extra_top_pt=0.0):
@@ -360,12 +426,15 @@ def build_tex(cfg, chapters, totals=None):
     palette_ids = {}
     color_defs = []
     for ch in chapters:
-        key = tuple(ch['palette'])
+        key = tuple(ch.get('palette') or ())
         if key not in palette_ids:
             pid = len(palette_ids)
             palette_ids[key] = pid
             color_defs += ['\\definecolor{p%dc%d}{HTML}{%s}' % (pid, i, h)
                            for i, h in enumerate(key)]
+    for idx, ch in enumerate(chapters):
+        color_defs += ['\\definecolor{pu%dc%d}{HTML}{%s}' % (idx, i, h)
+                       for i, h in enumerate(ch.get('punct') or [])]
     colors = '\n'.join(color_defs)
 
     font = ('\\setmainfont{%s}' % latex_escape(cfg['font'])
@@ -375,10 +444,25 @@ def build_tex(cfg, chapters, totals=None):
 
     parts = []
     for idx, ch in enumerate(chapters):
+        if ch.get('prose') is not None:
+            # plain prose (the preface): real paragraphs, ink color
+            esc_name = emph_tex(latex_escape(ch['name']))
+            body = '\n\n'.join(emph_tex(latex_escape(p))
+                               .replace('\n', '\\newline ')
+                               for p in ch['prose'])
+            parts.append(r'''\clearpage
+\renewcommand{\currentchapter}{%s}
+\thispagestyle{plain}
+\begin{center}{\Large\scshape %s}\end{center}
+\vspace{1.5em}
+\noindent %s
+''' % (esc_name, esc_name, body))
+            continue
         pid = palette_ids[tuple(ch['palette'])]
         ncolors = len(ch['palette'])
-        esc_name = latex_escape(ch['name'])
-        body = colored(ch['phrases'], pid, ncolors)
+        esc_name = emph_tex(latex_escape(ch['name']))
+        body = colored(ch['phrases'], pid, ncolors,
+                       idx, len(ch.get('punct') or []))
         render = ch.get('render') or {}
         frm_s, to_s = render.get('from') or {}, render.get('to') or {}
 
@@ -434,7 +518,8 @@ def build_tex(cfg, chapters, totals=None):
                                    th_pt, pace, geo_top)
         planned[idx] = total
         print('  %s: %d pages (%d spreads)%s'
-              % (ch['name'], total, (total + 1) // 2,
+              % (re.sub(r'[\x02\x03\x0e\x0f]', '', ch['name']),
+                 total, (total + 1) // 2,
                  '' if totals and totals[idx] else ' (estimate)'))
 
         # parshape: one (indent, width) pair per line; the chapter's text
@@ -627,6 +712,28 @@ def main():
             spec = palettes[spec]
         return [hex_color(c) for c in spec]
 
+    # color for added punctuation, keyed by the chapter's palette name,
+    # falling back to "default"; with neither it keeps the phrase's color
+    punct_palettes = (cfg.get('punctuation_palette')
+                      or cfg.get('punctuation_palettes') or {})
+    if isinstance(punct_palettes, list):   # "- name: [...]" list form
+        punct_palettes = {k: v for item in punct_palettes
+                          if isinstance(item, dict) for k, v in item.items()}
+
+    def resolve_punct(palette_spec):
+        if palette_spec is None and isinstance(cfg.get('palette'), str):
+            palette_spec = cfg['palette']
+        spec = None
+        if isinstance(palette_spec, str):
+            spec = punct_palettes.get(palette_spec)
+        if spec is None:
+            spec = punct_palettes.get('default')
+        if spec is None:
+            return None
+        if isinstance(spec, str):
+            spec = [spec]
+        return [hex_color(c) for c in spec]
+
     # named render modes
     renders = {}
     for item in cfg.get('renders') or []:
@@ -657,6 +764,17 @@ def main():
     add_punct = bool(cfg.get('punctuate', True)) and not args.no_punct
 
     chapters = []
+    # optional preface: plain paragraphs before the first chapter
+    preface = cfg.get('preface')
+    if preface:
+        pfile = (preface if isinstance(preface, str)
+                 else as_settings(preface).get('file'))
+        path = args.config.parent / Path(str(pfile)).expanduser()
+        if not path.is_file():
+            sys.exit('preface not found: %s' % path)
+        name, paras = parse_prose(path)
+        chapters.append({'name': name, 'prose': paras})
+        print('preface: %s  (%d paragraphs)' % (name, len(paras)))
     for entry in entries:
         path = (args.config.parent / Path(str(entry['file'])).expanduser())
         if not path.is_file():
@@ -674,7 +792,8 @@ def main():
             render = renders[entry['render']]
         pal = resolve_palette(entry.get('palette'), path.name)
         chapters.append({'name': name, 'phrases': phrases,
-                         'palette': pal, 'render': render})
+                         'palette': pal, 'render': render,
+                         'punct': resolve_punct(entry.get('palette'))})
         print('chapter: %s  (%d phrases, %d colors%s)'
               % (name, len(phrases), len(pal),
                  ', render: %s' % entry['render'] if entry.get('render') else ''))
@@ -698,8 +817,8 @@ def main():
     # actual) because plan and actual push in opposite directions -- a
     # longer plan stays wide longer, so the text takes fewer pages, and
     # vice versa -- which makes a naive update oscillate.
-    interpolated = [bool(ch['render'] and (ch['render']['from']
-                                           or ch['render']['to']))
+    interpolated = [bool(ch.get('render') and (ch['render']['from']
+                                               or ch['render']['to']))
                     for ch in chapters]
     engine_only = 'lualatex' if needs_lua(chapters) else None
     if engine_only:

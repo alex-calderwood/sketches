@@ -7,6 +7,8 @@ author: Alex Calderwood       # optional, shown under the title
 
 section: Clips                # which H1 heading of each chapter to pull phrases from
 punctuate: true               # add a period to phrases that don't end in punctuation
+                              # clip tags: #nopunct = add nothing to this clip
+                              #            #punct:X = end it with X instead (e.g. #punct:… #punct:?!)
 
 line_spacing: 1.05           # 1.0 = single spaced
 fill: 1.0                    # interpolation pacing: >1 reaches the "to" settings before the chapter's end, <1 stretches past it
@@ -30,7 +32,6 @@ palettes:                      # phrase colors, cycled in order
     - "#290085"
     - "#B20029"
     - "#2E1140"
-
   third:
     - '#534f00'
     - '#803a00'
@@ -40,6 +41,12 @@ palettes:                      # phrase colors, cycled in order
     - '#004f00'
     - '#003a00'
     - '#009209'
+
+punctuation_palette:          # color of added punctuation (periods, #punct:X), keyed by the
+  default:                     # chapter's palette name; chapters with no match use "default"
+    - "#000000"
+  first: 
+    - "#132740"
 
 renders: 
   - name: normal
@@ -76,7 +83,9 @@ renders:
           - top:   0.6in
           - outer: 1.5in
           - inner: 1.5in
-  
+
+preface: data/Preface.md       # optional; plain paragraphs (no clips/colors), printed before chapter 1
+
 chapters:
   - file: data/Omne Vivum ex Ovo (Cosmic Egg).md
     palette: third
@@ -87,4 +96,7 @@ chapters:
   - file: data/physics wikipedia story.md
     palette: first
     render: lowering
+  - file: data/the insane.md
+    palette: third
+    render: expanding_columns
  

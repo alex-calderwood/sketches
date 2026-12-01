@@ -42,3 +42,27 @@ Several guitar builders have used torrefaction to obtain more dimensionally stab
 The biological resistance against some (not all) micro-organisms and insects is improved.
 
 Thermally modified wood is not just an academic topic these days.
+
+One of the shortcomings of string theory is that the full theory does not have a satisfactory definition in all circumstances.
+
+consider a multidimensional object such as a garden hose. If the hose is viewed from a sufficient distance, it appears to have only one dimension, its length. However, as one approaches the hose, one discovers that it contains a second dimension, its circumference. Thus, an ant crawling on the surface of the hose would move in two dimensions.
+
+One can imagine a stack of hyperbolic disks where each disk represents the state of the universe at a given time
+
+the standard Big Bang model does not explain why the universe appears to be the same in all directions, why it appears flat on very large distance scales, or why certain hypothesized particles such as [magnetic monopoles](https://en.wikipedia.org/wiki/Magnetic_monopoles "Magnetic monopoles") are not observed in experiments
+
+The [anthropic principle](https://en.wikipedia.org/wiki/Anthropic_principle "Anthropic principle") is the idea that some of the numbers appearing in the laws of physics are not fixed by any fundamental principle but must be compatible with the evolution of intelligent life
+
+observations indicate a small value of the cosmological constant only because humans happen to live in a universe that has allowed intelligent life, and hence observers, to exist
+
+Some special cases of quintessence are [phantom dark energy](https://en.wikipedia.org/wiki/Phantom_dark_energy)
+
+If this type of energy were to exist, it would cause a [Big Rip](https://en.wikipedia.org/wiki/Big_Rip "Big Rip")[](https://en.wikipedia.org/wiki/Quintessence_\(physics\)#cite_note-Antoniou2016-17)
+
+The word αἰθήρ (_aithḗr_) in [Homeric Greek](https://en.wikipedia.org/wiki/Homeric_Greek "Homeric Greek") means "pure, fresh air" or "clear sky"
+
+According to ancient and [medieval science](https://en.wikipedia.org/wiki/History_of_science_in_the_Middle_Ages "History of science in the Middle Ages"), **aether** ([/ˈiːθər/](https://en.wikipedia.org/wiki/Help:IPA/English "Help:IPA/English"); alternative spellings include _æther_, _aither_, and _ether_), also known as the **fifth element** or **quintessence**, is the material that fills the region of the [universe](https://en.wikipedia.org/wiki/Universe "Universe") beyond the [terrestrial sphere](https://en.wikipedia.org/wiki/Sublunary_sphere "Sublunary sphere").[](https://en.wikipedia.org/wiki/Aether_\(classical_element\)#cite_note-Lloyd-1)
+
+A process given for the creation of quintessence is [distillation](https://en.wikipedia.org/wiki/Distillation "Distillation") of alcohol seven times.
+
+Einstein stated that he does not believe that idea of motion can be applied to the aether.

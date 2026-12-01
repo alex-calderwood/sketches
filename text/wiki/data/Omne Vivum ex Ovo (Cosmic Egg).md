@@ -15,11 +15,9 @@ Cosmic Egg
 
 Typically, there is an [egg](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Egg "Egg") which, upon "hatching", either gives rise to the [universe](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Universe "Universe") itself or gives rise to a primordial being
 
-"not the non-existent existed, nor did the existent exist then"
-
-a creator, plunges to the seabed through a [primordial ocean](https://en.wikipedia.org/wiki/Cosmic_ocean "Cosmic ocean") to bring up sand or mud which develops into a terrestrial world
-
 the unaging [Chronos](https://en.wikipedia.org/wiki/Chronos "Chronos") produced [Aether](https://en.wikipedia.org/wiki/Aether_\(mythology\) "Aether (mythology)") and Chaos and made a silvery egg in divine Aether
+
+"not the non-existent existed, nor did the existent exist then"
 
 a creature began to grow inside, until at some point it broke open to produce a human that was both male and female (i.e. androgynous) named Phanetas.
 
@@ -27,11 +25,12 @@ When Phanetas appeared, a light shone forth that resulted in "substance, prudenc
 
 Creation by the splitting or ordering of a primordial unity such as the cracking of a [cosmic egg](https://en.wikipedia.org/wiki/World_egg "World egg")
 
-From the yolk, the upper portion,
-Now became the sun's bright lustre;
-From the white, the upper portion,
-Rose the moon
+*From the yolk, the upper portion,*
+*Now became the sun's bright lustre;*
+*From the white, the upper portion,*
+*Rose the moon*
 
+a creator, plunges to the seabed through a [primordial ocean](https://en.wikipedia.org/wiki/Cosmic_ocean "Cosmic ocean") to bring up sand or mud which develops into a terrestrial world
 
 Ginnungagap is the primordial, magical void
 
@@ -174,11 +173,6 @@ a plane is conceived as a subtle state, level, or region of reality, each plane 
 
  This interpenetration of planes culminates in the universe itself as a physical structured, dynamic and evolutive expression emanated through a series of steadily denser stages
 
-
-The [ancient Egyptians](https://en.wikipedia.org/wiki/Ancient_Egypt "Ancient Egypt") accepted multiple creation myths as valid
-
-the early-Pythagorean philosopher [Philolaus](https://en.wikipedia.org/wiki/Philolaus "Philolaus") believed that limited and unlimited things were the components of the cosmos, and these had existed ever since.
-
 He is depicted as having unblinking bulging eyes, long talons, and yellow tusks that protruded past his lips.
 
 the distinction between the _akousmatikoi_ ("those who listen"), who are conventionally regarded as more concerned with religious, and ritual elements, and associated with the oral tradition, and the _mathematikoi_ ("those who learn")
@@ -222,6 +216,10 @@ These systems are known as _heartbeat_ stars because of the characteristic sha
 Different cultures and countries adopted their own constellations, some of which lasted into the early 20th century
 
 Topics include Yggdrasil, an immense and central sacred tree along with the [nine worlds](https://en.wikipedia.org/wiki/Nine_worlds "Nine worlds"), including [Asgard](https://en.wikipedia.org/wiki/Asgard "Asgard"), [Jötunheimr](https://en.wikipedia.org/wiki/J%C3%B6tunheimr "Jötunheimr") and [Midgard](https://en.wikipedia.org/wiki/Midgard "Midgard") to name a few.
+
+The [ancient Egyptians](https://en.wikipedia.org/wiki/Ancient_Egypt "Ancient Egypt") accepted multiple creation myths as valid
+
+the early-Pythagorean philosopher [Philolaus](https://en.wikipedia.org/wiki/Philolaus "Philolaus") believed that limited and unlimited things were the components of the cosmos, and these had existed ever since.
 
 
 ![[Screenshot 2026-11-30 at 8.13.29 PM.png]]

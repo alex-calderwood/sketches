@@ -1,0 +1,1400 @@
+--- logprob -101.397 ---
+  r         
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateser 
+marinatesers
+
+--- logprob -102.342 ---
+  r         
+ er         
+ ere        
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadeses 
+serenadesest
+
+--- logprob -103.889 ---
+  r         
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeser 
+marinadesers
+
+--- logprob -104.243 ---
+ a          
+ma          
+mar         
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateser 
+marinatesers
+
+--- logprob -104.290 ---
+  r         
+ er         
+ser         
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadeses 
+serenadesest
+
+--- logprob -104.299 ---
+  r         
+  re        
+ ere        
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadeses 
+serenadesest
+
+--- logprob -104.372 ---
+  r         
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeser 
+marinadesers
+
+--- logprob -104.527 ---
+  r         
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateser 
+marinatesers
+
+--- logprob -104.990 ---
+ a          
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateser 
+marinatesers
+
+--- logprob -105.078 ---
+   n        
+  an        
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverser 
+transversers
+
+--- logprob -105.364 ---
+  r         
+ er         
+ ere        
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadeser 
+serenadesers
+
+--- logprob -105.506 ---
+s           
+se          
+ser         
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadeses 
+serenadesest
+
+--- logprob -105.620 ---
+ a          
+ma          
+mar         
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeser 
+marinadesers
+
+--- logprob -105.755 ---
+  a         
+  an        
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverser 
+transversers
+
+--- logprob -105.970 ---
+ a          
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeser 
+marinadesers
+
+--- logprob -106.037 ---
+ a          
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeser 
+marinadesers
+
+--- logprob -106.114 ---
+  r         
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinatesed 
+marinateseds
+
+--- logprob -106.268 ---
+   n        
+  in        
+ win        
+ wink       
+twink       
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -106.570 ---
+   n        
+  an        
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverses 
+transversese
+
+--- logprob -106.651 ---
+  r         
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeses 
+marinadesest
+
+--- logprob -106.758 ---
+  r         
+ er         
+ser         
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadeser 
+serenadesers
+
+--- logprob -106.867 ---
+  r         
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeses 
+marinadesest
+
+--- logprob -106.883 ---
+  a         
+  an        
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverses 
+transversese
+
+--- logprob -106.993 ---
+  r         
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateses 
+marinatesest
+
+--- logprob -107.125 ---
+ a          
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateser 
+marinatesers
+
+--- logprob -107.140 ---
+   n        
+  an        
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transversed 
+transverseds
+
+--- logprob -107.391 ---
+ a          
+ma          
+mar         
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeses 
+marinadesest
+
+--- logprob -107.484 ---
+   n        
+  an        
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverses 
+transversest
+
+--- logprob -107.547 ---
+ a          
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeses 
+marinadesest
+
+--- logprob -107.798 ---
+  r         
+  ri        
+ ari        
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateser 
+marinatesers
+
+--- logprob -107.814 ---
+  a         
+  an        
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transversed 
+transverseds
+
+--- logprob -107.819 ---
+ a          
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeses 
+marinadesest
+
+--- logprob -107.820 ---
+   n        
+  in        
+ win        
+ wink       
+ winkl      
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -107.896 ---
+  r         
+  re        
+ ere        
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadeser 
+serenadesers
+
+--- logprob -107.904 ---
+   n        
+  an        
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverses 
+transversesy
+
+--- logprob -107.934 ---
+  a         
+  an        
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverses 
+transversest
+
+--- logprob -107.959 ---
+  r         
+  ri        
+ ari        
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeser 
+marinadesers
+
+--- logprob -108.079 ---
+   n        
+  in        
+  ink       
+ wink       
+ winkl      
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -108.289 ---
+  a         
+  an        
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverses 
+transversesy
+
+--- logprob -108.369 ---
+  i         
+  in        
+ win        
+ wink       
+ winkl      
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -108.530 ---
+   i        
+  ri        
+ ari        
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeser 
+marinadesers
+
+--- logprob -108.820 ---
+   i        
+  ri        
+ ari        
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateser 
+marinatesers
+
+--- logprob -108.840 ---
+ a          
+ma          
+mar         
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinatesed 
+marinateseds
+
+--- logprob -108.866 ---
+s           
+se          
+ser         
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadeser 
+serenadesers
+
+--- logprob -108.927 ---
+  r         
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinatesed 
+marinateseds
+
+--- logprob -109.017 ---
+ a          
+ma          
+mar         
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateses 
+marinatesest
+
+--- logprob -109.090 ---
+  i         
+  in        
+ win        
+ wink       
+twink       
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -109.246 ---
+  r         
+ er         
+ ere        
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadesed 
+serenadeseds
+
+--- logprob -109.447 ---
+  r         
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadesed 
+marinadeseds
+
+--- logprob -109.592 ---
+  s         
+ as         
+ ass        
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafrased 
+sassafraseds
+
+--- logprob -109.595 ---
+ a          
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinatesed 
+marinateseds
+
+--- logprob -109.659 ---
+  r         
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateses 
+marinatesest
+
+--- logprob -109.700 ---
+ a          
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateses 
+marinatesest
+
+--- logprob -110.005 ---
+  i         
+  in        
+  ink       
+ wink       
+ winkl      
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -110.011 ---
+  r         
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadesed 
+marinadeseds
+
+--- logprob -110.083 ---
+   n        
+  in        
+  ink       
+ wink       
+twink       
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -110.400 ---
+ a          
+ as         
+ ass        
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafrased 
+sassafraseds
+
+--- logprob -110.486 ---
+   n        
+  in        
+ win        
+ wink       
+ winkl      
+ winkle     
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -110.557 ---
+   s        
+  ss        
+ ass        
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafrased 
+sassafraseds
+
+--- logprob -110.557 ---
+   s        
+  ss        
+ ass        
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafrased 
+sassafraseds
+
+--- logprob -110.622 ---
+   i        
+  ri        
+ ari        
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeses 
+marinadesest
+
+--- logprob -110.700 ---
+  r         
+ or         
+tor         
+torr        
+torre       
+torren      
+torrent     
+torrents    
+torrentse   
+torrentses  
+torrentsest 
+torrentsests
+
+--- logprob -110.804 ---
+  r         
+  re        
+ ere        
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadesed 
+serenadeseds
+
+--- logprob -110.821 ---
+  r         
+  ri        
+ ari        
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadeses 
+marinadesest
+
+--- logprob -110.828 ---
+    s       
+   ns       
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverser 
+transversers
+
+--- logprob -110.977 ---
+ a          
+ as         
+sas         
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafrased 
+sassafraseds
+
+--- logprob -111.166 ---
+  s         
+ as         
+sas         
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafrased 
+sassafraseds
+
+--- logprob -111.170 ---
+ a          
+ma          
+mar         
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadesed 
+marinadeseds
+
+--- logprob -111.295 ---
+ a          
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinateses 
+marinatesest
+
+--- logprob -111.324 ---
+ a          
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinatesed 
+marinateseds
+
+--- logprob -111.404 ---
+   n        
+  in        
+  ing       
+ hing       
+shing       
+shingl      
+shingle     
+shingles    
+shinglese   
+shingleses  
+shinglesest 
+shinglesests
+
+--- logprob -111.427 ---
+  i         
+  in        
+  ing       
+ hing       
+shing       
+shingl      
+shingle     
+shingles    
+shinglese   
+shingleses  
+shinglesest 
+shinglesests
+
+--- logprob -111.455 ---
+  s         
+ as         
+ ass        
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafraser 
+sassafrasers
+
+--- logprob -111.500 ---
+  r         
+ ar         
+mar         
+mari        
+maria       
+marian      
+mariana     
+marianas    
+marianase   
+marianases  
+marianasest 
+marianasests
+
+--- logprob -111.507 ---
+   n        
+  in        
+ win        
+ wink       
+ winkl      
+ winkle     
+ winkles    
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -111.576 ---
+ a          
+ ar         
+mar         
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadesed 
+marinadeseds
+
+--- logprob -111.610 ---
+ a          
+ ar         
+ ari        
+mari        
+marin       
+marina      
+marinad     
+marinade    
+marinades   
+marinadese  
+marinadesed 
+marinadeseds
+
+--- logprob -111.825 ---
+  r         
+ er         
+ser         
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadesed 
+serenadeseds
+
+--- logprob -111.987 ---
+        n   
+       in   
+       ing  
+       inge 
+       inger
+      iinger
+     iiinger
+    iiiinger
+   viiiinger
+  xviiiinger
+ xxviiiinger
+xxxviiiinger
+
+--- logprob -111.995 ---
+   n        
+   ns       
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverser 
+transversers
+
+--- logprob -112.015 ---
+  s         
+ as         
+ ass        
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafrases 
+sassafrasese
+
+--- logprob -112.050 ---
+ r          
+ ra         
+ ran        
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverser 
+transversers
+
+--- logprob -112.125 ---
+  i         
+  in        
+ win        
+ wink       
+ winkl      
+ winkle     
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -112.158 ---
+ a          
+ as         
+ ass        
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafraser 
+sassafrasers
+
+--- logprob -112.210 ---
+    s       
+   ns       
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transverses 
+transversese
+
+--- logprob -112.310 ---
+  i         
+  in        
+ win        
+ wink       
+ winkl      
+ winkle     
+ winkles    
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -112.350 ---
+  r         
+  ri        
+ ari        
+mari        
+marin       
+marina      
+marinat     
+marinate    
+marinates   
+marinatese  
+marinatesed 
+marinateseds
+
+--- logprob -112.372 ---
+    s       
+   ns       
+  ans       
+ rans       
+trans       
+transv      
+transve     
+transver    
+transvers   
+transverse  
+transversed 
+transverseds
+
+--- logprob -112.479 ---
+   s        
+  ss        
+ ass        
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafraser 
+sassafrasers
+
+--- logprob -112.479 ---
+   s        
+  ss        
+ ass        
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafraser 
+sassafrasers
+
+--- logprob -112.581 ---
+s           
+se          
+ser         
+sere        
+seren       
+serena      
+serenad     
+serenade    
+serenades   
+serenadese  
+serenadesed 
+serenadeseds
+
+--- logprob -112.708 ---
+ a          
+ as         
+ ass        
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafrases 
+sassafrasese
+
+--- logprob -112.792 ---
+   n        
+  in        
+  ink       
+ wink       
+ winkl      
+ winkle     
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -112.858 ---
+ a          
+ as         
+sas         
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafraser 
+sassafrasers
+
+--- logprob -113.009 ---
+ r          
+tr          
+tre         
+trea        
+treat       
+treati      
+treatis     
+treatise    
+treatises   
+treatisese  
+treatiseser 
+treatisesers
+
+--- logprob -113.029 ---
+ a          
+ma          
+mar         
+mari        
+maria       
+marian      
+mariana     
+marianas    
+marianase   
+marianases  
+marianasest 
+marianasests
+
+--- logprob -113.053 ---
+  s         
+ as         
+sas         
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafraser 
+sassafrasers
+
+--- logprob -113.148 ---
+  s         
+ as         
+ ass        
+sass        
+sassa       
+sassaf      
+sassafr     
+sassafra    
+sassafras   
+sassafrase  
+sassafrases 
+sassafrasest
+
+--- logprob -113.200 ---
+  i         
+ wi         
+ win        
+ wink       
+twink       
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -113.204 ---
+   t        
+  lt        
+ alt        
+walt        
+waltz       
+waltze      
+waltzer     
+waltzers    
+waltzerse   
+waltzerses  
+waltzersest 
+waltzersests
+

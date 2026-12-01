@@ -1,0 +1,1400 @@
+--- logprob -3.339 ---
+  n         
+ an         
+ ann        
+wann        
+wanna       
+wannab      
+wannabe     
+wannabes    
+wannabese   
+wannabeses  
+wannabesest 
+wannabesests
+
+--- logprob -3.357 ---
+        r   
+        ri  
+       eri  
+       erin 
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.357 ---
+         i  
+        ri  
+       eri  
+       erin 
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.365 ---
+        r   
+        ri  
+        rin 
+       erin 
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.369 ---
+  a         
+  an        
+ gan        
+ugan        
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.372 ---
+ a          
+ an         
+ ann        
+wann        
+wanna       
+wannab      
+wannabe     
+wannabes    
+wannabese   
+wannabeses  
+wannabesest 
+wannabesests
+
+--- logprob -3.378 ---
+   n        
+  an        
+ gan        
+ugan        
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.379 ---
+         i  
+        ri  
+        rin 
+       erin 
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.391 ---
+ a          
+wa          
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabes    
+wannabese   
+wannabeses  
+wannabesest 
+wannabesests
+
+--- logprob -3.395 ---
+ g          
+ ga         
+ gan        
+ugan        
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.396 ---
+   n        
+  an        
+ gan        
+ gand       
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.404 ---
+  n         
+ an         
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabes    
+wannabese   
+wannabeses  
+wannabesest 
+wannabesests
+
+--- logprob -3.409 ---
+  a         
+  an        
+ gan        
+ gand       
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.417 ---
+ a          
+ an         
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabes    
+wannabese   
+wannabeses  
+wannabesest 
+wannabesests
+
+--- logprob -3.421 ---
+  a         
+ ga         
+ gan        
+ugan        
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.430 ---
+   t        
+  lt        
+ alt        
+walt        
+waltz       
+waltze      
+waltzer     
+waltzers    
+waltzerse   
+waltzerses  
+waltzersest 
+waltzersests
+
+--- logprob -3.433 ---
+   n        
+   nd       
+  and       
+ gand       
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.434 ---
+   n        
+  an        
+  and       
+ gand       
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.441 ---
+        r   
+       er   
+       eri  
+       erin 
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.461 ---
+ g          
+ ga         
+ gan        
+ gand       
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.481 ---
+    d       
+   nd       
+  and       
+ gand       
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.482 ---
+  a         
+  an        
+  and       
+ gand       
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.483 ---
+  a         
+ ga         
+ gan        
+ gand       
+ugand       
+uganda      
+ugandan     
+ugandans    
+ugandanse   
+ugandanses  
+ugandansest 
+ugandansests
+
+--- logprob -3.485 ---
+  n         
+ an         
+ ann        
+ anna       
+wanna       
+wannab      
+wannabe     
+wannabes    
+wannabese   
+wannabeses  
+wannabesest 
+wannabesests
+
+--- logprob -3.491 ---
+        r   
+        ri  
+        rin 
+        ring
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.529 ---
+         i  
+        ri  
+        rin 
+        ring
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.535 ---
+        r   
+        re  
+        res 
+       eres 
+       erest
+      ierest
+     iierest
+    iiierest
+   viiierest
+  xviiierest
+ xxviiierest
+xxxviiierest
+
+--- logprob -3.558 ---
+  n         
+ an         
+ ann        
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeser 
+wannabeesers
+
+--- logprob -3.564 ---
+ a          
+wa          
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeser 
+wannabeesers
+
+--- logprob -3.565 ---
+ a          
+ an         
+ ann        
+ anna       
+wanna       
+wannab      
+wannabe     
+wannabes    
+wannabese   
+wannabeses  
+wannabesest 
+wannabesests
+
+--- logprob -3.580 ---
+         t  
+         te 
+         ter
+        ster
+       ester
+      iester
+     iiester
+    iiiester
+   viiiester
+  xviiiester
+ xxviiiester
+xxxviiiester
+
+--- logprob -3.586 ---
+  n         
+ an         
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeser 
+wannabeesers
+
+--- logprob -3.586 ---
+          n 
+         in 
+        rin 
+       erin 
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.587 ---
+           r
+          er
+         ter
+        ster
+       ester
+      iester
+     iiester
+    iiiester
+   viiiester
+  xviiiester
+ xxviiiester
+xxxviiiester
+
+--- logprob -3.588 ---
+   a        
+   ai       
+   ais      
+  rais      
+ prais      
+uprais      
+upraise     
+upraises    
+upraisese   
+upraiseses  
+upraisesest 
+upraisesests
+
+--- logprob -3.592 ---
+ a          
+ an         
+ ann        
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeser 
+wannabeesers
+
+--- logprob -3.608 ---
+          n 
+         in 
+         ing
+        ring
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.612 ---
+ a          
+ an         
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeser 
+wannabeesers
+
+--- logprob -3.614 ---
+        r   
+        re  
+        res 
+        rest
+       erest
+      ierest
+     iierest
+    iiierest
+   viiierest
+  xviiierest
+ xxviiierest
+xxxviiierest
+
+--- logprob -3.617 ---
+         i  
+         in 
+         ing
+        ring
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.617 ---
+         i  
+         in 
+        rin 
+       erin 
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.620 ---
+ r          
+ ri         
+ rif        
+ rifl       
+ rifle      
+ rifler     
+ riflers    
+ riflerse   
+ riflerses  
+ riflersest 
+triflersest 
+triflersests
+
+--- logprob -3.639 ---
+        r   
+        re  
+       ere  
+       eres 
+       erest
+      ierest
+     iierest
+    iiierest
+   viiierest
+  xviiierest
+ xxviiierest
+xxxviiierest
+
+--- logprob -3.650 ---
+    i       
+   ai       
+   ais      
+  rais      
+ prais      
+uprais      
+upraise     
+upraises    
+upraisese   
+upraiseses  
+upraisesest 
+upraisesests
+
+--- logprob -3.664 ---
+   n        
+  in        
+ win        
+ wink       
+twink       
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -3.668 ---
+          n 
+         in 
+        rin 
+        ring
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.672 ---
+  n         
+ an         
+ ann        
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeesed 
+wannabeeseds
+
+--- logprob -3.673 ---
+  n         
+ an         
+ ann        
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeses 
+wannabeesest
+
+--- logprob -3.673 ---
+ a          
+wa          
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeesed 
+wannabeeseds
+
+--- logprob -3.677 ---
+ a          
+wa          
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeses 
+wannabeesest
+
+--- logprob -3.678 ---
+         t  
+        st  
+       est  
+       este 
+       ester
+      iester
+     iiester
+    iiiester
+   viiiester
+  xviiiester
+ xxviiiester
+xxxviiiester
+
+--- logprob -3.680 ---
+         t  
+        st  
+        ste 
+        ster
+       ester
+      iester
+     iiester
+    iiiester
+   viiiester
+  xviiiester
+ xxviiiester
+xxxviiiester
+
+--- logprob -3.686 ---
+           t
+          st
+         est
+        dest
+       edest
+      iedest
+     iiedest
+    iiiedest
+   viiiedest
+  xviiiedest
+ xxviiiedest
+xxxviiiedest
+
+--- logprob -3.692 ---
+  n         
+ an         
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeses 
+wannabeesest
+
+--- logprob -3.692 ---
+        s   
+        st  
+        ste 
+        ster
+       ester
+      iester
+     iiester
+    iiiester
+   viiiester
+  xviiiester
+ xxviiiester
+xxxviiiester
+
+--- logprob -3.695 ---
+  i         
+ ri         
+ rif        
+ rifl       
+ rifle      
+ rifler     
+ riflers    
+ riflerse   
+ riflerses  
+ riflersest 
+triflersest 
+triflersests
+
+--- logprob -3.696 ---
+  n         
+ an         
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeesed 
+wannabeeseds
+
+--- logprob -3.696 ---
+         t  
+         te 
+        ste 
+        ster
+       ester
+      iester
+     iiester
+    iiiester
+   viiiester
+  xviiiester
+ xxviiiester
+xxxviiiester
+
+--- logprob -3.700 ---
+        r   
+       er   
+       ere  
+       eres 
+       erest
+      ierest
+     iierest
+    iiierest
+   viiierest
+  xviiierest
+ xxviiierest
+xxxviiierest
+
+--- logprob -3.701 ---
+        s   
+       es   
+       est  
+       este 
+       ester
+      iester
+     iiester
+    iiiester
+   viiiester
+  xviiiester
+ xxviiiester
+xxxviiiester
+
+--- logprob -3.704 ---
+ r          
+ ri         
+ rif        
+ rifl       
+ rifle      
+ rifler     
+ riflers    
+ riflerse   
+ riflerses  
+ riflersest 
+ riflersests
+triflersests
+
+--- logprob -3.706 ---
+ a          
+ an         
+ ann        
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeses 
+wannabeesest
+
+--- logprob -3.707 ---
+         i  
+         in 
+        rin 
+        ring
+       ering
+      iering
+     iiering
+    iiiering
+   viiiering
+  xviiiering
+ xxviiiering
+xxxviiiering
+
+--- logprob -3.707 ---
+ a          
+ an         
+ ann        
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeesed 
+wannabeeseds
+
+--- logprob -3.708 ---
+   a        
+   ai       
+  rai       
+  rais      
+ prais      
+uprais      
+upraise     
+upraises    
+upraisese   
+upraiseses  
+upraisesest 
+upraisesests
+
+--- logprob -3.716 ---
+          s 
+         es 
+        res 
+       eres 
+       erest
+      ierest
+     iierest
+    iiierest
+   viiierest
+  xviiierest
+ xxviiierest
+xxxviiierest
+
+--- logprob -3.718 ---
+   n        
+  in        
+ win        
+ wink       
+ winkl      
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -3.721 ---
+ a          
+ an         
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeses 
+wannabeesest
+
+--- logprob -3.721 ---
+  n         
+ an         
+ ann        
+ anna       
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeser 
+wannabeesers
+
+--- logprob -3.723 ---
+ a          
+ an         
+wan         
+wann        
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeesed 
+wannabeeseds
+
+--- logprob -3.724 ---
+   a        
+   ai       
+  rai       
+ prai       
+ prais      
+uprais      
+upraise     
+upraises    
+upraisese   
+upraiseses  
+upraisesest 
+upraisesests
+
+--- logprob -3.726 ---
+ i          
+ im         
+tim         
+timb        
+timbr       
+timbre      
+timbrel     
+timbrels    
+timbrelse   
+timbrelses  
+timbrelsest 
+timbrelsests
+
+--- logprob -3.727 ---
+   n        
+  in        
+  ink       
+ wink       
+ winkl      
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -3.737 ---
+  i         
+  in        
+ win        
+ wink       
+ winkl      
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -3.746 ---
+   a        
+   ai       
+  rai       
+ prai       
+uprai       
+uprais      
+upraise     
+upraises    
+upraisese   
+upraiseses  
+upraisesest 
+upraisesests
+
+--- logprob -3.748 ---
+    i       
+   ai       
+  rai       
+  rais      
+ prais      
+uprais      
+upraise     
+upraises    
+upraisese   
+upraiseses  
+upraisesest 
+upraisesests
+
+--- logprob -3.754 ---
+          s 
+          st
+         est
+        dest
+       edest
+      iedest
+     iiedest
+    iiiedest
+   viiiedest
+  xviiiedest
+ xxviiiedest
+xxxviiiedest
+
+--- logprob -3.755 ---
+    i       
+   ai       
+  rai       
+ prai       
+ prais      
+uprais      
+upraise     
+upraises    
+upraisese   
+upraiseses  
+upraisesest 
+upraisesests
+
+--- logprob -3.761 ---
+ h          
+ he         
+ hee        
+whee        
+wheed       
+wheedl      
+wheedle     
+wheedles    
+wheedlese   
+wheedleses  
+wheedlesest 
+wheedlesests
+
+--- logprob -3.762 ---
+  i         
+  in        
+ win        
+ wink       
+twink       
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -3.765 ---
+         t  
+         te 
+        ste 
+       este 
+       ester
+      iester
+     iiester
+    iiiester
+   viiiester
+  xviiiester
+ xxviiiester
+xxxviiiester
+
+--- logprob -3.766 ---
+ r          
+ ri         
+ rif        
+ rifl       
+ rifle      
+ rifler     
+ riflers    
+ riflerse   
+triflerse   
+triflerses  
+triflersest 
+triflersests
+
+--- logprob -3.773 ---
+ i          
+ti          
+tim         
+timb        
+timbr       
+timbre      
+timbrel     
+timbrels    
+timbrelse   
+timbrelses  
+timbrelsest 
+timbrelsests
+
+--- logprob -3.775 ---
+          s 
+          st
+         est
+        rest
+       erest
+      ierest
+     iierest
+    iiierest
+   viiierest
+  xviiierest
+ xxviiierest
+xxxviiierest
+
+--- logprob -3.781 ---
+  i         
+ ri         
+ rif        
+ rifl       
+ rifle      
+ rifler     
+ riflers    
+ riflerse   
+ riflerses  
+ riflersest 
+ riflersests
+triflersests
+
+--- logprob -3.781 ---
+           t
+          st
+         est
+        rest
+       erest
+      ierest
+     iierest
+    iiierest
+   viiierest
+  xviiierest
+ xxviiierest
+xxxviiierest
+
+--- logprob -3.782 ---
+        s   
+        st  
+       est  
+       este 
+       ester
+      iester
+     iiester
+    iiiester
+   viiiester
+  xviiiester
+ xxviiiester
+xxxviiiester
+
+--- logprob -3.792 ---
+    i       
+   ai       
+  rai       
+ prai       
+uprai       
+uprais      
+upraise     
+upraises    
+upraisese   
+upraiseses  
+upraisesest 
+upraisesests
+
+--- logprob -3.793 ---
+  i         
+  in        
+  ink       
+ wink       
+ winkl      
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -3.793 ---
+ h          
+ he         
+whe         
+whee        
+wheed       
+wheedl      
+wheedle     
+wheedles    
+wheedlese   
+wheedleses  
+wheedlesest 
+wheedlesests
+
+--- logprob -3.796 ---
+   n        
+  in        
+  ink       
+ wink       
+twink       
+twinkl      
+twinkle     
+twinkles    
+twinklese   
+twinkleses  
+twinklesest 
+twinklesests
+
+--- logprob -3.798 ---
+          s 
+         es 
+        res 
+        rest
+       erest
+      ierest
+     iierest
+    iiierest
+   viiierest
+  xviiierest
+ xxviiierest
+xxxviiierest
+
+--- logprob -3.807 ---
+ a          
+ an         
+ ann        
+ anna       
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeser 
+wannabeesers
+
+--- logprob -3.816 ---
+  i         
+ ri         
+ rif        
+ rifl       
+ rifle      
+ rifler     
+ riflers    
+ riflerse   
+triflerse   
+triflerses  
+triflersest 
+triflersests
+
+--- logprob -3.819 ---
+  n         
+ an         
+ ann        
+ anna       
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeeses 
+wannabeesest
+
+--- logprob -3.823 ---
+  n         
+ an         
+ ann        
+ anna       
+wanna       
+wannab      
+wannabe     
+wannabee    
+wannabees   
+wannabeese  
+wannabeesed 
+wannabeeseds
+
+--- logprob -3.824 ---
+ r          
+ ri         
+ rif        
+ rifl       
+ rifle      
+ rifler     
+ riflers    
+ riflerse   
+ riflerses  
+triflerses  
+triflersest 
+triflersests
+
+--- logprob -3.829 ---
+t           
+ti          
+tim         
+timb        
+timbr       
+timbre      
+timbrel     
+timbrels    
+timbrelse   
+timbrelses  
+timbrelsest 
+timbrelsests
+
+--- logprob -3.840 ---
+ a          
+ al         
+ alt        
+walt        
+waltz       
+waltze      
+waltzer     
+waltzers    
+waltzerse   
+waltzerses  
+waltzersest 
+waltzersests
+
+--- logprob -3.857 ---
+         t  
+        st  
+        ste 
+       este 
+       ester
+      iester
+     iiester
+    iiiester
+   viiiester
+  xviiiester
+ xxviiiester
+xxxviiiester
+

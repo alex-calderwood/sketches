@@ -1,0 +1,2 @@
+# No dependencies — zot.py is stdlib-only (urllib + json).
+# Python 3.6+ is all you need.

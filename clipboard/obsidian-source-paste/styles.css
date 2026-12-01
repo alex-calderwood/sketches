@@ -1,0 +1,33 @@
+/* Strip the callout box from [!source] callouts so the citation renders
+   as a bare, muted, collapsible line — Notion-toggle style. */
+
+.callout[data-callout="source"] {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0.25em 0 0 0;
+  mix-blend-mode: normal;
+}
+
+.callout[data-callout="source"] .callout-title {
+  padding: 0;
+  gap: 0.25em;
+  color: var(--text-faint);
+  font-size: var(--font-smaller);
+  font-weight: var(--font-normal);
+}
+
+/* Unknown callout types fall back to the pencil icon — drop it. */
+.callout[data-callout="source"] .callout-icon {
+  display: none;
+}
+
+.callout[data-callout="source"] .callout-title-inner {
+  font-weight: var(--font-normal);
+}
+
+.callout[data-callout="source"] .callout-content {
+  padding: 0 0 0 1.25em;
+  font-size: var(--font-smaller);
+}

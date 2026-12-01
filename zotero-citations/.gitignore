@@ -1,0 +1,5 @@
+# never commit secrets
+.env
+.zotero_key
+*.pyc
+__pycache__/

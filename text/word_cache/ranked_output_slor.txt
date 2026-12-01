@@ -1,0 +1,1372 @@
+--- slor 8.921 ---
+ n          
+ nc         
+enc         
+encl        
+enclo       
+enclos      
+enclose     
+encloses    
+enclosese   
+encloseses  
+enclosesest 
+enclosesests
+
+--- slor 8.916 ---
+  c         
+ ec         
+dec         
+dece        
+decea       
+deceas      
+decease     
+deceases    
+deceasese   
+deceaseses  
+deceasesest 
+deceasesests
+
+--- slor 8.912 ---
+ n          
+en          
+enc         
+encl        
+enclo       
+enclos      
+enclose     
+encloses    
+enclosese   
+encloseses  
+enclosesest 
+enclosesests
+
+--- slor 8.874 ---
+t           
+te          
+ter         
+terr        
+terra       
+terrac      
+terrace     
+terraces    
+terracese   
+terraceses  
+terracesest 
+terracesests
+
+--- slor 8.772 ---
+  c         
+ nc         
+enc         
+encl        
+enclo       
+enclos      
+enclose     
+encloses    
+enclosese   
+encloseses  
+enclosesest 
+enclosesests
+
+--- slor 8.724 ---
+  r         
+ er         
+ter         
+terr        
+terra       
+terrac      
+terrace     
+terraces    
+terracese   
+terraceses  
+terracesest 
+terracesests
+
+--- slor 8.706 ---
+  c         
+ ec         
+ ece        
+dece        
+decea       
+deceas      
+decease     
+deceases    
+deceasese   
+deceaseses  
+deceasesest 
+deceasesests
+
+--- slor 8.683 ---
+t          
+te         
+ter        
+terr       
+terra      
+terrac     
+terrace    
+terraces   
+terracese  
+terraceser 
+terracesers
+
+--- slor 8.667 ---
+ r          
+gr          
+gre         
+grea        
+greas       
+grease      
+greaser     
+greasers    
+greaserse   
+greaserses  
+greasersest 
+greasersests
+
+--- slor 8.656 ---
+t          
+te         
+ter        
+terr       
+terra      
+terrac     
+terrace    
+terraces   
+terracese  
+terraceses 
+terracesest
+
+--- slor 8.639 ---
+g           
+gr          
+gre         
+grea        
+greas       
+grease      
+greaser     
+greasers    
+greaserse   
+greaserses  
+greasersest 
+greasersests
+
+--- slor 8.578 ---
+t          
+te         
+ter        
+terr       
+terra      
+terrac     
+terrace    
+terraces   
+terracese  
+terracesed 
+terraceseds
+
+--- slor 8.578 ---
+  r        
+ er        
+ter        
+terr       
+terra      
+terrac     
+terrace    
+terraces   
+terracese  
+terraceser 
+terracesers
+
+--- slor 8.564 ---
+d           
+de          
+dec         
+dece        
+decea       
+deceas      
+decease     
+deceases    
+deceasese   
+deceaseses  
+deceasesest 
+deceasesests
+
+--- slor 8.523 ---
+  r         
+ er         
+ err        
+terr        
+terra       
+terrac      
+terrace     
+terraces    
+terracese   
+terraceses  
+terracesest 
+terracesests
+
+--- slor 8.479 ---
+  r        
+ er        
+ter        
+terr       
+terra      
+terrac     
+terrace    
+terraces   
+terracese  
+terraceses 
+terracesest
+
+--- slor 8.468 ---
+ o         
+so         
+som        
+soma       
+somal      
+somali     
+somalia    
+somalian   
+somaliane  
+somalianed 
+somalianeds
+
+--- slor 8.457 ---
+   n        
+  an        
+ ran        
+fran        
+franc       
+franco      
+francoi     
+francois    
+francoise   
+francoises  
+francoisest 
+francoisests
+
+--- slor 8.448 ---
+s          
+so         
+som        
+soma       
+somal      
+somali     
+somalia    
+somalian   
+somaliane  
+somalianed 
+somalianeds
+
+--- slor 8.440 ---
+ r          
+ re         
+gre         
+grea        
+greas       
+grease      
+greaser     
+greasers    
+greaserse   
+greaserses  
+greasersest 
+greasersests
+
+--- slor 8.408 ---
+  r         
+ er         
+mer         
+merc        
+merce       
+merced      
+mercede     
+mercedes    
+mercedese   
+mercedeses  
+mercedesest 
+mercedesests
+
+--- slor 8.404 ---
+ o         
+ om        
+som        
+soma       
+somal      
+somali     
+somalia    
+somalian   
+somaliane  
+somalianed 
+somalianeds
+
+--- slor 8.397 ---
+  r        
+ er        
+ter        
+terr       
+terra      
+terrac     
+terrace    
+terraces   
+terracese  
+terracesed 
+terraceseds
+
+--- slor 8.378 ---
+c           
+cu          
+cub         
+cubi        
+cubic       
+cubicl      
+cubicle     
+cubicles    
+cubiclese   
+cubicleses  
+cubiclesest 
+cubiclesests
+
+--- slor 8.363 ---
+ h          
+ he         
+ hem        
+chem        
+chemi       
+chemis      
+chemise     
+chemises    
+chemisese   
+chemiseses  
+chemisesest 
+chemisesests
+
+--- slor 8.356 ---
+ r          
+ ra         
+ ran        
+fran        
+franc       
+franco      
+francoi     
+francois    
+francoise   
+francoises  
+francoisest 
+francoisests
+
+--- slor 8.355 ---
+  r        
+ er        
+ err       
+terr       
+terra      
+terrac     
+terrace    
+terraces   
+terracese  
+terraceser 
+terracesers
+
+--- slor 8.339 ---
+g           
+gl          
+glo         
+glot        
+glott       
+glotti      
+glottis     
+glottise    
+glottises   
+glottisese  
+glottisesed 
+glottiseseds
+
+--- slor 8.333 ---
+g           
+gl          
+glo         
+glot        
+glott       
+glotti      
+glottis     
+glottise    
+glottises   
+glottisese  
+glottiseses 
+glottisesest
+
+--- slor 8.321 ---
+g           
+gl          
+glo         
+glot        
+glott       
+glotti      
+glottis     
+glottise    
+glottises   
+glottisese  
+glottiseser 
+glottisesers
+
+--- slor 8.320 ---
+  a         
+ ra         
+ ran        
+fran        
+franc       
+franco      
+francoi     
+francois    
+francoise   
+francoises  
+francoisest 
+francoisests
+
+--- slor 8.312 ---
+ h          
+ he         
+che         
+chem        
+chemi       
+chemis      
+chemise     
+chemises    
+chemisese   
+chemiseses  
+chemisesest 
+chemisesests
+
+--- slor 8.310 ---
+ a          
+ma          
+maj         
+majo        
+major       
+majore      
+majoret     
+majorett    
+majorette   
+majorettes  
+majorettese 
+majoretteses
+
+--- slor 8.303 ---
+ h          
+ch          
+che         
+chem        
+chemi       
+chemis      
+chemise     
+chemises    
+chemisese   
+chemiseses  
+chemisesest 
+chemisesests
+
+--- slor 8.298 ---
+ a          
+ma          
+maj         
+majo        
+major       
+majore      
+majoret     
+majorett    
+majorette   
+majorettes  
+majorettese 
+majorettesed
+
+--- slor 8.294 ---
+ o         
+so         
+som        
+soma       
+somal      
+somali     
+somalia    
+somalian   
+somaliane  
+somalianer 
+somalianers
+
+--- slor 8.278 ---
+ a          
+ma          
+maj         
+majo        
+major       
+majore      
+majoret     
+majorett    
+majorette   
+majorettes  
+majorettese 
+majoretteser
+
+--- slor 8.278 ---
+  a         
+  an        
+ ran        
+fran        
+franc       
+franco      
+francoi     
+francois    
+francoise   
+francoises  
+francoisest 
+francoisests
+
+--- slor 8.272 ---
+   u       
+  du       
+  duc      
+ educ      
+ educe     
+seduce     
+seduces    
+seducese   
+seduceses  
+seducesest 
+seducesests
+
+--- slor 8.268 ---
+s          
+so         
+som        
+soma       
+somal      
+somali     
+somalia    
+somalian   
+somaliane  
+somalianer 
+somalianers
+
+--- slor 8.263 ---
+  o         
+ lo         
+glo         
+glot        
+glott       
+glotti      
+glottis     
+glottise    
+glottises   
+glottisese  
+glottiseses 
+glottisesest
+
+--- slor 8.259 ---
+ a         
+ta         
+tam        
+tama       
+tamal      
+tamale     
+tamales    
+tamalese   
+tamaleses  
+tamalesest 
+tamalesests
+
+--- slor 8.248 ---
+ u          
+cu          
+cub         
+cubi        
+cubic       
+cubicl      
+cubicle     
+cubicles    
+cubiclese   
+cubicleses  
+cubiclesest 
+cubiclesests
+
+--- slor 8.248 ---
+  o         
+ lo         
+glo         
+glot        
+glott       
+glotti      
+glottis     
+glottise    
+glottises   
+glottisese  
+glottisesed 
+glottiseseds
+
+--- slor 8.246 ---
+   r        
+  rr        
+ err        
+terr        
+terra       
+terrac      
+terrace     
+terraces    
+terracese   
+terraceses  
+terracesest 
+terracesests
+
+--- slor 8.246 ---
+   r        
+  rr        
+ err        
+terr        
+terra       
+terrac      
+terrace     
+terraces    
+terracese   
+terraceses  
+terracesest 
+terracesests
+
+--- slor 8.245 ---
+ o         
+ om        
+som        
+soma       
+somal      
+somali     
+somalia    
+somalian   
+somaliane  
+somalianer 
+somalianers
+
+--- slor 8.239 ---
+t          
+ta         
+tam        
+tama       
+tamal      
+tamale     
+tamales    
+tamalese   
+tamaleses  
+tamalesest 
+tamalesests
+
+--- slor 8.237 ---
+  r        
+ er        
+ err       
+terr       
+terra      
+terrac     
+terrace    
+terraces   
+terracese  
+terraceses 
+terracesest
+
+--- slor 8.232 ---
+  o         
+ lo         
+glo         
+glot        
+glott       
+glotti      
+glottis     
+glottise    
+glottises   
+glottisese  
+glottiseser 
+glottisesers
+
+--- slor 8.219 ---
+c           
+ch          
+che         
+chem        
+chemi       
+chemis      
+chemise     
+chemises    
+chemisese   
+chemiseses  
+chemisesest 
+chemisesests
+
+--- slor 8.217 ---
+ a          
+ma          
+maj         
+majo        
+major       
+majore      
+majoret     
+majorett    
+majorette   
+majorettes  
+majorettest 
+majorettests
+
+--- slor 8.197 ---
+  s         
+  sp        
+ esp        
+desp        
+despi       
+despis      
+despise     
+despises    
+despisese   
+despiseses  
+despisesest 
+despisesests
+
+--- slor 8.192 ---
+   u       
+  du       
+  duc      
+ educ      
+ educe     
+ educes    
+seduces    
+seducese   
+seduceses  
+seducesest 
+seducesests
+
+--- slor 8.185 ---
+  d        
+  du       
+  duc      
+ educ      
+ educe     
+ educes    
+seduces    
+seducese   
+seduceses  
+seducesest 
+seducesests
+
+--- slor 8.181 ---
+  r         
+ ir         
+cir         
+circ        
+circu       
+circum      
+circumc     
+circumci    
+circumcis   
+circumcise  
+circumciser 
+circumcisers
+
+--- slor 8.179 ---
+  r        
+ er        
+ err       
+terr       
+terra      
+terrac     
+terrace    
+terraces   
+terracese  
+terracesed 
+terraceseds
+
+--- slor 8.178 ---
+  d        
+  du       
+  duc      
+ educ      
+ educe     
+seduce     
+seduces    
+seducese   
+seduceses  
+seducesest 
+seducesests
+
+--- slor 8.177 ---
+r           
+re          
+rev         
+reve        
+rever       
+revere      
+reveren     
+reverend    
+reverends   
+reverendse  
+reverendser 
+reverendsers
+
+--- slor 8.175 ---
+t           
+te          
+ter         
+terr        
+terri       
+terrie      
+terrier     
+terriers    
+terrierse   
+terrierses  
+terriersest 
+terriersests
+
+--- slor 8.166 ---
+  b         
+ ub         
+cub         
+cubi        
+cubic       
+cubicl      
+cubicle     
+cubicles    
+cubiclese   
+cubicleses  
+cubiclesest 
+cubiclesests
+
+--- slor 8.163 ---
+   h       
+  ph       
+ eph       
+zeph       
+zephy      
+zephyr     
+zephyrs    
+zephyrse   
+zephyrses  
+zephyrsest 
+zephyrsests
+
+--- slor 8.156 ---
+  s         
+ es         
+ esp        
+desp        
+despi       
+despis      
+despise     
+despises    
+despisese   
+despiseses  
+despisesest 
+despisesests
+
+--- slor 8.155 ---
+   n        
+   ns       
+  ans       
+ rans       
+trans       
+transe      
+transep     
+transept    
+transepts   
+transeptse  
+transeptser 
+transeptsers
+
+--- slor 8.149 ---
+t           
+te          
+ter         
+terr        
+terra       
+terrac      
+terraco     
+terracot    
+terracott   
+terracotta  
+terracottae 
+terracottaed
+
+--- slor 8.141 ---
+ a         
+va         
+val        
+vali       
+valis      
+valise     
+valises    
+valisese   
+valiseses  
+valisesest 
+valisesests
+
+--- slor 8.138 ---
+    s       
+   ns       
+  ans       
+ rans       
+trans       
+transe      
+transep     
+transept    
+transepts   
+transeptse  
+transeptser 
+transeptsers
+
+--- slor 8.137 ---
+  d         
+ ad         
+ ade        
+ aden       
+caden       
+cadenc      
+cadence     
+cadences    
+cadencese   
+cadenceses  
+cadencesest 
+cadencesests
+
+--- slor 8.133 ---
+ u          
+ ub         
+cub         
+cubi        
+cubic       
+cubicl      
+cubicle     
+cubicles    
+cubiclese   
+cubicleses  
+cubiclesest 
+cubiclesests
+
+--- slor 8.131 ---
+   r       
+  rr       
+ err       
+terr       
+terra      
+terrac     
+terrace    
+terraces   
+terracese  
+terraceser 
+terracesers
+
+--- slor 8.131 ---
+   r       
+  rr       
+ err       
+terr       
+terra      
+terrac     
+terrace    
+terraces   
+terracese  
+terraceser 
+terracesers
+
+--- slor 8.130 ---
+  u         
+ lu         
+blu         
+blue        
+bluen       
+blueno      
+bluenos     
+bluenose    
+bluenoses   
+bluenosese  
+bluenosesed 
+bluenoseseds
+
+--- slor 8.125 ---
+   n        
+  an        
+  ans       
+ rans       
+trans       
+transe      
+transep     
+transept    
+transepts   
+transeptse  
+transeptser 
+transeptsers
+
+--- slor 8.124 ---
+t          
+te         
+ter        
+terr       
+terra      
+terrac     
+terrace    
+terraced   
+terracedd  
+terracedde 
+terracedded
+
+--- slor 8.119 ---
+  u         
+ lu         
+blu         
+blue        
+bluen       
+blueno      
+bluenos     
+bluenose    
+bluenoses   
+bluenosese  
+bluenoseser 
+bluenosesers
+
+--- slor 8.111 ---
+ i          
+ ir         
+cir         
+circ        
+circu       
+circum      
+circumc     
+circumci    
+circumcis   
+circumcise  
+circumciser 
+circumcisers
+
+--- slor 8.107 ---
+  a         
+  an        
+  ans       
+ rans       
+trans       
+transe      
+transep     
+transept    
+transepts   
+transeptse  
+transeptser 
+transeptsers
+
+--- slor 8.080 ---
+b           
+bl          
+blu         
+blue        
+bluen       
+blueno      
+bluenos     
+bluenose    
+bluenoses   
+bluenosese  
+bluenosesed 
+bluenoseseds
+
+--- slor 8.079 ---
+  r         
+ er         
+ter         
+terr        
+terri       
+terrie      
+terrier     
+terriers    
+terrierse   
+terrierses  
+terriersest 
+terriersests
+
+--- slor 8.077 ---
+  i         
+ wi         
+ wiz        
+swiz        
+swizz       
+swizzl      
+swizzle     
+swizzles    
+swizzlese   
+swizzleses  
+swizzlesest 
+swizzlesests
+
+--- slor 8.076 ---
+b           
+bl          
+blu         
+blue        
+bluen       
+blueno      
+bluenos     
+bluenose    
+bluenoses   
+bluenosese  
+bluenoseser 
+bluenosesers
+
+--- slor 8.071 ---
+   r        
+  er        
+ her        
+ther        
+therm       
+thermo      
+thermos     
+thermose    
+thermoses   
+thermosese  
+thermoseser 
+thermosesers
+
+--- slor 8.069 ---
+ r         
+ ra        
+ ram       
+tram       
+tramp      
+trampl     
+trample    
+trampler   
+tramplere  
+tramplerer 
+tramplerers
+
+--- slor 8.064 ---
+ r          
+ ra         
+bra         
+brah        
+brahm       
+brahma      
+brahman     
+brahmans    
+brahmanse   
+brahmanses  
+brahmansest 
+brahmansests
+
+--- slor 8.063 ---
+r           
+re          
+ref         
+refe        
+refer       
+refere      
+referen     
+referent    
+referents   
+referentse  
+referentser 
+referentsers
+
+--- slor 8.060 ---
+ r          
+ ra         
+ ran        
+tran        
+trans       
+transe      
+transep     
+transept    
+transepts   
+transeptse  
+transeptser 
+transeptsers
+
+--- slor 8.046 ---
+  a         
+ na         
+ana         
+anal        
+analy       
+analyz      
+analyze     
+analyzer    
+analyzers   
+analyzerse  
+analyzerses 
+analyzersest
+
+--- slor 8.045 ---
+ c          
+sc          
+sch         
+sche        
+schem       
+scheme      
+schemer     
+schemers    
+schemerse   
+schemerses  
+schemersest 
+schemersests
+
+--- slor 8.042 ---
+ n          
+ na         
+ana         
+anal        
+analy       
+analyz      
+analyze     
+analyzer    
+analyzers   
+analyzerse  
+analyzerses 
+analyzersest
+
+--- slor 8.037 ---
+  a         
+ ra         
+bra         
+brah        
+brahm       
+brahma      
+brahman     
+brahmans    
+brahmanse   
+brahmanses  
+brahmansest 
+brahmansests
+
+--- slor 8.036 ---
+ a          
+ ad         
+ ade        
+ aden       
+caden       
+cadenc      
+cadence     
+cadences    
+cadencese   
+cadenceses  
+cadencesest 
+cadencesests
+
+--- slor 8.033 ---
+ o         
+ om        
+ oma       
+soma       
+somal      
+somali     
+somalia    
+somalian   
+somaliane  
+somalianed 
+somalianeds
+
+--- slor 8.015 ---
+  r         
+ ir         
+cir         
+circ        
+circu       
+circus      
+circuse     
+circuses    
+circusese   
+circuseses  
+circusesest 
+circusesests
+
+--- slor 8.015 ---
+  a         
+ ra         
+ ran        
+tran        
+trans       
+transe      
+transep     
+transept    
+transepts   
+transeptse  
+transeptser 
+transeptsers
+
+--- slor 8.006 ---
+  d         
+ ad         
+ ade        
+ aden       
+caden       
+cadenz      
+cadenza     
+cadenzas    
+cadenzase   
+cadenzases  
+cadenzasest 
+cadenzasests
+
+--- slor 7.998 ---
+   t        
+  ot        
+ lot        
+glot        
+glott       
+glotti      
+glottis     
+glottise    
+glottises   
+glottisese  
+glottiseses 
+glottisesest
+
+--- slor 7.995 ---
+  u         
+ lu         
+blu         
+blue        
+bluen       
+blueno      
+bluenos     
+bluenose    
+bluenoses   
+bluenosese  
+bluenoseses 
+bluenosesest
+
+--- slor 7.993 ---
+ r          
+ ra         
+ ran        
+ rans       
+trans       
+transe      
+transep     
+transept    
+transepts   
+transeptse  
+transeptser 
+transeptsers
+
+--- slor 7.990 ---
+   t        
+  ot        
+ lot        
+glot        
+glott       
+glotti      
+glottis     
+glottise    
+glottises   
+glottisese  
+glottiseser 
+glottisesers
+
+--- slor 7.986 ---
+   t        
+  ot        
+ lot        
+glot        
+glott       
+glotti      
+glottis     
+glottise    
+glottises   
+glottisese  
+glottisesed 
+glottiseseds
+i

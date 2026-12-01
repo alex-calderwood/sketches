@@ -1,0 +1,9 @@
+{
+  "id": "source-paste",
+  "name": "Source Paste",
+  "version": "0.1.0",
+  "minAppVersion": "1.0.0",
+  "description": "Preserve backlinks when pasting: reads the source URL that Chrome attaches to every copy (org.chromium.source-url) and appends it as a markdown link.",
+  "author": "Alex Calderwood",
+  "isDesktopOnly": true
+}

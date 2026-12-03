@@ -52,26 +52,26 @@ renders:
   - name: normal
   - name: expanding_columns
     from:
+      - line_spacing: 3.0
+      - margins:
+          - outer: 0.8in
+          - inner: 0.8in
+    to:
       - line_spacing: 1.05
       - margins:
-          - outer: 0.6in
-          - inner: 3.4in
-    to:
-      - line_spacing: 4.0
-      - margins:
-          - outer: 0.6in
+          - outer: 0.8in
           - inner: 0.6in
   - name: squishing_columns
     from:
-      - line_spacing: 4.0
+      - line_spacing: 6.0
       - margins:
           - outer: 0.6in
           - inner: 0.6in
     to:
-      - line_spacing: 1.05
+      - line_spacing: 0.1
       - margins:
           - outer: 0.6in
-          - inner: 4.1in
+          - inner: 4.0in
   - name: lowering
     from:
       - margins:
@@ -84,7 +84,11 @@ renders:
           - outer: 1.5in
           - inner: 1.5in
 
-preface: data/Preface.md       # optional; plain paragraphs (no clips/colors), printed before chapter 1
+preface:                       # optional; plain paragraphs (no clips/colors), printed before chapter 1
+  file: data/Preface.md
+  margins:                     # its own margins (any chapter without a render can have these too)
+    inner: 1.0in               # equal inner/outer = text block centered on the page
+    outer: 1.0in
 
 chapters:
   - file: data/Omne Vivum ex Ovo (Cosmic Egg).md

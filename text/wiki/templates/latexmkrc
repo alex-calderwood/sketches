@@ -1,0 +1,3 @@
+# latexmk (and Overleaf): this book needs LuaLaTeX for its per-line
+# leading (style/chapbook-leading.lua). Written only when a render needs it.
+$pdf_mode = 4;

@@ -4,8 +4,13 @@ Preface
 
 # Body
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
 
-Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.
+## Process
 
-Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod turpis, id tincidunt sapien risus a quam.
+This book was assembled by copy-and-pasting text from Wikipedia articles. I followed links that I found interesting, but didn't follow a formal procedure beyond curating my own interest. As I read I kept an eye out for full declarative statements that are internally consistent with the world that they seem to describe. So each clip is a bit of a spectacle by itself, describing something that the throng of Wikipedia has decided to let in, hold as true. As described on Wikipedia:
+
+Wikipedia's purpose is to present information on all branches of knowledge. It consists of freely editable content, with articles that contain numerous links guiding readers to more information. 
+
+## Formatting
+
+Each clip is an unedited excerpt taken directly from Wikipedia. I have removed hyperlinks, but have attempted to make not other edits to the original text as I found it. Italics and other formatting, including line breaks, have been preserved. Each independent clip is colored so that it will be identifiable from the surrounding clips.

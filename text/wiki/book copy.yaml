@@ -1,0 +1,106 @@
+# chapbook control file — read by md2pdf.py
+# paths are relative to this file
+
+title: Ex Ovo      # <- book title (title page + output folder name)
+author: Alex Calderwood       # optional, shown under the title
+# font: Baskerville           # optional: any installed font name (tectonic/xelatex builds)
+
+section: Clips                # which H1 heading of each chapter to pull phrases from
+punctuate: true               # add a period to phrases that don't end in punctuation
+                              # clip tags: #nopunct = add nothing to this clip
+                              #            #punct:X = end it with X instead (e.g. #punct:… #punct:?!)
+
+line_spacing: 1.05           # 1.0 = single spaced
+fill: 1.0                    # interpolation pacing: >1 reaches the "to" settings before the chapter's end, <1 stretches past it
+margins:
+  outer: 0.6in                # inner (binding) side defaults to 2x outer
+  inner: 2.1in
+  top: 0.85in
+  bottom: 0.6in
+
+palettes:                      # phrase colors, cycled in order
+  first: 
+    - "#295285"   # ink blue
+    - "#B24C29"   # rust
+    - "#2E6B42"   # forest
+    - "#733878"   # plum
+    - "#997014"   # ochre
+    - "#1A737A"   # teal
+    - "#8C2640"   # wine
+    - "#4D5466"   # slate
+  second:
+    - "#290085"
+    - "#B20029"
+    - "#2E1140"
+  third:
+    - '#534f00'
+    - '#803a00'
+    - '#ad9209'
+    - '#6d4300'
+    - '#00453e'
+    - '#004f00'
+    - '#003a00'
+    - '#009209'
+
+punctuation_palette:          # color of added punctuation (periods, #punct:X), keyed by the
+  default:                     # chapter's palette name; chapters with no match use "default"
+    - "#000000"
+  first: 
+    - "#132740"
+
+renders: 
+  - name: normal
+  - name: expanding_columns
+    from:
+      - line_spacing: 1.05
+      - margins:
+          - outer: 0.6in
+          - inner: 2.8in
+    to:
+      - line_spacing: 4.0
+      - margins:
+          - outer: 0.6in
+          - inner: 0.6in
+  - name: squishing_columns
+    from:
+      - line_spacing: 4.0
+      - margins:
+          - outer: 0.6in
+          - inner: 0.6in
+    to:
+      - line_spacing: 1.05
+      - margins:
+          - outer: 0.6in
+          - inner: 4.1in
+  - name: lowering
+    from:
+      - margins:
+          - top:   3.0in
+          - outer: 1.5in
+          - inner: 1.5in
+    to:
+      - margins:
+          - top:   0.6in
+          - outer: 1.5in
+          - inner: 1.5in
+
+preface:                       # optional; plain paragraphs (no clips/colors), printed before chapter 1
+  file: data/Preface.md
+  margins:                     # its own margins (any chapter without a render can have these too)
+    inner: 1.0in               # equal inner/outer = text block centered on the page
+    outer: 1.0in
+
+chapters:
+  - file: data/Omne Vivum ex Ovo (Cosmic Egg).md
+    palette: third
+    render: expanding_columns
+  - file: data/Small lizard-like animals quickly.md
+    palette: second
+    render: squishing_columns
+  - file: data/physics wikipedia story.md
+    palette: first
+    render: lowering
+  - file: data/the insane.md
+    palette: third
+    render: expanding_columns
+ 

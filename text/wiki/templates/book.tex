@@ -1,0 +1,78 @@
+%% templates/book.tex -> each build's style/book.tex
+%% Lines starting with %% (like these) are template notes, left out of builds.
+%% md2pdf.py fills in, from book.yaml:
+%%   <<PW>> <<PH>>            paper width / height (in)
+%%   <<INNER>> <<OUTER>> <<TOP>>  book margins (in)
+%%   <<TH>>                   text height (pt), locked to <<LINES>> whole lines
+%%   <<SPACING>>              line_spacing
+%%   <<TOPSKIP>>              \topskip (pt); the page plans assume it
+%%   <<FONT>>                 \setmainfont line (font: in book.yaml)
+%%   <<ADJ_LEFT>> <<ADJ_RIGHT>>  title page offset that undoes the binding margin
+%% Changing the 11pt body size, \topskip or the head height/sep here will
+%% throw off md2pdf's page plans for interpolated chapters (its constants
+%% FONT_BASELINE_PT / TOPSKIP_PT would need to change to match).
+% style/book.tex: book-wide page layout and typography.
+% Built from md2pdf's templates/book.tex: edit that file to change every
+% future build, or this one to change just this build.
+% Chapter-specific settings live at the top of each chapters/*.tex file.
+
+% ---------------------------------------------------------------- page
+% The text height is a whole number of lines (<<LINES>> at line spacing
+% <<SPACING>>), which md2pdf's page plans for interpolated chapters rely on.
+\usepackage[paperwidth=<<PW>>in,paperheight=<<PH>>in,inner=<<INNER>>in,outer=<<OUTER>>in,
+            top=<<TOP>>in,textheight=<<TH>>pt,headheight=14pt,headsep=16pt]{geometry}
+
+% ---------------------------------------------------------------- fonts
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  <<FONT>>
+\fi
+
+% ---------------------------------------------------------------- packages
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{changepage}
+% per-line leading for interpolated chapters (only active inside them)
+\ifLuaTeX\directlua{dofile("style/chapbook-leading.lua")}\fi
+
+% ---------------------------------------------------------------- spacing
+\setstretch{<<SPACING>>}
+\setlength{\topskip}{<<TOPSKIP>>pt}   % the page plans assume this value
+\frenchspacing
+\raggedbottom
+\widowpenalty=0
+\clubpenalty=0
+\tolerance=2000
+\emergencystretch=3em
+\hbadness=10000
+\vbadness=10000
+
+% ---------------------------------------------------------------- running heads
+% verso: the book title; recto: the current chapter (set by chapter macros)
+\newcommand{\currentchapter}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[CE]{\small\itshape\booktitle}
+\fancyhead[CO]{\small\itshape\currentchapter}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---------------------------------------------------------------- title page
+\newcommand{\maketitlepage}{%
+  \begin{titlepage}
+    % undo the binding offset so the title centers on the physical page
+    \begin{adjustwidth}{<<ADJ_LEFT>>in}{<<ADJ_RIGHT>>in}
+    \centering
+    \vspace*{0.3\textheight}
+    {\LARGE\scshape\booktitle\par}
+    \vspace{1.5em}
+    {\large\bookauthor\par}
+    \end{adjustwidth}
+  \end{titlepage}}

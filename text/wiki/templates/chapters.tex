@@ -1,0 +1,151 @@
+%% templates/chapters.tex -> each build's style/chapters.tex (copied as is)
+%% Lines starting with %% (like these) are template notes, left out of builds.
+%% The macro names below are what md2pdf.py writes into the chapter files,
+%% so rename one only together with the code that emits it.
+% style/chapters.tex: how chapters look.
+% Built from md2pdf's templates/chapters.tex: edit that file to change
+% every future build, or this one to change just this build.
+%
+% Each chapters/*.tex file sets its own colors (and, for interpolated
+% renders, its page plan) in its style block, then wraps its text in
+%   \beginchapter{Title} ... \finishchapter                  flowing text
+%   \beginrenderedchapter{Title} ... \finishrenderedchapter  interpolated render
+% Inside, each clip is \phrase{...}, and punctuation the build added is
+% \addedpunct{...}. The preface uses \prosesection, \prosesubsection and
+% the prosequote environment for its markdown ## / ### headings and > quotes.
+\makeatletter
+
+% ---------------------------------------------------------------- heading
+% the chapter title as set on its opening page
+\newcommand{\chapterheading}[1]{%
+  \begin{center}{\Large\scshape #1}\end{center}}
+
+% ---------------------------------------------------------------- prose (preface)
+% markdown "## Heading" -> \prosesection, "### Heading" (and deeper)
+% -> \prosesubsection, "> quoted lines" -> prosequote.
+% The paragraph after a heading starts flush left, like LaTeX's own sections.
+\def\chapbook@noindentnext{\everypar{{\setbox\z@\lastbox}\everypar{}}}
+\newcommand{\prosesection}[1]{%
+  \par\addvspace{1.2em}%
+  \noindent{\bfseries #1}\par\nobreak
+  \vspace{0.35em}%
+  \chapbook@noindentnext}
+\newcommand{\prosesubsection}[1]{%
+  \par\addvspace{0.8em}%
+  \noindent{\itshape #1}\par\nobreak
+  \vspace{0.2em}%
+  \chapbook@noindentnext}
+\newenvironment{prosequote}{\begin{quote}}{\end{quote}}
+
+% ---------------------------------------------------------------- colors
+% \usepalette{name}{n}: phrases cycle through colors name0 ... name<n-1>
+% \usepunctpalette{name}{n}: the same for \addedpunct; n = 0 leaves each
+%   mark in its phrase's color
+\newcounter{chapbookphrase}
+\newcounter{chapbookpunct}
+\def\chapbook@pal{}
+\def\chapbook@paln{1}
+\def\chapbook@pun{}
+\def\chapbook@punn{0}
+\newcommand{\usepalette}[2]{%
+  \def\chapbook@pal{#1}\def\chapbook@paln{#2}\setcounter{chapbookphrase}{0}}
+\newcommand{\usepunctpalette}[2]{%
+  \def\chapbook@pun{#1}\def\chapbook@punn{#2}\setcounter{chapbookpunct}{0}}
+
+% \phrase{text}: one clip, in the palette's next color
+\newcommand{\phrase}[1]{%
+  \textcolor{\chapbook@pal\arabic{chapbookphrase}}{#1}%
+  \stepcounter{chapbookphrase}%
+  \ifnum\value{chapbookphrase}<\chapbook@paln\relax\else
+    \setcounter{chapbookphrase}{0}\fi}
+
+% \addedpunct{mark}: punctuation added by the build (or by a #punct: tag)
+\newcommand{\addedpunct}[1]{%
+  \ifnum\chapbook@punn>0
+    \textcolor{\chapbook@pun\arabic{chapbookpunct}}{#1}%
+    \stepcounter{chapbookpunct}%
+    \ifnum\value{chapbookpunct}<\chapbook@punn\relax\else
+      \setcounter{chapbookpunct}{0}\fi
+  \else
+    #1%
+  \fi}
+
+% ---------------------------------------------------------------- flowing chapters
+% heading at the top of a fresh page, text right below (also the preface)
+% A \chaptergeometry{...} in the chapter's style block gives it its own
+% margins (restored to the book's afterwards).
+\newcounter{chapbookchapter}
+\newcommand{\beginchapter}[1]{%
+  \clearpage
+  \stepcounter{chapbookchapter}%
+  \ifx\chapbook@geometry\@empty\else
+    \expandafter\newgeometry\expandafter{\chapbook@geometry}%
+  \fi
+  \renewcommand{\currentchapter}{#1}%
+  \thispagestyle{plain}%
+  \chapterheading{#1}%
+  \vspace{1.5em}%
+  \label{chapbook-\arabic{chapbookchapter}-start}%
+  \noindent\ignorespaces}
+\newcommand{\finishchapter}{%
+  \par\label{chapbook-\arabic{chapbookchapter}-end}%
+  \ifx\chapbook@geometry\@empty\else\restoregeometry\fi
+  \let\chapbook@geometry\@empty}
+
+% ---------------------------------------------------------------- interpolated chapters
+% A chapter file's style block sets its page plan before its text:
+%   \chaptergeometry{...}  its page geometry (\newgeometry keys)
+%   \chapterspacing{s}     its line spacing (\setstretch), when constant
+%   \chapterparshape{...}  one (indent width) pair per line
+%   \chapterleading{...}   per page {lines, baseline pt, extra top pt};
+%                          needs LuaLaTeX
+% md2pdf.py computes these for the chapter's exact text.
+\let\chapbook@geometry\@empty
+\let\chapbook@stretch\@empty
+\let\chapbook@parshape\@empty
+\let\chapbook@leading\@empty
+\newcommand{\chaptergeometry}[1]{\def\chapbook@geometry{#1}}
+\newcommand{\chapterspacing}[1]{\def\chapbook@stretch{#1}}
+\newcommand{\chapterparshape}[1]{\def\chapbook@parshape{#1}}
+\newcommand{\chapterleading}[1]{\def\chapbook@leading{#1}}
+
+% heading alone on an odd page; the text starts at the top of the next
+% (verso) page, which the page plan assumes
+\newcommand{\renderedheadingpage}[1]{%
+  \clearpage
+  \ifodd\value{page}\else\hbox{}\thispagestyle{empty}\clearpage\fi
+  \renewcommand{\currentchapter}{#1}%
+  \thispagestyle{plain}%
+  \vspace*{0.3\textheight}%
+  \chapterheading{#1}%
+  \clearpage}
+
+\newcommand{\beginrenderedchapter}[1]{%
+  \stepcounter{chapbookchapter}%
+  \renderedheadingpage{#1}%
+  \ifx\chapbook@geometry\@empty\else
+    \expandafter\newgeometry\expandafter{\chapbook@geometry}%
+  \fi
+  \begingroup
+  \ifx\chapbook@stretch\@empty\else\setstretch{\chapbook@stretch}\fi
+  \ifx\chapbook@parshape\@empty\else\parshape\chapbook@parshape\relax\fi
+  \ifx\chapbook@leading\@empty\else
+    \ifLuaTeX\directlua{chapbook.start({\chapbook@leading})}\fi
+  \fi
+  \noindent\label{chapbook-\arabic{chapbookchapter}-start}\ignorespaces}
+
+\newcommand{\finishrenderedchapter}{%
+  \par
+  \ifx\chapbook@leading\@empty\else
+    \ifLuaTeX\directlua{chapbook.stop()}\fi
+  \fi
+  \label{chapbook-\arabic{chapbookchapter}-end}%
+  \endgroup
+  \ifx\chapbook@geometry\@empty\else\restoregeometry\fi
+  % forget this chapter's plan so the next chapter starts clean
+  \let\chapbook@geometry\@empty
+  \let\chapbook@stretch\@empty
+  \let\chapbook@parshape\@empty
+  \let\chapbook@leading\@empty}
+
+\makeatother

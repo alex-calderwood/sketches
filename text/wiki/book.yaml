@@ -24,10 +24,14 @@ punctuate: true               # add a period to phrases that don't end in punctu
                               #   #punct… / #nopunct?! = end it with that mark instead
                               #   #// = drop the rest of the clip (a comment)
                               #   #/n = line break here
-                              #   #br = line break plus a blank line
+                              #   #br = new paragraph (each has its own spacing + margins)
 
-line_spacing: 1.05           # 1.0 = single spaced
-fill: 1.0                    # interpolation pacing: >1 reaches the "to" settings before the chapter's end, <1 stretches past it
+line_spacing: 1.05           # multiple of single spacing, as in Word: 1.0 = single,
+                             # 0 = every line printed on top of the last (the minimum)
+paragraph_space: 1           # extra space between paragraphs (#br): in lines of single
+                             # spacing (1 = 13.6pt, the same at any line_spacing), or a
+                             # size like 6pt / 0.2in; negative overlaps them
+fill: 1.0                    # render pacing: >1 reaches the "to" settings before the last paragraph, <1 never quite gets there
 margins:
   outer: 0.6in                # inner (binding) side defaults to 2x outer
   inner: 2.1in
@@ -82,20 +86,44 @@ font_palettes:                 # clip fonts, cycled in order (separately from th
     - Linux Libertine O
     - TeX Gyre Cursor          # Courier-like
     - TeX Gyre Termes          # Times-like
+  wiki:                        # the fonts a Wikipedia page is set in (* = macOS system font,
+                               # not on Overleaf; swap in the TeX Gyre look-alike there)
+    - TeX Gyre Heros           # body text as Macs show it (Helvetica-like)
+    - Linux Libertine O        # the wordmark and article/section titles
+    - Arial                    # * body text as Windows shows it
+    - Georgia                  # * the titles' fallback when Libertine is missing
+    - Latin Modern Roman       # math formulas (rendered by LaTeX, Computer Modern)
+    - DejaVu Sans              # body text as Linux shows it
 
-renders:
+renders:                       # step each paragraph from "from" (first) to "to" (last); can set
+                               # line_spacing, paragraph_space, margins: inner / outer
   - name: normal
   - name: expanding_columns
     from:
-      - line_spacing: 1.5
+      - line_spacing: 3.0
       - margins:
           - outer: 0.8in
           - inner: 0.8in
     to:
-      - line_spacing: 0.05
+      - line_spacing: 0.01
       - margins:
           - outer: 0.6in
           - inner: 0.6in
+
+  - name: hatching
+    from:
+      - line_spacing: 0.01
+      - paragraph_space: 0in
+      - margins:
+          - outer: 0.6in
+          - inner: 0.6in
+    to:
+      - line_spacing: 5.0
+      - paragraph_space: 1
+      - margins:
+          - outer: 0.6in
+          - inner: 0.6in
+
   - name: squishing_columns
     from:
       - line_spacing: 4.0
@@ -107,21 +135,22 @@ renders:
       - margins:
           - outer: 0.6in
           - inner: 4.6in
-  - name: lowering
+  - name: lowering             # was top: 3.0in -> 0.6in, back when renders went page by page
     from:
+      - paragraph_space: 2.4in
       - margins:
-          - top:   3.0in
           - outer: 1.5in
           - inner: 1.5in
     to:
+      - paragraph_space: 0in
       - margins:
-          - top:   0.6in
           - outer: 1.5in
           - inner: 1.5in
 
 preface:                       # optional; plain paragraphs (no clips/colors), printed before chapter 1
   file: data/Preface.md
-  margins:                     # its own margins (any chapter without a render can have these too)
+  margins:                     # its own margins (any chapter can have these too; a render
+                               # starts from them)
     inner: 1.0in               # equal inner/outer = text block centered on the page
     outer: 1.0in
 
@@ -130,8 +159,8 @@ chapters:                      # per chapter: color:, punctuation:, fonts: (pale
   - file: data/Hatch.md
     color: black
     punctuation: black
-    fonts: first
-    render: expanding_columns
+    fonts: wiki
+    render: hatching
   - file: data/Extinction (Ex Ovo).md
     color: second
     render: squishing_columns

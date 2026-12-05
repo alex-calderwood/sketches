@@ -6,7 +6,7 @@
 |---|---|
 | blank line | starts a new clip (new color) |
 | single line break, or `#/n` | line break inside the clip |
-| `#br` | line break plus a blank line |
+| `#br` | new paragraph (anywhere in a clip, or on its own) |
 | `*text*` or `_text_` | *italic* |
 | `**text**` | **bold** |
 | `[text](url)`, `[[page\|text]]` | just the text |
@@ -16,6 +16,13 @@
 
 Colors and fonts per clip come from the chapter's `color:`, `punctuation:`
 and `fonts:` in book.yaml.
+
+Each paragraph has its own line spacing, margins and space above. A
+chapter's `render:` steps them from paragraph to paragraph; otherwise
+they're the book's `line_spacing:` / `paragraph_space:` and the chapter's
+margins. A clip split by `#br` keeps one color across both paragraphs.
+`paragraph_space` is a fixed distance that doesn't change with line
+spacing; a render can step it from paragraph to paragraph.
 
 A period is added automatically unless the clip already ends in
 `. , ; : ! ? - — – …` (closing quotes don't count).

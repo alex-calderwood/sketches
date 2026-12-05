@@ -4,20 +4,20 @@
 The control file (book.yaml, next to this script) holds the book title,
 font, color palettes, render modes, and the list of chapter markdown
 files. Each chapter contributes the text under its `# Clips` heading:
-phrases are split on blank lines, cleaned of markdown/link syntax,
-compacted into one paragraph, and set each in its own color, cycling
-through the chapter's palette. A chapter's name comes from its `# Title`
-heading (else the filename) and appears as a running header.
+clips are split on blank lines, cleaned of markdown/link syntax, run
+together, and set each in its own color, cycling through the chapter's
+palette. A chapter's name comes from its `# Title` heading (else the
+filename) and appears as a running header.
 
-Render modes (`renders:`) may give `from:` and `to:` margin settings; a
-chapter using one interpolates spread by spread from `from` on its first
-pages to `to` on its last, facing pages mirroring each other. This is
-done the LaTeX way: the chapter stays one flowing paragraph (TeX breaks
-lines and pages, so pages fill to the bottom and break mid-sentence) and
-a computed \\parshape steps the line width once per page. The text height
-is locked to a whole number of lines so those steps land on page
-boundaries, and an interpolated chapter's heading gets its own page so
-its text starts at a page top. Only margins.inner/outer interpolate.
+`#br` in the clips splits a chapter into paragraphs; each is a real LaTeX
+paragraph with its own line spacing, inner/outer margins and space above.
+Render modes (`renders:`) give `from:` and `to:` settings; a chapter using
+one interpolates paragraph by paragraph, from `from` at its first
+paragraph to `to` at its last. TeX breaks lines and pages as usual; a
+paragraph that crosses a page keeps its width, and its lines are moved
+sideways at shipout so inner/outer land on the right side of each page.
+Line spacing is exact (lines may touch or overlap), down to 0, which
+prints every line on top of the last.
 
 FORMATTING.md (next to this script) is a cheatsheet of the markdown it reads.
 In any markdown file, %% comments %% and <!-- comments --> are left out.
@@ -33,7 +33,7 @@ Usage:
 
 Each build writes out/<book title>_<n>/: the PDF plus a self-contained LaTeX
 project (main.tex, style/, chapters/), ready to upload to Overleaf. Each
-chapter file has a style block (colors, page plan) above its content, and
+chapter file has a style block (colors, fonts) above its paragraphs, and
 can be swapped into another build's folder. Compiles with LuaLaTeX.
 
 The look of the book (fonts, page layout, headings, title page, preface)
@@ -62,68 +62,73 @@ DEFAULT_PALETTE = [
     '#4D5466',  # slate
 ]
 
-# page + typesetting constants
+# Page and type measurements the layout is worked out from.
 PAPER_W, PAPER_H = 5.5, 8.5   # inches
 PT_PER_IN = 72.27
-FONT_BASELINE_PT = 13.6       # 11pt body text baseline (before line_spacing)
+FONT_BASELINE_PT = 13.6       # single spacing for 11pt type (line_spacing 1);
+                              # \chapbook@base in templates/chapters.tex matches
 TOPSKIP_PT = 10.0             # set explicitly in the preamble to match
-AVG_CHAR_PT = 5.3             # rough average glyph+space width at 11pt
 MIN_WIDTH_IN = 0.1            # narrowest text column allowed; below ~0.5in most
                               # words stick out past the column into the margin
 
-# The book compiles with LuaLaTeX (per-line leading, fontspec fonts);
-# where macOS tends to hide it.
+# The book compiles with LuaLaTeX (fontspec fonts, paragraph placement);
+# EXTRA_BIN_DIRS is where macOS tends to hide it.
 ENGINE = 'lualatex'
 EXTRA_BIN_DIRS = ["/Library/TeX/texbin", "/opt/homebrew/bin", "/usr/local/bin"]
 
 # The LaTeX (and Lua) the build writes comes from templates/ next to this
 # script: edit those files to change how every future build looks.
 TEMPLATE_DIR = Path(__file__).resolve().parent / 'templates'
-LUA_NAME = 'chapbook-leading.lua'   # per-line leading module (LuaLaTeX)
+LUA_NAME = 'chapbook-paragraphs.lua'   # places paragraph lines on the page
 
-# Closing quotes don't count as an ending: punctuate() looks past them, so
+# Closing quotes that punctuate() looks past when judging how a clip ends:
 # a clip ending .” gets no extra period, but one ending in a bare ” does
 # (the period goes after the quote).
 CLOSING_QUOTES = '"\'”’'
 
-# Acceptable phrase endings (before any closing quotes); anything else
-# gets a period appended.
+# Endings that count as punctuated (judged before any closing quotes); a
+# clip ending in anything else gets a period added.
 GOOD_ENDINGS = ('.', ';', ',', ':', '!', '?', '-', '—', '–', '…',
                 '"', '\u201d', "'", '\u2019')
 
-# Clip tags (anywhere in a clip; removed from the text). #punct and
-# #nopunct are interchangeable:
-#   #punct / #nopunct      -> no punctuation added to this clip
-#   #punct… / #nopunct?!   -> end the clip with that mark instead of a
-#                             period (added even if it already ends in one)
-# Added punctuation sits between \x10 ... \x11 so it can take the
-# punctuation_palette color.
+# The clip tags. Each can sit anywhere in a clip and is removed from the
+# text; the build reads them one by one in parse_chapter.
+
+# #punct / #nopunct (interchangeable) set how a clip ends:
+#   #punct alone      -> no punctuation added to this clip
+#   #punct… / #punct?! -> end the clip with that mark instead of a period
+#                        (added even if it already ends in one)
 PUNCT_TAG = re.compile(r'[ \t]*#(?:no)?punct([^\w\s\x12\x13]*)(?!\w)', re.I)
 
-# Clip comment: #// drops everything after it, to the end of the clip.
-# Tags after it are dropped too.
+# #// comments out the rest of the clip, tags included.
 CLIP_COMMENT = re.compile(r'#//')
 
-# Clip break: #/n forces a line break at that spot (like a single newline
-# in the clip). It travels as \x12 until written out as \newline; a clip
-# of nothing but #/n just breaks the line between its neighbors.
+# #/n breaks the line at that spot (like a single newline in the clip).
+# It travels as \x12 until written out as \newline; a clip of nothing but
+# #/n just breaks the line between its neighbors.
 BREAK_TAG = re.compile(r'[ \t]*#/n[ \t]*', re.I)
 BREAK = '\x12'
 
-# Clip space: #br ends the line and leaves a blank line after it (written
-# out as \clipspace, defined in templates/chapters.tex). Travels as \x13.
+# #br ends the paragraph there (anywhere in a clip, or as a clip of its
+# own). Each paragraph gets its own spacing and margins, stepped along by
+# a render. It travels as \x13 until split_paragraphs splits on it.
 SPACE_TAG = re.compile(r'[ \t]*#br\b[ \t]*', re.I)
 SPACE = '\x13'
 
 
 def added(mark):
+    """Marks punctuation the build added (between \\x10 ... \\x11), so it
+    can later be wrapped in \\addedpunct and take the punctuation_palette
+    color."""
     return '\x10%s\x11' % mark
 
 # ---------------------------------------------------------------- cleaning
 
 
 def strip_markdown(chunk):
-    """Reduce a markdown fragment to plain prose. Links keep their text; URLs go."""
+    """Turns a markdown fragment into plain prose: links keep their text,
+    URLs and images go, emphasis becomes sentinel characters, and
+    straight quotes become curly ones."""
     s = chunk
     # images (obsidian embeds and standard markdown) disappear entirely
     s = re.sub(r'!\[\[[^\]]*\]\]', '', s)
@@ -159,18 +164,21 @@ def strip_markdown(chunk):
 
 
 def is_noise(s):
-    """True for chunks that are only rules/punctuation/leftover furniture."""
+    """Tells whether a chunk is only rules, punctuation or leftover
+    markdown furniture, with no words worth printing."""
     return not s or re.fullmatch(r'[-*_=\s.,;:]+', s) is not None
 
 
 def punctuate(s):
-    # look past trailing emphasis sentinels and closing quotes when
-    # judging the ending
+    """Adds a period to a clip that doesn't already end in punctuation,
+    looking past trailing emphasis and closing quotes to judge."""
     end = s.rstrip('\x02\x03\x0e\x0f' + CLOSING_QUOTES)
     return s if end.endswith(GOOD_ENDINGS) else s + added('.')
 
 
 def latex_escape(s):
+    """Escapes the characters LaTeX treats as commands (\\ { } & % $ # _ ~ ^)
+    so they print as themselves."""
     s = s.replace('\\', '\x00')
     for ch, rep in (('{', r'\{'), ('}', r'\}'), ('&', r'\&'), ('%', r'\%'),
                     ('$', r'\$'), ('#', r'\#'), ('_', r'\_'),
@@ -180,9 +188,8 @@ def latex_escape(s):
 
 
 def emph_tex(s):
-    """Expand the emphasis sentinels placed by strip_markdown into LaTeX.
-
-    Call on latex_escape()d text headed into the document."""
+    """Turns the emphasis sentinels from strip_markdown into \\textbf /
+    \\textit. Run it after latex_escape, on text headed into the book."""
     for ch, rep in (('\x02', r'\textbf{'), ('\x03', '}'),
                     ('\x0e', r'\textit{'), ('\x0f', '}')):
         s = s.replace(ch, rep)
@@ -192,15 +199,17 @@ def emph_tex(s):
 
 
 def strip_comments(text):
-    """Drop Obsidian %% comments %% and HTML <!-- comments --> (may span
-    lines). A comment filling its own line(s) leaves no blank line behind."""
+    """Removes Obsidian %% comments %% and HTML <!-- comments -->, which may
+    span lines. A comment filling its own line(s) leaves no blank line
+    behind, so it can't split a clip in two."""
     text = re.sub(r'^[ \t]*(%%.*?%%|<!--.*?-->)[ \t]*\n', '', text,
                   flags=re.S | re.M)
     return re.sub(r'%%.*?%%|<!--.*?-->', '', text, flags=re.S)
 
 
 def extract_section(text, name):
-    """Return the body under the `# name` heading, up to the next H1 (or EOF)."""
+    """Finds the text under the `# name` heading, up to the next H1 (or the
+    end of the file); None if there's no such heading."""
     m = re.search(r'^#\s*%s\s*$' % re.escape(name), text, flags=re.M | re.I)
     if not m:
         return None
@@ -212,7 +221,8 @@ def extract_section(text, name):
 
 
 def extract_title(text, path):
-    """The text under a `# Title` heading if there is one, else the filename."""
+    """Finds a chapter's name: the text under its `# Title` heading if it
+    has one, else the filename."""
     section = extract_section(text, 'Title')
     if section:
         for chunk in re.split(r'\n\s*\n', section):
@@ -223,7 +233,11 @@ def extract_title(text, path):
 
 
 def parse_chapter(path, section_name, add_punct):
-    """Return (chapter name, [phrases]) for one markdown file."""
+    """Reads one chapter's markdown into (chapter name, paragraphs).
+
+    The clips under its `# Clips` heading (blank lines between them) are
+    cleaned up, their tags carried out, and periods added; then #br splits
+    them into paragraphs (see split_paragraphs for their shape)."""
     text = strip_comments(path.read_text(encoding='utf-8'))
     source = extract_section(text, section_name)
     if source is None:
@@ -244,7 +258,7 @@ def parse_chapter(path, section_name, add_punct):
         if is_noise(s):
             continue
         # punctuation goes before any trailing #/n / #br breaks
-        body = s.rstrip(BREAK + SPACE)
+        body = s.rstrip(BREAK + SPACE + '\n ')
         tail = s[len(body):]
         if body:
             if tags:
@@ -253,19 +267,46 @@ def parse_chapter(path, section_name, add_punct):
             elif add_punct:
                 body = punctuate(body)
         phrases.append(body + tail)
-    return extract_title(text, path), phrases
+    return extract_title(text, path), split_paragraphs(phrases)
 
 
+def has_text(s):
+    """Tells whether a clip has anything besides breaks and whitespace."""
+    return bool(s.strip(BREAK + SPACE + '\n '))
+
+
+def split_paragraphs(phrases):
+    """Splits the clips into paragraphs at each #br.
+
+    Each paragraph is a list of (clip text, continues). continues is True
+    for the part of a clip after a #br inside it, so that part keeps the
+    clip's color and font. Paragraphs with no text (from #br #br, or a
+    #br at the very start) are dropped."""
+    paras = [[]]
+    for s in phrases:
+        colored = False   # has an earlier part of this clip been set?
+        for j, piece in enumerate(s.split(SPACE)):
+            if j:
+                paras.append([])
+            piece = piece.strip('\n ')
+            if piece:
+                paras[-1].append((piece, colored and has_text(piece)))
+                colored = colored or has_text(piece)
+    return [p for p in paras if any(has_text(c) for c, _ in p)]
+
+
+# a markdown heading line in the preface: its #s and its text
 HEADING_LINE = re.compile(r'^[ \t]*(#{1,6})[ \t]+(.+?)[ \t#]*$')
 
 
 def parse_prose(path):
-    """Return (name, [(kind, text)]) for a plain-prose file like the preface.
+    """Reads a plain-prose file like the preface into (name, blocks).
 
-    The body is the `# Body` section if there is one, otherwise everything
+    Each block is (kind, text), kind being 'para', 'section' (## heading),
+    'subsection' (### or deeper) or 'quote' (lines starting with >). The
+    body is the `# Body` section if there is one, otherwise everything
     outside a `# Title` section. Blank lines separate paragraphs; nothing
-    is colored or punctuated. kind is 'para', 'section' (## heading),
-    'subsection' (### or deeper) or 'quote' (lines starting with >)."""
+    is colored or punctuated."""
     text = strip_comments(path.read_text(encoding='utf-8'))
     body = extract_section(text, 'Body')
     if body is None:
@@ -292,7 +333,8 @@ def parse_prose(path):
 
 
 def as_settings(node):
-    """Normalize yaml settings: a list of one-key mappings acts as a mapping."""
+    """Reads yaml settings into plain dicts, so a list of one-key entries
+    (`- outer: 0.6in`) works the same as a mapping (`outer: 0.6in`)."""
     if node is None:
         return {}
     if isinstance(node, list):
@@ -309,7 +351,8 @@ def as_settings(node):
 
 
 def parse_size(value):
-    """'0.6in' / '15mm' / '40pt' -> inches (bare numbers are inches)."""
+    """Reads a size like 0.6in / 15mm / 40pt as inches (a bare number is
+    inches already)."""
     m = re.fullmatch(r'\s*(-?[\d.]+)\s*(in|cm|mm|pt)?\s*', str(value))
     if not m:
         sys.exit('bad size: %r' % (value,))
@@ -318,23 +361,41 @@ def parse_size(value):
 
 
 def hex_color(value):
+    """Reads a palette color like "#29527A" as the 6 hex digits LaTeX wants."""
     h = str(value).lstrip('#').strip().upper()
     if not re.fullmatch(r'[0-9A-F]{6}', h):
         sys.exit('bad palette color %r (want hex like "#29527A")' % value)
     return h
 
 
+def parse_spacing(value, context):
+    """Reads a line_spacing setting: a multiple of single spacing, as in
+    Word (1 = single, 0 = every line printed on top of the last). It
+    can't go below 0."""
+    s = float(value)
+    if s < 0:
+        sys.exit('%s: line_spacing %g is below 0 (0 already prints every '
+                 'line on top of the last)' % (context, s))
+    return s
+
+
+def parse_space(value):
+    """Reads a paragraph_space setting as points: extra space between
+    paragraphs, on top of the usual step from one line to the next.
+
+    A bare number counts lines of single spacing (1 = 13.6pt, one blank
+    line in single-spaced text), whatever the paragraph's own line
+    spacing; anything else is a size like 6pt / 0.2in. Negative pulls
+    the next paragraph up over the one before."""
+    m = re.fullmatch(r'\s*(-?[\d.]+)\s*(lines?)?\s*', str(value))
+    if m:
+        return float(m.group(1)) * FONT_BASELINE_PT
+    return parse_size(value) * PT_PER_IN
+
+
 def lerp(a, b, t):
+    """The value a fraction t of the way from a to b."""
     return a + (b - a) * t
-
-
-def spread_t(page, total):
-    """Interpolation position for a chapter page (0-based, starting on a
-    verso): steps once per spread, so facing pages mirror each other."""
-    npairs = (total + 1) // 2
-    return min(1.0, (page // 2) / (npairs - 1.0)) if npairs > 1 else 0.0
-
-# ---------------------------------------------------------------- document
 
 
 # ---------------------------------------------------------------- tex project
@@ -343,20 +404,23 @@ def spread_t(page, total):
 #   main.tex                    book order + front matter
 #   style/book.tex              page, fonts, spacing, running heads, title page
 #   style/chapters.tex          chapter macros: headings, colors, preface,
-#                               page plans
-#   style/chapbook-leading.lua  per-line leading (LuaLaTeX)
+#                               paragraphs
+#   style/chapbook-paragraphs.lua  puts paragraph lines on the right side
+#                               of each page (LuaLaTeX)
 #   chapters/NN-name.tex        per chapter: style block, then content block
 # The first four come from templates/ (main.tex and book.tex with their
 # <<KEY>>s filled from book.yaml); the chapter files are generated here and
 # call the macros defined in templates/chapters.tex.
-# Chapter files carry everything they need (colors, geometry, page plan),
-# so one can be swapped in from another build's folder.
+# Chapter files carry everything they need (colors, geometry, each
+# paragraph's settings), so one can be swapped in from another build.
 
+# the project's main file, and the rules dividing a chapter file's style
+# block from its content
 MAIN_TEX = 'main.tex'
 STYLE_RULE = '% ' + '-' * 62 + ' style'
 CONTENT_RULE = '% ' + '-' * 60 + ' content'
 
-# how each kind of preface block (from parse_prose) is written out
+# the LaTeX each kind of preface block (from parse_prose) is written as
 PROSE_TEX = {
     'para': '%s',
     'section': '\\prosesection{%s}',          # ## Heading
@@ -366,8 +430,9 @@ PROSE_TEX = {
 
 
 def template(name, **values):
-    """A file from templates/, with its %% note lines dropped and its
-    <<KEY>> placeholders filled (LaTeX is too brace-heavy for format())."""
+    """Reads a file from templates/, drops its %% note lines and fills in
+    its <<KEY>> placeholders. (<<KEY>> rather than Python's {key}, since
+    LaTeX is full of braces.)"""
     path = TEMPLATE_DIR / name
     if not path.is_file():
         sys.exit('missing template: %s' % path)
@@ -382,38 +447,49 @@ def template(name, **values):
 
 
 def plain(s):
-    """Text with the internal emphasis/punctuation sentinels removed."""
+    """Strips the internal emphasis/punctuation/break markers from text,
+    for comments and file names."""
     return re.sub(r'[\x02\x03\x0e\x0f\x10\x11\x12\x13]', '', s).replace('\n', ' ')
 
 
 def slug(name, letters_only=False):
+    """Turns a chapter name into a file-name piece (letters_only: letters
+    alone, for color names, which xcolor parses)."""
     s = plain(name).lower()
-    if letters_only:   # for color names, which xcolor parses
+    if letters_only:
         return re.sub(r'[^a-z]', '', s) or 'chapter'
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-') or 'chapter'
 
 
 def phrase_tex(p):
-    """One clip as LaTeX: escaped, emphasis expanded, added punctuation
-    wrapped in \\addedpunct, single newlines as forced line breaks."""
+    """Writes a clip's text as LaTeX: escaped, emphasis expanded, added
+    punctuation wrapped in \\addedpunct, and single newlines and #/n as
+    line breaks."""
     tex = emph_tex(latex_escape(p))
     tex = re.sub('\x10(.*?)\x11',
                  lambda m: '\\addedpunct{%s}' % m.group(1), tex)
-    return (tex.replace('\n', '\\newline\n')
-               .replace(BREAK, '\\newline\n')
-               .replace(SPACE, '\\clipspace\n'))
+    return tex.replace('\n', '\\newline\n').replace(BREAK, '\\newline\n')
 
 
-def clip_tex(p):
-    """A clip as a \\phrase; a clip of nothing but #/n / #br breaks is just
-    the breaks (so it takes no color from the palette). After a trailing
-    break, a % keeps the next clip from starting its line with a space."""
-    tex = (phrase_tex(p).rstrip('\n') if not p.strip(BREAK + SPACE)
-           else '\\phrase{%s}' % phrase_tex(p))
-    return tex + ('%' if p.endswith((BREAK, SPACE)) else '')
+def clip_tex(p, cont=False):
+    """Wraps a clip in \\phrase, which gives it the next color and font.
+
+    - The rest of a clip after a #br (cont) gets \\phrasecont instead,
+      keeping that clip's color and font.
+    - A clip of nothing but #/n breaks is written as just the breaks, so
+      it uses up no color from the palette.
+    - After a trailing break, a % keeps the next clip from starting its
+      line with a space."""
+    if not has_text(p):
+        tex = phrase_tex(p).rstrip('\n')
+    else:
+        tex = '\\%s{%s}' % ('phrasecont' if cont else 'phrase', phrase_tex(p))
+    return tex + ('%' if p.endswith(BREAK) else '')
 
 
 def palette_block(prefix, palette, punct, fonts=None):
+    """Writes a chapter's style-block lines for its clip colors, its
+    added-punctuation colors and its clip fonts."""
     punct, fonts = punct or [], fonts or []
     lines = ['% Phrase colors, cycled in order. Edit the hex values freely; if you',
              '% add or remove one, update the count in \\usepalette to match.']
@@ -434,6 +510,8 @@ def palette_block(prefix, palette, punct, fonts=None):
 
 
 def chapter_header(ch):
+    """Writes the comment box at the top of a chapter file: its name,
+    source file, and the book.yaml settings it uses."""
     rule = '% ' + '=' * 70
     lines = [rule, '% ' + plain(ch['name'])]
     if ch.get('source'):
@@ -452,70 +530,79 @@ def chapter_header(ch):
     return lines + [rule, '']
 
 
-def lines_on_page(textheight_pt, baseline_pt, extra_top_pt=0.0):
-    return max(1, int((textheight_pt - TOPSKIP_PT - extra_top_pt)
-                      / baseline_pt) + 1)
+# what a render's from:/to: may set (margins: inner/outer only)
+RENDER_KEYS = ('line_spacing', 'paragraph_space', 'margins')
 
 
-def estimate_pages(phrases, frm, to, textheight_pt, pace, base_top):
-    """First-pass guess at a chapter's page count (refined by recompiling
-    against the real count read back from the .aux file)."""
-    total_chars = sum(len(p) + 1 for p in phrases)
-    total = 1
-    for _ in range(8):
-        consumed, pages = 0.0, 0
-        while consumed < total_chars:
-            t = spread_t(pages, total)
-            width = PAPER_W - lerp(frm['inner'], to['inner'], t) \
-                            - lerp(frm['outer'], to['outer'], t)
-            if width < MIN_WIDTH_IN - 1e-6:
-                sys.exit('interpolated margins leave <%gin of text width'
-                         % MIN_WIDTH_IN)
-            baseline = FONT_BASELINE_PT * lerp(frm['spacing'], to['spacing'], t)
-            extra = (lerp(frm['top'], to['top'], t) - base_top) * PT_PER_IN
-            chars_per_line = width * PT_PER_IN / AVG_CHAR_PT
-            consumed += chars_per_line * lines_on_page(
-                textheight_pt, baseline, extra) * pace
-            pages += 1
-        if pages == total:
-            break
-        total = pages
-    return total
+def render_ends(render, base, context):
+    """Works out a render's from: and to: paragraph settings, each as
+    {inner, outer (in), spacing, space (pt)}.
+
+    Values from: leaves unset come from base (the chapter's own), and
+    values to: leaves unset come from from:. No render means from and to
+    are both base. Settings a render can't change get a warning."""
+    ends, prev = [], base
+    for key in ('from', 'to'):
+        s = render.get(key) or {}
+        for k in s:
+            if k not in RENDER_KEYS:
+                print('warning: %s: render setting %r is not used'
+                      % (context, k))
+        m = as_settings(s.get('margins'))
+        for k in m:
+            if k not in ('inner', 'outer'):
+                print('warning: %s: renders change margins.inner/outer only; '
+                      'margins.%s ignored (for space between paragraphs '
+                      'use paragraph_space)' % (context, k))
+        end = {'inner': parse_size(m['inner']) if m.get('inner') else prev['inner'],
+               'outer': parse_size(m['outer']) if m.get('outer') else prev['outer'],
+               'spacing': (parse_spacing(s['line_spacing'], context)
+                           if 'line_spacing' in s else prev['spacing']),
+               'space': (parse_space(s['paragraph_space'])
+                         if 'paragraph_space' in s else prev['space'])}
+        ends.append(end)
+        prev = end
+    return ends
 
 
-def build_tex(cfg, chapters, totals=None):
-    """chapters: list of dicts {name, phrases, palette, render, punct, ...}
-    (or {name, prose} for the preface).
-    totals: per-chapter page counts planned from a previous pass (or None).
-    Returns ({relative path: file text} for the LaTeX project,
-    planned page counts per chapter)."""
-    planned = [None] * len(chapters)
+def build_tex(cfg, chapters):
+    """Writes the whole LaTeX project, as {relative path: file text}.
+
+    chapters is a list of dicts {name, paras, palette, render, punct, ...}
+    (or {name, prose} for the preface). Each chapter becomes one file in
+    chapters/; the style files come from templates/."""
     margins = as_settings(cfg.get('margins'))
     outer_in = parse_size(margins.get('outer', '0.6in'))
     inner_in = (parse_size(margins['inner']) if margins.get('inner')
                 else 2 * outer_in)
     top_in = parse_size(margins.get('top', '0.85in'))
     bottom_in = parse_size(margins.get('bottom', '0.9in'))
-    spacing = float(cfg.get('line_spacing', 1.3))
+    spacing = parse_spacing(cfg.get('line_spacing', 1.3), 'book.yaml')
+    para_space = parse_space(cfg.get('paragraph_space', 1))
     pace = float(cfg.get('fill', 1.0))
 
-    # lock the text height to a whole number of lines, so the parshape's
-    # per-page width steps land exactly on page boundaries
-    baseline_pt = FONT_BASELINE_PT * spacing
+    # lock the text height to a whole number of lines (at the book's line
+    # spacing), so full pages of plain text end on a line
+    baseline_pt = FONT_BASELINE_PT * (spacing or 1.0)
     avail_pt = (PAPER_H - top_in - bottom_in) * PT_PER_IN
     lines_per_page = int((avail_pt - TOPSKIP_PT) / baseline_pt) + 1
     textheight_pt = TOPSKIP_PT + (lines_per_page - 1) * baseline_pt + 2.0
 
-    def own_margins(ch):
-        """Style-block lines giving a flowing chapter its own margins
-        (from its `margins:` in book.yaml; unset sides keep the book's)."""
+    def chapter_margins(ch):
+        """Works out a chapter's (inner, outer, top, bottom) margins: its
+        `margins:` from book.yaml, with unset sides keeping the book's."""
         m = ch.get('margins') or {}
-        if not m:
+        return (parse_size(m['inner']) if m.get('inner') else inner_in,
+                parse_size(m['outer']) if m.get('outer') else outer_in,
+                parse_size(m['top']) if m.get('top') else top_in,
+                parse_size(m['bottom']) if m.get('bottom') else bottom_in)
+
+    def own_margins(ch):
+        """Writes the style-block lines that give a chapter its own page
+        margins (none if it has no margins: in book.yaml)."""
+        if not ch.get('margins'):
             return []
-        inner = parse_size(m['inner']) if m.get('inner') else inner_in
-        outer = parse_size(m['outer']) if m.get('outer') else outer_in
-        top = parse_size(m['top']) if m.get('top') else top_in
-        bottom = parse_size(m['bottom']) if m.get('bottom') else bottom_in
+        inner, outer, top, bottom = chapter_margins(ch)
         if PAPER_W - inner - outer < MIN_WIDTH_IN - 1e-6:
             sys.exit('margins for %s leave <%gin of text width'
                      % (plain(ch['name']), MIN_WIDTH_IN))
@@ -536,8 +623,8 @@ def build_tex(cfg, chapters, totals=None):
         head = chapter_header(ch)
 
         if ch.get('prose') is not None:
-            # plain prose (the preface): real paragraphs and headings in the
-            # body text color; their look is set in style/chapters.tex
+            # Writes the preface: plain paragraphs and headings in the body
+            # text color, styled by \beginpreface etc. in style/chapters.tex.
             body = '\n\n'.join(PROSE_TEX[kind] % emph_tex(latex_escape(s))
                                .replace('\n', '\\newline\n')
                                for kind, s in ch['prose'])
@@ -550,110 +637,59 @@ def build_tex(cfg, chapters, totals=None):
                 '\\beginpreface{%s}' % esc_name, body, '\\finishpreface', ''])
             continue
 
+        # Writes a chapter: its colors and fonts, then each paragraph as a
+        # clippara carrying its own line spacing, margins and space above.
+        # Without a render every paragraph gets the chapter's own settings
+        # (its margins, the book's line_spacing and paragraph_space); with
+        # one, paragraph i of n sits fraction t = i/(n-1) of the way from
+        # from: to to: (fill: speeds that up or slows it down).
         colors = palette_block(slug(ch['name'], letters_only=True),
                                ch['palette'], ch.get('punct'), ch.get('fonts'))
-        body = '\n'.join(clip_tex(p) for p in ch['phrases'])
-        render = ch.get('render') or {}
-        frm_s, to_s = render.get('from') or {}, render.get('to') or {}
+        inner, outer, _, _ = chapter_margins(ch)
+        base = {'inner': inner, 'outer': outer,
+                'spacing': spacing, 'space': para_space}
+        frm, to = render_ends(ch.get('render') or {}, base, plain(ch['name']))
+        paras = ch['paras']
+        n = len(paras)
+        body = []
+        for i, para in enumerate(paras):
+            t = min(1.0, pace * i / (n - 1.0)) if n > 1 else 0.0
+            v = {k: lerp(frm[k], to[k], t) for k in frm}
+            if PAPER_W - v['inner'] - v['outer'] < MIN_WIDTH_IN - 1e-6:
+                sys.exit('%s: paragraph %d margins leave <%gin of text width'
+                         % (plain(ch['name']), i + 1, MIN_WIDTH_IN))
+            # space above: paragraph_space as a fixed distance, the same at
+            # any line spacing; none above the first paragraph (it sits
+            # under the title)
+            space = v['space'] if i else 0.0
+            body.append('\\begin{clippara}{%.4f}{%.4fin}{%.4fin}{%.2fpt}'
+                        '%%  %d of %d'
+                        % (v['spacing'], v['inner'], v['outer'],
+                           space, i + 1, n))
+            body += [clip_tex(p, cont) for p, cont in para]
+            body += ['\\end{clippara}', '']
 
-        if not frm_s and not to_s:
-            # plain flow at the book's default settings
-            files[path] = '\n'.join(head + [STYLE_RULE] + colors
-                                    + own_margins(ch) + [
-                '', CONTENT_RULE,
-                '\\beginchapter{%s}' % esc_name, body, '\\finishchapter', ''])
-            continue
-
-        if ch.get('margins'):
-            print('warning: %s has a render; its margins: setting is ignored '
-                  '(set margins in the render instead)' % plain(ch['name']))
-        for s in (frm_s, to_s):
-            for key in as_settings(s.get('margins')):
-                if key not in ('inner', 'outer', 'top'):
-                    print("warning: can't interpolate margins.%s; ignored" % key)
-
-        fm = as_settings(frm_s.get('margins'))
-        frm = {'inner': parse_size(fm['inner']) if fm.get('inner') else inner_in,
-               'outer': parse_size(fm['outer']) if fm.get('outer') else outer_in,
-               'top': parse_size(fm['top']) if fm.get('top') else top_in,
-               'spacing': float(frm_s.get('line_spacing', spacing))}
-        tm = as_settings(to_s.get('margins'))
-        to = {'inner': parse_size(tm['inner']) if tm.get('inner') else frm['inner'],
-              'outer': parse_size(tm['outer']) if tm.get('outer') else frm['outer'],
-              'top': parse_size(tm['top']) if tm.get('top') else frm['top'],
-              'spacing': float(to_s.get('line_spacing', frm['spacing']))}
-        use_lua = (frm['spacing'] != to['spacing']
-                   or frm['top'] != to['top'])
-
-        # the chapter's own page geometry: its top is the lowest top the
-        # render reaches (Lua offsets can only push lines further down)
-        # (always written out, so the chapter file stands on its own even
-        # in a book with different margins)
-        geo_top = min(frm['top'], to['top'])
-        th_pt = (textheight_pt if geo_top == top_in
-                 else (PAPER_H - geo_top - bottom_in) * PT_PER_IN)
-        # the header hangs headsep above the text body, so shifting the
-        # body top would drag the header along; adjust headsep so the
-        # header stays at the book's position on the paper
-        headsep_pt = 16.0 - (top_in - geo_top) * PT_PER_IN
-        geo = ('twoside,inner=%gin,outer=%gin,top=%gin,textheight=%.3fpt,'
-               'headheight=14pt,headsep=%.3fpt'
-               % (inner_in, outer_in, geo_top, th_pt, headsep_pt))
-
-        total = totals[idx] if totals else None
-        if not total:
-            total = estimate_pages(ch['phrases'], frm, to,
-                                   th_pt, pace, geo_top)
-        planned[idx] = total
-        print('  %s: %d pages (%d spreads)%s'
-              % (re.sub(r'[\x02\x03\x0e\x0f]', '', ch['name']),
-                 total, (total + 1) // 2,
-                 '' if totals and totals[idx] else ' (estimate)'))
-
-        # parshape: one (indent, width) pair per line; the chapter's text
-        # starts at the top of a verso page, so page parity is known.
-        # verso left edge sits at the outer margin, recto at the inner.
-        # When line spacing varies, pages hold different line counts, and
-        # the Lua module gives each line its page's leading.
-        shape_rows, lead_rows, n_total = [], [], 0
-        for p in range(total):
-            t = spread_t(p, total)
-            m_inner = lerp(frm['inner'], to['inner'], t)
-            m_outer = lerp(frm['outer'], to['outer'], t)
-            indent = (m_outer - outer_in) if p % 2 == 0 else (m_inner - inner_in)
-            width = PAPER_W - m_inner - m_outer
-            if width < MIN_WIDTH_IN - 1e-6:
-                sys.exit('interpolated margins leave <%gin of text width'
-                         % MIN_WIDTH_IN)
-            baseline = FONT_BASELINE_PT * lerp(frm['spacing'], to['spacing'], t)
-            extra = (lerp(frm['top'], to['top'], t) - geo_top) * PT_PER_IN
-            n_lines = lines_on_page(th_pt, baseline, extra)
-            n_total += n_lines
-            shape_rows.append('  %s  %% page %d: %d lines' % (
-                ' '.join(['%.4fin %.4fin' % (indent, width)] * n_lines),
-                p + 1, n_lines))
-            lead_rows.append('  {%d,%.4f,%.4f}' % (n_lines, baseline, extra))
-        # TeX reuses the last pair for any lines past the plan
-
-        plan = ['%% Page plan for the "%s" render, computed by md2pdf.py for'
-                % (ch.get('render_name') or 'interpolated'),
-                '%% exactly this text (%d pages). Regenerate it rather than'
-                % total,
-                '% hand-editing if the text changes much.',
-                '\\chaptergeometry{%s}' % geo]
-        if not use_lua:
-            plan.append('\\chapterspacing{%g}' % frm['spacing'])
-        plan += ['% one (indent width) pair per line, one page per row',
-                 '\\chapterparshape{%d' % n_total] + shape_rows + ['}']
-        if use_lua:
-            plan += ['% per page: {lines, baseline pt, extra top pt} (LuaLaTeX)',
-                     '\\chapterleading{', ',\n'.join(lead_rows), '}']
-
-        files[path] = '\n'.join(head + [STYLE_RULE] + colors + [''] + plan + [
+        # a note in the style block on reading and editing those settings
+        how = ('Interpolated by the "%s" render, first paragraph to last.'
+               % ch['render_name'] if ch.get('render_name') else
+               "All at the chapter's own settings.")
+        para_note = [
+            '% Each paragraph (split at #br) opens with',
+            '%   \\begin{clippara}{line spacing}{inner margin}{outer margin}'
+            '{space above}',
+            '% ' + how + ' Edit any of them by',
+            '% hand; line spacing 1 = single, 0 = every line printed on top of',
+            '% the last (the lowest it goes).']
+        # a chapter with a render gets its title on a page of its own
+        begin = ('beginchapterwithtitlepage' if ch.get('render_name')
+                 else 'beginchapter')
+        files[path] = '\n'.join(head + [STYLE_RULE] + colors + para_note
+                                + own_margins(ch) + [
             '', CONTENT_RULE,
-            '\\beginrenderedchapter{%s}' % esc_name, body,
-            '\\finishrenderedchapter', ''])
+            '\\%s{%s}' % (begin, esc_name), ''] + body + [
+            '\\finishchapter', ''])
 
+    # Fills in the style files from templates/.
     files['style/book.tex'] = template(
         'book.tex',
         PW='%g' % PAPER_W, PH='%g' % PAPER_H,
@@ -680,12 +716,13 @@ def build_tex(cfg, chapters, totals=None):
         TITLE=latex_escape(cfg['title']),
         AUTHOR=latex_escape(cfg.get('author') or ''),
         INPUTS='\n'.join(inputs))
-    return files, planned
+    return files
 
 # ---------------------------------------------------------------- compiling
 
 
 def find_engine():
+    """Finds lualatex: on the PATH, or in a usual macOS TeX folder."""
     path = shutil.which(ENGINE)
     if path:
         return path
@@ -697,9 +734,10 @@ def find_engine():
 
 
 def compile_pdf(proj_dir, out_pdf):
-    """Compile the project's main.tex with LuaLaTeX (in a scratch copy, so
-    build clutter stays out of the folder); returns the .aux contents (for
-    reading label pages back)."""
+    """Compiles the project's main.tex with LuaLaTeX into out_pdf, and
+    returns (the .aux file's text, the PDF's page count) for the summary.
+    It works in a scratch copy, so LaTeX's clutter (.aux, .log) stays out
+    of the project folder."""
     engine = find_engine()
     if engine is None:
         sys.exit('%s not found. Install it with:  brew install --cask mactex\n'
@@ -720,13 +758,68 @@ def compile_pdf(proj_dir, out_pdf):
             sys.exit('%s failed:\n%s' % (ENGINE, log))
         shutil.copy(built, out_pdf)
         aux = work_tex.with_suffix('.aux')
-        return aux.read_text(encoding='utf-8', errors='replace') \
-            if aux.is_file() else ''
+        aux_text = (aux.read_text(encoding='utf-8', errors='replace')
+                    if aux.is_file() else '')
+        m = re.search(r'Output written on .*?\((\d+) pages?', proc.stdout or '',
+                      flags=re.S)
+        return aux_text, int(m.group(1)) if m else None
+
+# ---------------------------------------------------------------- summary
+
+
+def word_count(s):
+    """Counts the words in a clip or prose block (a #/n break separates
+    words too)."""
+    return len(plain(s.replace(BREAK, ' ')).split())
+
+
+def print_summary(chapters, aux='', total_pages=None):
+    """Prints a table of clips, paragraphs, words and pages per chapter,
+    with book totals. Pages come from the labels each chapter leaves in
+    the .aux file, so they're blank for --tex-only builds."""
+    labels = {(int(n), which): int(page) for n, which, page in re.findall(
+        r'\\newlabel\{chapbook-(\d+)-(start|end)\}\{\{[^{}]*\}\{(\d+)\}', aux)}
+    rows = []
+    for i, ch in enumerate(chapters):
+        if ch.get('prose') is not None:
+            clips = None
+            paras = sum(1 for kind, _ in ch['prose'] if kind in ('para', 'quote'))
+            words = sum(word_count(s) for _, s in ch['prose'])
+        else:
+            clips = sum(1 for p in ch['paras'] for c, cont in p
+                        if has_text(c) and not cont)
+            paras = len(ch['paras'])
+            words = sum(word_count(c) for p in ch['paras'] for c, _ in p)
+        start, end = labels.get((i + 1, 'start')), labels.get((i + 1, 'end'))
+        pages = end - start + 1 if start and end else None
+        rows.append((plain(ch['name']), clips, paras, words, pages))
+
+    def cell(v):
+        return '-' if v is None else str(v)
+
+    width = min(32, max([len(r[0]) for r in rows] + [5]))
+    line = '  %-*s %6s %11s %7s %6s'
+    print()
+    print(line % (width, '', 'clips', 'paragraphs', 'words', 'pages'))
+    for name, *nums in rows:
+        if len(name) > width:
+            name = name[:width - 1] + '…'
+        print(line % ((width, name) + tuple(cell(v) for v in nums)))
+    totals = ['total']
+    for col in range(1, 5):
+        vals = [r[col] for r in rows if r[col] is not None]
+        totals.append(sum(vals) if vals else None)
+    print(line % ((width,) + tuple(cell(v) for v in totals)))
+    if total_pages:
+        print('  the PDF: %d pages (with the title page and any blank pages)'
+              % total_pages)
 
 # ---------------------------------------------------------------- main
 
 
 def main():
+    """Reads book.yaml and the chapters it lists, writes the LaTeX project,
+    and compiles it."""
     script_dir = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(
         description='markdown chapters -> chapbook PDF (configured by book.yaml)')
@@ -753,10 +846,13 @@ def main():
     if not cfg.get('title'):
         sys.exit('%s needs a "title:"' % args.config.name)
 
-    # named palettes, plus an optional book-wide default under "palette"
+    # The named color palettes, plus an optional book-wide default under
+    # "palette"; a chapter picks one with color:.
     palettes = cfg.get('palettes') or {}
 
     def resolve_palette(spec, context):
+        """Looks up a chapter's color: (a palette name, or a list of hex
+        colors given right there) as a list of colors."""
         if spec is None:
             spec = cfg.get('palette') or DEFAULT_PALETTE
         if isinstance(spec, str):
@@ -766,8 +862,9 @@ def main():
             spec = palettes[spec]
         return [hex_color(c) for c in spec]
 
-    # color for added punctuation, keyed by the chapter's palette name,
-    # falling back to "default"; with neither it keeps the phrase's color
+    # The named colors for added punctuation; a chapter picks one with
+    # punctuation:, and without one gets the "default" entry (or, with no
+    # default either, each mark keeps its clip's color).
     punct_palettes = (cfg.get('punctuation_palette')
                       or cfg.get('punctuation_palettes') or {})
     if isinstance(punct_palettes, list):   # "- name: [...]" list form
@@ -775,8 +872,8 @@ def main():
                           if isinstance(item, dict) for k, v in item.items()}
 
     def resolve_punct(spec, context):
-        # a chapter's punctuation: names a punctuation_palette entry (or
-        # lists colors); without one it uses the "default" entry
+        """Looks up a chapter's punctuation: (a punctuation_palette name,
+        or colors given right there) as a list of colors, or None."""
         if spec is None:
             spec = punct_palettes.get('default')
         elif isinstance(spec, str) and not spec.startswith('#'):
@@ -790,11 +887,12 @@ def main():
             spec = [spec]
         return [hex_color(c) for c in spec]
 
-    # named font palettes; a chapter picks one with fonts: (a name, or a
-    # list of font names given right there)
+    # The named font palettes; a chapter picks one with fonts:.
     font_palettes = cfg.get('font_palettes') or {}
 
     def resolve_fonts(spec, context):
+        """Looks up a chapter's fonts: (a font palette name, or a list of
+        font names given right there) as a list of font names, or None."""
         if spec is None:
             return None
         if isinstance(spec, str):
@@ -806,7 +904,7 @@ def main():
             spec = [spec]
         return [str(f) for f in spec]
 
-    # named render modes
+    # The named renders, each a from: and a to: (either may be empty).
     renders = {}
     for item in cfg.get('renders') or []:
         item = as_settings(item)
@@ -815,8 +913,9 @@ def main():
         renders[item['name']] = {'from': item.get('from') or {},
                                  'to': item.get('to') or {}}
 
-    # chapter entries: a bare path, or {file: ..., color: ..., render: ...};
-    # a lone {color: ...} / {render: ...} item attaches to the chapter above
+    # The chapter list. An entry is a bare path or {file: ..., color: ...,
+    # render: ...}; a lone {color: ...} / {render: ...} item attaches to
+    # the chapter above it.
     entries = []
     for item in cfg.get('chapters') or []:
         if isinstance(item, str):
@@ -836,8 +935,9 @@ def main():
     section_name = cfg.get('section', 'Clips')
     add_punct = bool(cfg.get('punctuate', True)) and not args.no_punct
 
+    # Reads the preface (optional; plain paragraphs before the first
+    # chapter), then each chapter with its colors, fonts and render.
     chapters = []
-    # optional preface: plain paragraphs before the first chapter
     preface = cfg.get('preface')
     if preface:
         pentry = ({'file': preface} if isinstance(preface, str)
@@ -854,8 +954,8 @@ def main():
         path = (args.config.parent / Path(str(entry['file'])).expanduser())
         if not path.is_file():
             sys.exit('chapter not found: %s' % path)
-        name, phrases = parse_chapter(path, section_name, add_punct)
-        if not phrases:
+        name, paras = parse_chapter(path, section_name, add_punct)
+        if not paras:
             print('warning: no phrases in %s; skipping' % path.name)
             continue
         render = None
@@ -870,7 +970,7 @@ def main():
         pal = resolve_palette(color, path.name)
         fonts = resolve_fonts(entry.get('fonts'), path.name)
         punct_spec = entry.get('punctuation')
-        chapters.append({'name': name, 'phrases': phrases,
+        chapters.append({'name': name, 'paras': paras,
                          'palette': pal, 'render': render,
                          'punct': resolve_punct(punct_spec, path.name),
                          'punct_name': (punct_spec if isinstance(punct_spec, str)
@@ -884,8 +984,10 @@ def main():
                                           else None),
                          'render_name': entry.get('render'),
                          'margins': as_settings(entry.get('margins'))})
-        print('chapter: %s  (%d phrases, %d colors%s%s)'
-              % (name, len(phrases), len(pal),
+        print('chapter: %s  (%d clips in %d paragraphs, %d colors%s%s)'
+              % (name, sum(1 for p in paras for c, cont in p
+                             if has_text(c) and not cont),
+                 len(paras), len(pal),
                  ', %d fonts' % len(fonts) if fonts else '',
                  ', render: %s' % entry['render'] if entry.get('render') else ''))
     if not chapters:
@@ -901,71 +1003,21 @@ def main():
     proj_dir = out_pdf.parent      # the LaTeX project sits beside the PDF
     proj_dir.mkdir(parents=True, exist_ok=True)
 
-    def write_project(files):
-        for rel, text in files.items():
-            p = proj_dir / rel
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(text, encoding='utf-8')
-        print('wrote %s/ (%s + %d chapter files)'
-              % (proj_dir, MAIN_TEX,
-                 sum(1 for r in files if r.startswith('chapters/'))))
-
-    # multi-pass build: the first pass plans interpolated chapters from an
-    # estimate; later passes replan from the actual page spans the labels
-    # recorded in the .aux. The update is damped (step halfway toward the
-    # actual) because plan and actual push in opposite directions -- a
-    # longer plan stays wide longer, so the text takes fewer pages, and
-    # vice versa -- which makes a naive update oscillate.
-    interpolated = [bool(ch.get('render') and (ch['render']['from']
-                                               or ch['render']['to']))
-                    for ch in chapters]
-    totals = None
-    tried = set()
-    best_plan, best_score = None, None
-    converged = False
-    for pass_no in range(1, 9):
-        files, planned = build_tex(cfg, chapters, totals)
-        write_project(files)
-        if args.tex_only:
-            return
-        aux = compile_pdf(proj_dir, out_pdf)
-        if not any(interpolated):
-            converged = True
-            break
-        # chapters are numbered 1.. in book order by \stepcounter{chapbookchapter}
-        labels = {(int(n), which): page for n, which, page in re.findall(
-            r'\\newlabel\{chapbook-(\d+)-(start|end)\}\{\{[^{}]*\}\{(\d+)\}',
-            aux)}
-        actuals = []
-        for i, used in enumerate(interpolated):
-            s, e = labels.get((i + 1, 'start')), labels.get((i + 1, 'end'))
-            actuals.append(int(e) - int(s) + 1 if used and s and e else None)
-        deltas = [(p, a) for p, a in zip(planned, actuals) if a is not None]
-        score = sum(abs(p - a) for p, a in deltas)
-        if best_score is None or score < best_score:
-            best_score, best_plan = score, list(planned)
-        if all(abs(p - a) <= 1 for p, a in deltas):
-            converged = True
-            break
-        print('pass %d: planned %s, actual %s; replanning ...'
-              % (pass_no, [p for p, _ in deltas], [a for _, a in deltas]))
-        totals = [None if a is None else max(1, (p + a + 1) // 2)
-                  for p, a in zip(planned, actuals)]
-        key = tuple(totals)
-        if key in tried:
-            # no integer plan satisfies every chapter: the counts cycle.
-            break
-        tried.add(key)
-    if not converged:
-        if best_plan is not None and best_plan != planned:
-            print('plan is cycling; settling on the closest plan %s'
-                  % [p for p in best_plan if p])
-            files, planned = build_tex(cfg, chapters, best_plan)
-            write_project(files)
-            compile_pdf(proj_dir, out_pdf)
-        print('note: the page plan cannot settle exactly; the final spread '
-              'lands within a page or two of the "to" settings')
+    # one pass: every paragraph's settings are known up front
+    files = build_tex(cfg, chapters)
+    for rel, text in files.items():
+        p = proj_dir / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding='utf-8')
+    print('wrote %s/ (%s + %d chapter files)'
+          % (proj_dir, MAIN_TEX,
+             sum(1 for r in files if r.startswith('chapters/'))))
+    if args.tex_only:
+        print_summary(chapters)
+        return
+    aux, total_pages = compile_pdf(proj_dir, out_pdf)
     print('wrote %s' % out_pdf)
+    print_summary(chapters, aux, total_pages)
 
 
 if __name__ == '__main__':

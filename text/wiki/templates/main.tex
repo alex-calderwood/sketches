@@ -11,15 +11,17 @@
 %   style/book.tex              page size, margins, fonts, spacing, running
 %                               heads, title page
 %   style/chapters.tex          chapter formatting: headings, phrase colors,
-%                               punctuation, preface headings, page plans
-%   style/chapbook-leading.lua  per-line leading for interpolated renders
+%                               punctuation, paragraphs, preface headings
+%   style/chapbook-paragraphs.lua  puts paragraph lines on the correct
+%                               side of each page
 %   chapters/NN-name.tex        one file per chapter: a style block (its
-%                               colors and page plan) above its content
+%                               colors) above its paragraphs, each with
+%                               its own spacing and margins
 %
 % Each chapter file stands on its own, so a chapter can be taken from
 % another build folder: copy its file into chapters/ and point its
 % input line below at it.
-% Compile with LuaLaTeX (the fonts and per-line leading need it).
+% Compile with LuaLaTeX (the fonts and paragraph placement need it).
 % On Overleaf: Menu > Compiler > LuaLaTeX (the latexmkrc file selects it too).
 
 \documentclass[11pt,twoside]{article}

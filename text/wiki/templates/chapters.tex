@@ -6,17 +6,21 @@
 % style/chapters.tex
 %
 % This file decides how the chapters and the preface look: their titles,
-% the colors of the clips, the preface headings, and the shifting page
-% layout of rendered chapters. The page itself (size, margins, fonts)
+% the colors and fonts of the clips, the paragraphs the clips are set
+% in, and the preface headings. The page itself (size, margins, fonts)
 % is in style/book.tex.
 %
 % It comes from md2pdf's templates/chapters.tex. Edit that file to change
 % every future build, or this copy to change only this build.
 %
 % The chapter files in chapters/ use the commands defined here:
-%   \beginpreface{Title} ... \finishpreface                  the preface
-%   \beginchapter{Title} ... \finishchapter                  a regular chapter
-%   \beginrenderedchapter{Title} ... \finishrenderedchapter  a chapter with a render
+%   \beginpreface{Title} ... \finishpreface    the preface
+%   \beginchapter{Title} ... \finishchapter    a chapter
+%   \beginchapterwithtitlepage{Title} ... \finishchapter
+%                                              a chapter whose title
+%                                              has a page to itself
+%   \begin{clippara}{..}{..}{..}{..} ... \end{clippara}
+%                                              one paragraph of clips
 % =====================================================================
 \makeatletter
 
@@ -70,26 +74,34 @@
 \newcommand{\usefontpalette}[2]{%
   \def\chapbook@fpal{#1}\def\chapbook@fpaln{#2}\setcounter{chapbookfont}{0}}
 
+% the last clip's color and font, for \phrasecont
+\def\chapbook@lastcolor{black}
+\let\chapbook@lastfont\relax
+
 % \phrase{text}: one clip, in the next color (and the next font)
 \newcommand{\phrase}[1]{%
   \begingroup
   \ifnum\chapbook@fpaln>0
-    \csname chapbook@font@\chapbook@fpal @\arabic{chapbookfont}\endcsname
+    \expandafter\global\expandafter\let\expandafter\chapbook@lastfont
+      \csname chapbook@font@\chapbook@fpal @\arabic{chapbookfont}\endcsname
     \stepcounter{chapbookfont}%
     \ifnum\value{chapbookfont}<\chapbook@fpaln\relax\else
       \setcounter{chapbookfont}{0}\fi
+  \else
+    \global\let\chapbook@lastfont\relax
   \fi
-  \textcolor{\chapbook@pal\arabic{chapbookphrase}}{#1}%
+  \xdef\chapbook@lastcolor{\chapbook@pal\arabic{chapbookphrase}}%
+  \chapbook@lastfont
+  \textcolor{\chapbook@lastcolor}{#1}%
   \endgroup
   \stepcounter{chapbookphrase}%
   \ifnum\value{chapbookphrase}<\chapbook@paln\relax\else
     \setcounter{chapbookphrase}{0}\fi}
 
-% \clipspace: what #br in a clip becomes -- end the line, then one blank
-% line. It stays inside the chapter's single paragraph (a real paragraph
-% break would restart a rendered chapter's line widths), so the space is
-% always a whole number of lines: for more, repeat \mbox{}\newline.
-\newcommand{\clipspace}{\newline\mbox{}\newline}
+% \phrasecont{text}: the rest of a clip that a #br split across two
+% paragraphs, in that clip's color and font
+\newcommand{\phrasecont}[1]{%
+  {\chapbook@lastfont\textcolor{\chapbook@lastcolor}{#1}}}
 
 % \addedpunct{mark}: a period added by the build, or a #punct tag's mark
 \newcommand{\addedpunct}[1]{%
@@ -104,37 +116,85 @@
 
 
 % =====================================================================
-% A CHAPTER'S OWN SETTINGS
-% These let a chapter file override the book's layout for itself only.
-% md2pdf writes them into the chapter's style block, just above its
-% text; each chapter resets them when it ends, so they never leak into
-% the next one.
-%   \chaptergeometry{...}  its own margins (keys as for \newgeometry)
-%   \chapterspacing{s}     its own line spacing        (rendered chapters)
-%   \chapterparshape{...}  the width of every line     (rendered chapters)
-%   \chapterleading{...}   line spacing page by page   (rendered chapters)
-% The last three are worked out by md2pdf for the chapter's exact text,
-% so regenerate rather than edit them by hand.
+% PARAGRAPHS
+% This sets the paragraphs the clips run in. #br in the markdown starts
+% a new one, and each carries its own settings, which md2pdf writes in
+% (stepping them from a render's from: to its to:, paragraph by
+% paragraph):
+%   \begin{clippara}{line spacing}{inner margin}{outer margin}{space above}
+% Line spacing is a multiple of single spacing, as in Word, and exact
+% even when lines touch or overlap: 1 = single spaced, 0 = every line
+% printed on top of the last (the lowest md2pdf allows). Space above
+% is extra space on top of the usual line step (paragraph_space, a
+% fixed distance that doesn't change with line spacing). It can be
+% negative, pulling the paragraph up over the one before it.
+% A paragraph keeps its width across a page break; its lines are moved
+% to the right side of each page as the page is printed (see
+% style/chapbook-paragraphs.lua), so "inner" is always the binding side.
+% =====================================================================
+% single spacing for the 11pt type (line spacing 1 = this)
+\newdimen\chapbook@base
+\chapbook@base=13.6pt
+
+\newenvironment{clippara}[4]{%
+  \par
+  \parskip=0pt
+  \vskip #4\relax                            % space above
+  % the paragraph's width, and its line spacing, kept exact even when
+  % lines would touch or overlap
+  \hsize=\dimexpr\paperwidth-#2-#3\relax
+  \baselineskip=#1\chapbook@base
+  \lineskiplimit=-\maxdimen
+  % how far to move its lines on a right-hand page / a left-hand page
+  \directlua{chapbook.para(
+    \number\dimexpr #2-1in-\hoffset-\oddsidemargin\relax,
+    \number\dimexpr #3-1in-\hoffset-\evensidemargin\relax)}%
+  \noindent\ignorespaces}
+ {\par\directlua{chapbook.done()}}
+
+% move each page's paragraph lines just before the page is printed
+\AddToHook{shipout/before}{%
+  \directlua{chapbook.ship(\number\ShipoutBox, \number\value{page})}}
+
+
+% =====================================================================
+% A CHAPTER'S OWN MARGINS
+% md2pdf writes \chaptergeometry{...} into the style block of a chapter
+% (or the preface) that has margins: of its own in book.yaml. It takes
+% the same keys as \newgeometry, applies to that chapter's pages only,
+% and is forgotten when the chapter ends.
 % =====================================================================
 \let\chapbook@geometry\@empty
-\let\chapbook@stretch\@empty
-\let\chapbook@parshape\@empty
-\let\chapbook@leading\@empty
 \newcommand{\chaptergeometry}[1]{\def\chapbook@geometry{#1}}
-\newcommand{\chapterspacing}[1]{\def\chapbook@stretch{#1}}
-\newcommand{\chapterparshape}[1]{\def\chapbook@parshape{#1}}
-\newcommand{\chapterleading}[1]{\def\chapbook@leading{#1}}
 
-% Counts chapters (the preface included). md2pdf reads back the page
-% each one starts and ends on, to plan rendered chapters.
+% Counts chapters (the preface included); the labels at each chapter's
+% start and end let md2pdf report how many pages each one took.
 \newcounter{chapbookchapter}
+
+% start a chapter's pages: a new page, its own margins if it has some,
+% its title in the running head
+\newcommand{\chapbook@start}[1]{%
+  \clearpage
+  \stepcounter{chapbookchapter}%
+  \ifx\chapbook@geometry\@empty\else
+    \expandafter\newgeometry\expandafter{\chapbook@geometry}%
+  \fi
+  \renewcommand{\currentchapter}{#1}%     the running head
+  \thispagestyle{plain}%
+  \label{chapbook-\arabic{chapbookchapter}-start}}
+% ...and end them, back to the book's margins
+\newcommand{\chapbook@finish}{%
+  \par
+  \label{chapbook-\arabic{chapbookchapter}-end}%
+  \ifx\chapbook@geometry\@empty\else\restoregeometry\fi
+  \let\chapbook@geometry\@empty}
 
 
 % =====================================================================
 % THE PREFACE
 % This lays out the preface: plain paragraphs in black, no clip colors,
-% with its title at the top of a new page like a regular chapter. Its
-% markdown headings and quotes become:
+% with its title at the top of a new page like a chapter. Its markdown
+% headings and quotes become:
 %   ## Heading      -> \prosesection     (bold, a little space around it)
 %   ### Heading     -> \prosesubsection  (bold)
 %   > quoted lines  -> prosequote        (indented on both sides)
@@ -144,22 +204,11 @@
 \def\chapbook@noindentnext{\everypar{{\setbox\z@\lastbox}\everypar{}}}
 
 \newcommand{\beginpreface}[1]{%
-  \clearpage
-  \stepcounter{chapbookchapter}%
-  % its own margins, if book.yaml gives it some
-  \ifx\chapbook@geometry\@empty\else
-    \expandafter\newgeometry\expandafter{\chapbook@geometry}%
-  \fi
-  \renewcommand{\currentchapter}{#1}%     the running head
-  \thispagestyle{plain}%
+  \chapbook@start{#1}%
   \chapterheading{#1}%
-  \label{chapbook-\arabic{chapbookchapter}-start}%
   \vspace{1.5em}%                         space under the title
   \chapbook@noindentnext}
-\newcommand{\finishpreface}{%
-  \par\label{chapbook-\arabic{chapbookchapter}-end}%
-  \ifx\chapbook@geometry\@empty\else\restoregeometry\fi
-  \let\chapbook@geometry\@empty}
+\newcommand{\finishpreface}{\chapbook@finish}
 
 % ## Heading
 \newcommand{\prosesection}[1]{%
@@ -175,77 +224,33 @@
 
 
 % =====================================================================
-% REGULAR CHAPTERS
-% This lays out a chapter with no render: its title at the top of a new
-% page, then all its clips run together as one paragraph. A chapter
-% with margins: in book.yaml gets them here, for its pages only.
+% CHAPTERS
+% This lays out a chapter, then its paragraphs of clips (each a
+% clippara, above), in one of two ways:
+%   \beginchapter{Title}                the title at the top of a new
+%                                       page, the text right under it
+%   \beginchapterwithtitlepage{Title}   the title alone on a right-hand
+%                                       page, a third of the way down,
+%                                       the text starting on the next
+%                                       page (md2pdf uses this for
+%                                       chapters with a render)
+% Either ends with \finishchapter. A chapter with margins: in book.yaml
+% gets them here, for its pages only.
 % =====================================================================
 \newcommand{\beginchapter}[1]{%
-  \clearpage
-  \stepcounter{chapbookchapter}%
-  % its own margins, if book.yaml gives it some
-  \ifx\chapbook@geometry\@empty\else
-    \expandafter\newgeometry\expandafter{\chapbook@geometry}%
-  \fi
-  \renewcommand{\currentchapter}{#1}%     the running head
-  \thispagestyle{plain}%
+  \chapbook@start{#1}%
   \chapterheading{#1}%
-  \vspace{1.5em}%                         space under the title
-  \label{chapbook-\arabic{chapbookchapter}-start}%
-  \noindent\ignorespaces}
-\newcommand{\finishchapter}{%
-  \par\label{chapbook-\arabic{chapbookchapter}-end}%
-  \ifx\chapbook@geometry\@empty\else\restoregeometry\fi
-  \let\chapbook@geometry\@empty}
+  \vspace{1.5em}}%                        space under the title
 
-
-% =====================================================================
-% RENDERED CHAPTERS
-% This lays out a chapter that uses a render from book.yaml, where the
-% margins and line spacing shift page by page. The title gets a page of
-% its own (a right-hand page), so the text can start at the top of the
-% facing left-hand page, which is where md2pdf's page plan begins. The
-% chapter then applies the plan from its style block while its text
-% runs, and puts the book's layout back afterwards.
-% =====================================================================
-% the title page: alone on a right-hand page, a third of the way down
-\newcommand{\renderedheadingpage}[1]{%
+\newcommand{\beginchapterwithtitlepage}[1]{%
   \clearpage
+  % move on to a right-hand page, leaving a blank page if need be
   \ifodd\value{page}\else\hbox{}\thispagestyle{empty}\clearpage\fi
-  \renewcommand{\currentchapter}{#1}%
-  \thispagestyle{plain}%
+  \chapbook@start{#1}%
   \vspace*{0.3\textheight}%
   \chapterheading{#1}%
   \clearpage}
 
-\newcommand{\beginrenderedchapter}[1]{%
-  \stepcounter{chapbookchapter}%
-  \renderedheadingpage{#1}%
-  % switch to the chapter's own page geometry
-  \ifx\chapbook@geometry\@empty\else
-    \expandafter\newgeometry\expandafter{\chapbook@geometry}%
-  \fi
-  \begingroup
-  % then its spacing, its line widths, and its page-by-page leading
-  \ifx\chapbook@stretch\@empty\else\setstretch{\chapbook@stretch}\fi
-  \ifx\chapbook@parshape\@empty\else\parshape\chapbook@parshape\relax\fi
-  \ifx\chapbook@leading\@empty\else
-    \directlua{chapbook.start({\chapbook@leading})}%
-  \fi
-  \noindent\label{chapbook-\arabic{chapbookchapter}-start}\ignorespaces}
-
-\newcommand{\finishrenderedchapter}{%
-  \par
-  \ifx\chapbook@leading\@empty\else
-    \directlua{chapbook.stop()}%
-  \fi
-  \label{chapbook-\arabic{chapbookchapter}-end}%
-  \endgroup
-  % back to the book's layout, and forget this chapter's settings
-  \ifx\chapbook@geometry\@empty\else\restoregeometry\fi
-  \let\chapbook@geometry\@empty
-  \let\chapbook@stretch\@empty
-  \let\chapbook@parshape\@empty
-  \let\chapbook@leading\@empty}
+\newcommand{\finishchapter}{\chapbook@finish}
 
 \makeatother

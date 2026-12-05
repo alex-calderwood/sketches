@@ -13,6 +13,54 @@ Cosmic Egg
 
 # Clips
 
+#// Unordered Clips
+
+ In [Hindu mythology](https://en.wikipedia.org/wiki/Hindu_mythology "Hindu mythology"), 
+a **fetish** is an object believed to have [supernatural](https://en.wikipedia.org/wiki/Supernatural "Supernatural") powers,
+
+the long Flute Lure myth
+
+light from remote galaxies was redshifted, which was gradually accepted as meaning that all galaxies (except Andromeda) are receding from the Earth
+
+A German black metal band "Dark Fortress" also released an album titled "Ylem". Synaesthesia, a trance classic
+
+Pythagoreans believed in a _[musica universalis](https://en.wikipedia.org/wiki/Musica_universalis "Musica universalis")_.
+
+when all names are negated, "divine silence, darkness, and unknowing" will follow
+
+who begat him after an incestuous affair.
+
+The [Beaver](https://en.wikipedia.org/wiki/American_Beaver "American Beaver") replies, "Only the oeh-dah[[d]](https://en.wikipedia.org/wiki/Haudenosaunee_mythology#cite_note-16) (transl. earth) from the bottom of our great sea can hold it. I will get some."
+
+#br
+
+Traditionally, the stories were poetic and delivered in metaphors.
+
+when all names are negated, "divine silence, darkness, and unknowing" will follow 
+
+Traditionally, no stories were told during the summer months in accordance with the law of the _[dzögä́:ö’](https://en.wikipedia.org/wiki/Jogah "Jogah")_ (transl. Little People).[[8]](https://en.wikipedia.org/wiki/Haudenosaunee_mythology#cite_note-:0-8) Violators were said to suffer an omen or great evils, such as a being stung on the lips by a bee or being strangled by a snake while sleeping
+
+
+"divine silence, darkness, and unknowing" will follow when all names are negated, "divine silence, darkness, and unknowing" will follow when all names are negated, "divine silence, darkness, and unknowing" will follow when all names are negated, "divine silence, darkness, and unknowing" will follow when all names are negated, "divine silence, darkness, and unknowing" will follow when all names are negated, "divine silence, darkness, and unknowing" will follow when all names are negated, "divine silence, darkness, and unknowing" will follow 
+
+#br
+
+Characters often are conceived and grow to maturity within miraculously short periods.
+
+A creation myth was lacking in this region.
+
+the **Cosmic Man** is an archetypal figure that appears in [creation myths](https://en.wikipedia.org/wiki/Creation_myth "Creation myth") of a wide variety of [mythology](https://en.wikipedia.org/wiki/Mythology "Mythology"). Generally, he is described as helpful or positive, and serves as a seed for the creation of the world
+
+Ralph Alpher, proposed the name ylem for the primordial substance that existed between the Big Crunch of the previous universe and the Big Bang of our own
+
+He is depicted as having unblinking bulging eyes, long talons, and yellow tusks that protruded past his lips.
+ 
+In modern understanding, the "ylem" ~~as described by Gamow~~ was the primordial [plasma](https://en.wikipedia.org/wiki/Plasma_\(physics\) "Plasma (physics)"), formed in [baryogenesis](https://en.wikipedia.org/wiki/Baryogenesis)
+ 
+the term _ylem_ was resuscitated by Alpher
+
+#br
+
 
 Ginnungagap is the primordial, magical void
 
@@ -80,10 +128,14 @@ the Earth is represented by the inner round yolk within
 
 as is reflected by the [Latin proverb](https://en.wikipedia.org/wiki/List_of_Latin_phrases "List of Latin phrases") _omne vivum ex ovo_ ('all life comes from an egg')
 
+#/n
+
 *From the yolk, the upper portion,*
 *Now became the sun's bright lustre;*
 *From the white, the upper portion,*
 *Rose the moon*
+
+#br
 
 the mother of [Ganesh](https://en.wikipedia.org/wiki/Ganesh "Ganesh"), [Parvati](https://en.wikipedia.org/wiki/Parvati "Parvati"), made Ganesh from her skin.
 
@@ -94,6 +146,8 @@ the mother of [Ganesh](https://en.wikipedia.org/wiki/Ganesh "Ganesh"), [Parvat
 the mother falsely accused of giving birth to strange children
 
 she warms the _[pneuma](https://en.wikipedia.org/wiki/Pneuma "Pneuma")_ and [spontaneously generates](https://en.wikipedia.org/wiki/Spontaneous_generation "Spontaneous generation") the serpent [Ophion](https://en.wikipedia.org/wiki/Ophion_\(god\) "Ophion (god)"), who mates with her.
+
+His twin brother Long Teeth was magically generated from the afterbirth
 
 Enkidu is created by the goddess Aruru out of clay
 
@@ -123,6 +177,8 @@ a fierce struggle against [Apep](https://en.wikipedia.org/wiki/Apep "Apep"), th
 
 Silver Fox makes an artistic proposal: "We will sing the world".
 
+The Earth was a thought in the mind of _Hawëni:yo_
+
 the universe, to the surprise even of its Maker, became almost perfect.
 
 #br
@@ -136,6 +192,8 @@ This _[axis mundi](https://en.wikipedia.org/wiki/Axis_mundi "Axis mundi")_ is 
 a Cosmic Tree whose branches reach heaven and whose roots reach hell
 
  [Hereros](https://en.wikipedia.org/wiki/Hereros "Hereros") tells of a sky god who has abandoned mankind to lesser divinities
+
+He orders the uprooting of the council tree and he looks through the hole, down into the depths.
 
 It is also said that the [stars](https://en.wikipedia.org/wiki/Star "Star") were placed in the [sky](https://en.wikipedia.org/wiki/Sky "Sky") at this point.
 
@@ -254,6 +312,8 @@ Pytajovái, god of war #nopunct,
 
 **The Celestial Jaguar** #nopunct,
 
+Hahgwehdiyu heals disease, defeats [demons](https://en.wikipedia.org/wiki/Demon "Demon"),
+
 Pachamama embodies the interconnectedness of life and nature,
 
 there is the Great Thunder and his sons, the two Thunder Boys, who live in the land of the west above the sky vault. They dress in lightning and rainbows.
@@ -297,11 +357,21 @@ He "is aggressive to men" and arouses sexual desires in women.
 
 A giant [moth](https://en.wikipedia.org/wiki/Moth "Moth") [cocoon](https://en.wikipedia.org/wiki/Cocoon_\(silk\) "Cocoon (silk)"), which symbolized the "heart of the world", was another fetish, and harder to obtain.
 
+They consider the [Sierra Nevada de Santa Marta](https://en.wikipedia.org/wiki/Sierra_Nevada_de_Santa_Marta "Sierra Nevada de Santa Marta") to be the [heart](https://en.wikipedia.org/wiki/Heart "Heart") of the world, and believe that the well-being of the rest of the world depends on it.
+
 good and evil animals decide whether or not the world should be forever dark
 
 he helps orchestrate the plan to lure the sun goddess [Amaterasu](https://en.wikipedia.org/wiki/Amaterasu "Amaterasu") out of her cave, restoring light to the world
 
 a [solar deity](https://en.wikipedia.org/wiki/Solar_deity "Solar deity") who underwent a mystic marriage to a [goddess](https://en.wikipedia.org/wiki/Goddess "Goddess") of the Earth, died at the harvest and was reincarnated in the spring
+
+corn poured out of Corn Woman's thigh after she scratched it
+
+From Tekawerahkwa's body parts grow various crops: the spirits of the corn, beans, and squash come from her breasts, hands, and navel respectively; [sunflowers](https://en.wikipedia.org/wiki/Common_sunflower "Common sunflower") from her legs; [strawberries](https://en.wikipedia.org/wiki/Fragaria_virginiana "Fragaria virginiana") from her heart; tobacco from her head; and [purple potatoes](https://en.wikipedia.org/wiki/Potato "Potato") or [sunchokes](https://en.wikipedia.org/wiki/Jerusalem_artichoke "Jerusalem artichoke") from her feet.
+
+
+
+He wraps her in light and drops her down through the hole.
 
 the women would mourn the death of Adonis, tearing their clothes and beating their breasts in a public display of grief
 
@@ -310,6 +380,8 @@ The plants would sprout but soon wither and die
 A pochard swooped down and impregnated her: as a result, six golden cosmic eggs were birthed or laid, as well as an iron egg.
 
 These myths seem especially common among cultures that grow crops, particularly tubers.
+
+The moral of the story is to judge people based on their character, not their looks.
 
 there is only a fragmentary record of their traditions
 
@@ -339,9 +411,19 @@ and the part about the sister and brother becoming the sun and moon.
 
 progenitors pass through a series of worlds and metamorphoses
 
+One day while O-na-tah, the spirit of the corn, is wandering alone,
+
 she transforms into an [eel](https://en.wikipedia.org/wiki/Eel "Eel"), [wolf](https://en.wikipedia.org/wiki/Wolf "Wolf"), and cow #punct,
 
+Any being possessing orenda may transform himself into any form
+
+the canoe is seen falling to destruction, but the girl disappears.
+
 the flowers from girl's garden transform into butterflies to fly around her resting cradle to accompany her during her transition
+
+into the shape of a crane #punct 
+
+he transforms himself into an invincible war canoe
 
 transforming her into a flattened fish as she left her children
 
@@ -359,26 +441,34 @@ thought to be the Salmon of Knowledge
 
 Fionn ate the salmon and in so doing gained all the knowledge of the world.
 
-#br
+Orishas do not "come down" from the spiritual plane to eat (literally speaking) the animal being offered.
 
+worlds are stacked vertically beneath the earth and the waters (s’àk e o pèj mòy - world of the umari and the spirits) and above them, towards the infinite sky #punct,
+
+feature several worlds superimposed on each other
+#br
 
 Tapirs of various colors originated from "the star people, who are bees and wasps"
 
 [Coyote](https://en.wikipedia.org/wiki/Coyote_\(mythology\) "Coyote (mythology)"), the [trickster](https://en.wikipedia.org/wiki/Trickster "Trickster"), is an important being that
 
-
-They consider the [Sierra Nevada de Santa Marta](https://en.wikipedia.org/wiki/Sierra_Nevada_de_Santa_Marta "Sierra Nevada de Santa Marta") to be the [heart](https://en.wikipedia.org/wiki/Heart "Heart") of the world, and believe that the well-being of the rest of the world depends on it.
+[TODO]
 
 #br
 
 
-feature several worlds superimposed on each other
-
-worlds are stacked vertically beneath the earth and the waters (s’àk e o pèj mòy - world of the umari and the spirits) and above them, towards the infinite sky
-
-Orishas do not "come down" from the spiritual plane to eat (literally speaking) the animal being offered.
-
 the universe takes on the form of a sphere and has four beams supporting its structure. Within this universe, the subterranean world is inhabited by ferocious animals and ants, the earth is the level where humans live and the sky is divided into seven levels where abysses, lakes and the eternal fire of the sun exist
+
+
+The Great Peacemaker's name, Deganawida, means 'Two River Currents Flowing Together'. Some of the numerous legends about the Great Peacemaker have conflicting information. It is reported that he was born a [Huron](https://en.wikipedia.org/wiki/Wendat_people "Wendat people"), and by some accounts, his mother was a [virgin](https://en.wikipedia.org/wiki/Virginity "Virginity"), making the [birth miraculous](https://en.wikipedia.org/wiki/Miraculous_births "Miraculous births").
+
+revere the Peacemaker as a [Manifestation of God](https://en.wikipedia.org/wiki/Manifestation_of_God_\(Baháʼí_Faith\) "Manifestation of God (Baháʼí Faith)").
+
+At one settlement, when asked who he was, the Great Peacemaker answered, "I am the man who is called on earth by the name of Dekanahwideh, and I have just come from the west and am now going east for the purpose of propagating peace so that the shedding of human blood might cease among you."
+
+Peacemaker's canoe could fly,
+
+the confederation of the original Thirteen Colonies into one republic was influenced by the political system developed by the Iroquois Confederacy
 
 #br
 
@@ -390,6 +480,8 @@ a group of "anti-gods" or adversarial beings oppose the main pantheon
 thus the intellectualizing gods are followed by a triad of psychic gods.
 
 the [Aesir](https://en.wikipedia.org/wiki/%C3%86sir "Æsir") and [Vanir](https://en.wikipedia.org/wiki/Vanir "Vanir") are two distinct groups of gods who initially waged a war against each other, but eventually reconciled
+
+A third tier may also have existed, made up of specialist deities such as the god of snakebite-cures
 
 the distinction between the _akousmatikoi_ ("those who listen"), who are conventionally regarded as more concerned with religious, and ritual elements, and associated with the oral tradition, and the _mathematikoi_ ("those who learn")
 
@@ -439,13 +531,17 @@ the ground begins to sink away
 
 a female sky deity falls from the heavens, and certain animals, the [beaver](https://en.wikipedia.org/wiki/Beaver "Beaver"), the [otter](https://en.wikipedia.org/wiki/Otter "Otter"), the [duck](https://en.wikipedia.org/wiki/Duck "Duck"), and the [muskrat](https://en.wikipedia.org/wiki/Muskrat "Muskrat") dive in the waters to fetch mud to construct an island
 
+The Beaver dives down but never returns.
+
 Old Man Coyote encourages one of the ducks to dive, which he does, and after a nervous wait #punct
 
 Coyote sends Turtle diving into the ocean for some "earth".
 
 Hibil married Zahreil during his [descent](https://en.wikipedia.org/wiki/Trip_into_the_underworld)
 
-Hawk dives but fails to find any earth the first day.
+Hawk dives but fails to find any earth the first day #punct 
+
+the [Muskrat](https://en.wikipedia.org/wiki/Muskrat "Muskrat") returns with some Oeh-dah in his paws.
 
 As the girl falls from the skies, two swans rescue her on their backs.
 
@@ -457,9 +553,13 @@ he received from him a gift of as much xirang as his magical black tortoise coul
 
 This translates literally to "the great repository which brings forth existence"
 
-the text introduced the prized concepts such as _Rta_ (active realization of truth, cosmic harmony) which inspired the later Hindu concept of [Dharma](https://en.wikipedia.org/wiki/Dharma "Dharma").
+This is how Hah-nu-nah[[e]](https://en.wikipedia.org/wiki/Haudenosaunee_mythology#cite_note-17), the Turtle, came to be the earth bearer. When he moves, the sea gets rough and the earth shakes.
+
+(Sky Woman) goes to the island,
 
 they decide to travel together, getting themselves into various situations that eventually creates all animals of the Earth
+
+the text introduced the prized concepts such as _Rta_ (active realization of truth, cosmic harmony) which inspired the later Hindu concept of [Dharma](https://en.wikipedia.org/wiki/Dharma "Dharma").
 
 #br
 
@@ -487,9 +587,10 @@ Imrou-l-Qais will only marry the woman who can solve his riddle.
 
 "What is the center of the universe?", "What is the semen of the cosmic horse?"
 
+In this question, the spider is standing in debate with the [beetle](https://en.wikipedia.org/wiki/Beetle "Beetle"): the latter proposes, that human life should end in death
+
 When he woke, she told him that he was what she valued most in the castle; he took her back with him to the castle and once again recognized her as his wife.
 
-In this question, the spider is standing in debate with the [beetle](https://en.wikipedia.org/wiki/Beetle "Beetle"): the latter proposes, that human life should end in death
 
 #br
 
@@ -532,19 +633,14 @@ They further construct another earth in opposition to ours to which they give th
 Topics include Yggdrasil, an immense and central sacred tree along with the [nine worlds](https://en.wikipedia.org/wiki/Nine_worlds "Nine worlds"), including [Asgard](https://en.wikipedia.org/wiki/Asgard "Asgard"), [Jötunheimr](https://en.wikipedia.org/wiki/J%C3%B6tunheimr "Jötunheimr") and [Midgard](https://en.wikipedia.org/wiki/Midgard "Midgard") to name a few.
 
 
-
-
-
 #br
-
-
 
 in the beginning there was no death
 
 it was the result of a debate between two people or animals in which one would favour death and the other immortality
 
 [Raven](https://en.wikipedia.org/wiki/Raven_in_mythology#North_American "Raven in mythology") wanted death as there would otherwise be too many men. [Coyote](https://en.wikipedia.org/wiki/Coyote_\(mythology\) "Coyote (mythology)") preferred sleep to death but was outvoted by Crow, Fly and Maggot
-
+	 
 Atropos (known as the one who cuts the thread of life) #punct
 
 believed that limited and unlimited things were the components of the cosmos, and these had existed ever since.
@@ -555,15 +651,13 @@ Old Man and Old Woman arguing over whether people should die
 
 Now the eye winks, and every time the eye of Owuo winks, someone dies.
 
+By repeatedly killing, one can continually accumulate power through the replacement of old _arutam_ souls with new ones. This “trade-in” mechanism is an important feature
 
 death being one of the results of his opening of [Pandora's box](https://en.wikipedia.org/wiki/Pandora's_box "Pandora's box"), which she brought with her
 
-
-
-
 Her body formed the earth and solar system upon death
 
-
+#br
 
 **Afterward**
 
@@ -579,13 +673,11 @@ In the oral literature of native California, the lines between these genres are 
 
 the stories often have a composite character.
 
-[Iranians of the pre-Islamic era](https://en.wikipedia.org/wiki/History_of_Iran "History of Iran") worshipped all these figures,
+[Iranians of the pre-Islamic era](https://en.wikipedia.org/wiki/History_of_Iran "History of Iran") worshipped all these figures #punct:
 
 Angels in [post-exilic Judaism](https://en.wikipedia.org/wiki/Second_Temple_Judaism "Second Temple Judaism") #punct,
 
 The [saints](https://en.wikipedia.org/wiki/Saints "Saints") #punct,
-
-A third tier may also have existed, made up of specialist deities such as the god of snakebite-cures
 
 reveal striking similarities in their core elements, including divine warnings, ark construction, and the preservation of righteousness
 
@@ -600,43 +692,13 @@ an emerging diversity of thought, including monotheism, polytheism, henotheism a
 
 # Unordered Clips
 
+
+The [Beaver](https://en.wikipedia.org/wiki/American_Beaver "American Beaver") replies, "Only the oeh-dah[[d]](https://en.wikipedia.org/wiki/Haudenosaunee_mythology#cite_note-16) (transl. earth) from the bottom of our great sea can hold it. I will get some."
+
 ----
 
-the **Cosmic Man** is an archetypal figure that appears in [creation myths](https://en.wikipedia.org/wiki/Creation_myth "Creation myth") of a wide variety of [mythology](https://en.wikipedia.org/wiki/Mythology "Mythology"). Generally, he is described as helpful or positive, and serves as a seed for the creation of the world
-
- In [Hindu mythology](https://en.wikipedia.org/wiki/Hindu_mythology "Hindu mythology"), 
-a **fetish** is an object believed to have [supernatural](https://en.wikipedia.org/wiki/Supernatural "Supernatural") powers,
-
-the long Flute Lure myth
-
-light from remote galaxies was redshifted, which was gradually accepted as meaning that all galaxies (except Andromeda) are receding from the Earth
-
-A German black metal band "Dark Fortress" also released an album titled "Ylem". Synaesthesia, a trance classic
-
-Pythagoreans believed in a _[musica universalis](https://en.wikipedia.org/wiki/Musica_universalis "Musica universalis")_.
-
-when all names are negated, "divine silence, darkness, and unknowing" will follow
-
-who begat him after an incestuous affair.
-
-Characters often are conceived and grow to maturity within miraculously short periods.
-
-A creation myth was lacking in this region.
 
 
-
-
-
-#br
-Ralph Alpher, proposed the name ylem for the primordial substance that existed between the Big Crunch of the previous universe and the Big Bang of our own
-
-He is depicted as having unblinking bulging eyes, long talons, and yellow tusks that protruded past his lips.
- 
-In modern understanding, the "ylem" ~~as described by Gamow~~ was the primordial [plasma](https://en.wikipedia.org/wiki/Plasma_\(physics\) "Plasma (physics)"), formed in [baryogenesis](https://en.wikipedia.org/wiki/Baryogenesis)
- 
-the term _ylem_ was resuscitated by Alpher
-
-#br
 ![[Screenshot 2026-12-04 at 12.08.01 PM.png]]
 
 ---
@@ -644,6 +706,7 @@ the term _ylem_ was resuscitated by Alpher
 
 [List of protoplasts in religion - Wikipedia](https://en.wikipedia.org/wiki/List_of_protoplasts_in_religion)
 
+https://en.wikipedia.org/wiki/List_of_peace_activists
 
 Other cosmogonies in ancient literature in https://en.wikipedia.org/wiki/Theogony
 
@@ -654,6 +717,8 @@ https://en.wikipedia.org/wiki/Native_American_religions
 
 https://en.wikipedia.org/wiki/Rigveda
 
+
+https://en.wikipedia.org/wiki/Haudenosaunee_mythology
 ----
 
 

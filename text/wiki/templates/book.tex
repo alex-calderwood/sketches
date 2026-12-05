@@ -5,14 +5,13 @@
 %%   <<INNER>> <<OUTER>> <<TOP>>  book margins (in)
 %%   <<TH>>                   text height (pt), locked to <<LINES>> whole lines
 %%   <<SPACING>>              line_spacing
-%%   <<TOPSKIP>>              \topskip (pt); the page plans assume it
+%%   <<TOPSKIP>>              \topskip (pt)
 %%   <<FONT>>                 \setmainfont line (font: in book.yaml, else Latin Modern Roman)
 %%   <<HEADING_FONT>>         \headingfont definition (heading_font: in book.yaml)
 %%   <<FALLBACK>>             font for missing characters (fallback_font: in book.yaml)
 %%   <<ADJ_LEFT>> <<ADJ_RIGHT>>  title page offset that undoes the binding margin
-%% Changing the 11pt body size, \topskip or the head height/sep here will
-%% throw off md2pdf's page plans for rendered chapters (its constants
-%% FONT_BASELINE_PT / TOPSKIP_PT would need to change to match).
+%% If you change the 11pt body size, also change single spacing to match:
+%% \chapbook@base in chapters.tex (13.6pt) and FONT_BASELINE_PT in md2pdf.py.
 % =====================================================================
 % style/book.tex
 %
@@ -30,8 +29,8 @@
 % PAGE SIZE AND MARGINS
 % This sets the paper size and the book's margins (margins: in
 % book.yaml). The inner margin is the binding side. The text area is
-% made exactly <<LINES>> lines tall (at line spacing <<SPACING>>), so
-% the page plans of rendered chapters line up with real page breaks.
+% made exactly <<LINES>> lines tall (at line spacing <<SPACING>>), so a
+% full page of evenly spaced text ends on a line.
 % =====================================================================
 \usepackage[paperwidth=<<PW>>in,paperheight=<<PH>>in,inner=<<INNER>>in,outer=<<OUTER>>in,
             top=<<TOP>>in,textheight=<<TH>>pt,headheight=14pt,headsep=16pt]{geometry}
@@ -58,16 +57,16 @@
 % PACKAGES
 % This loads the tools the rest of the book relies on: colors, line
 % spacing, running heads, finer spacing between letters, and the page
-% offset for the title page. The last line loads md2pdf's helper for
-% the shifting line spacing in rendered chapters; it does nothing
-% outside them.
+% offset for the title page. The last line loads md2pdf's helper that
+% puts each clip paragraph's lines on the correct side of the page; it
+% leaves everything else alone.
 % =====================================================================
 \usepackage{xcolor}
 \usepackage{setspace}
 \usepackage{fancyhdr}
 \usepackage{microtype}
 \usepackage{changepage}
-\directlua{dofile("style/chapbook-leading.lua")}
+\directlua{dofile("style/chapbook-paragraphs.lua")}
 
 
 % =====================================================================
@@ -75,10 +74,11 @@
 % This sets the line spacing (line_spacing: in book.yaml) and tells
 % LaTeX to break lines and pages wherever they fall, without stretching
 % pages to an even bottom or worrying about lone lines at a page's top
-% or bottom. The rendered chapters' page plans count on these settings.
+% or bottom. (Clip paragraphs set their own line spacing; this is the
+% preface's.)
 % =====================================================================
 \setstretch{<<SPACING>>}
-\setlength{\topskip}{<<TOPSKIP>>pt}   % the page plans assume this value
+\setlength{\topskip}{<<TOPSKIP>>pt}   % first baseline's distance from the page top
 \frenchspacing                       % one space after a period, not two
 \raggedbottom                        % pages end where the text ends
 \widowpenalty=0                      % allow single lines at a page top...

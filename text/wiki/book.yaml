@@ -3,12 +3,28 @@
 
 title: Ex Ovo      # <- book title (title page + output folder name)
 author: Alex Calderwood       # optional, shown under the title
-# font: Baskerville           # optional: any installed font name (tectonic/xelatex builds)
+
+# fonts: any installed font name. Leave both commented out for Latin Modern
+# (LaTeX's classic look). heading_font is the title page + chapter titles;
+# it defaults to the body font.
+# font: TeX Gyre Heros            # Wikipedia's look: Helvetica-like body text
+# heading_font: Linux Libertine O #   + Wikipedia's serif headings/wordmark
+# font: TeX Gyre Pagella          # Palatino-like
+# font: TeX Gyre Termes           # Times-like
+# font: EB Garamond
+# font: Libertinus Serif
+# font: Baskerville               # macOS system font (not available on Overleaf)
+# fallback_font: FandolSong-Regular.otf  # for characters the fonts above lack, e.g.
+#                                        # Chinese (混沌); this default ships with TeX Live
 
 section: Clips                # which H1 heading of each chapter to pull phrases from
 punctuate: true               # add a period to phrases that don't end in punctuation
-                              # clip tags: #nopunct = add nothing to this clip
-                              #            #punct:X = end it with X instead (e.g. #punct:… #punct:?!)
+                              # clip tags (#punct and #nopunct are interchangeable):
+                              #   #punct / #nopunct   = add nothing to this clip
+                              #   #punct… / #nopunct?! = end it with that mark instead
+                              #   #// = drop the rest of the clip (a comment)
+                              #   #/n = line break here
+                              #   #br = line break plus a blank line
 
 line_spacing: 1.05           # 1.0 = single spaced
 fill: 1.0                    # interpolation pacing: >1 reaches the "to" settings before the chapter's end, <1 stretches past it
@@ -18,7 +34,7 @@ margins:
   top: 0.85in
   bottom: 0.6in
 
-palettes:                      # phrase colors, cycled in order
+palettes:                      # phrase colors, cycled in order; a chapter picks one with color:
   first: 
     - "#295285"   # ink blue
     - "#B24C29"   # rust
@@ -41,37 +57,56 @@ palettes:                      # phrase colors, cycled in order
     - '#004f00'
     - '#003a00'
     - '#009209'
+  black: 
+    - '#000000'
 
-punctuation_palette:          # color of added punctuation (periods, #punct:X), keyed by the
-  default:                     # chapter's palette name; chapters with no match use "default"
+punctuation_palette:          # color of added punctuation (periods, #punctX); a chapter
+  default:                     # picks one with punctuation:, otherwise it gets "default"
     - "#000000"
-  first: 
+  first:
     - "#132740"
+  black:
+    - '#DD0000'
 
-renders: 
+font_palettes:                 # clip fonts, cycled in order (separately from the colors);
+  first:                       # a chapter picks one with fonts: (font names as for font:)
+    - Latin Modern Roman       # the book's default font
+    - TeX Gyre Heros           # Wikipedia's body font (Helvetica-like)
+  serifs:
+    - Latin Modern Roman
+    - TeX Gyre Pagella
+    - EB Garamond
+    - Libertinus Serif
+  mixed:
+    - TeX Gyre Heros           # Helvetica-like
+    - Linux Libertine O
+    - TeX Gyre Cursor          # Courier-like
+    - TeX Gyre Termes          # Times-like
+
+renders:
   - name: normal
   - name: expanding_columns
     from:
-      - line_spacing: 3.0
+      - line_spacing: 1.5
       - margins:
           - outer: 0.8in
           - inner: 0.8in
     to:
-      - line_spacing: 1.05
+      - line_spacing: 0.05
       - margins:
-          - outer: 0.8in
+          - outer: 0.6in
           - inner: 0.6in
   - name: squishing_columns
     from:
-      - line_spacing: 6.0
+      - line_spacing: 4.0
       - margins:
           - outer: 0.6in
           - inner: 0.6in
     to:
-      - line_spacing: 0.1
+      - line_spacing: 0.25
       - margins:
           - outer: 0.6in
-          - inner: 4.0in
+          - inner: 4.6in
   - name: lowering
     from:
       - margins:
@@ -90,17 +125,21 @@ preface:                       # optional; plain paragraphs (no clips/colors), p
     inner: 1.0in               # equal inner/outer = text block centered on the page
     outer: 1.0in
 
-chapters:
-  - file: data/Omne Vivum ex Ovo (Cosmic Egg).md
-    palette: third
+chapters:                      # per chapter: color:, punctuation:, fonts: (palette names
+                               # from above) and render:; all optional
+  - file: data/Hatch.md
+    color: black
+    punctuation: black
+    fonts: first
     render: expanding_columns
-  - file: data/Small lizard-like animals quickly.md
-    palette: second
+  - file: data/Extinction (Ex Ovo).md
+    color: second
     render: squishing_columns
   - file: data/physics wikipedia story.md
-    palette: first
+    color: first
+    punctuation: first
     render: lowering
   - file: data/the insane.md
-    palette: third
+    color: third
     render: expanding_columns
  

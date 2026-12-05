@@ -7,7 +7,7 @@ Small lizard-like animals quickly gave rise to many descendants
 
 Most pre-rainforest collapse tetrapods remained smaller, probably due to the land being primarily occupied by the gigantic millipedes, scorpions, and flying insects.
 
-For some reason, pelycosaurs were able to reach larger sizes before reptiles could, and this trend continued until
+For some reason, pelycosaurs were able to reach larger sizes before reptiles could, and this trend continued until #nopunct 
 
 floral assemblages were highly discrete and conservative and gave way to new ones without any transitional floras intermediate in composition with regards to the preceding one and succeeding one
 
@@ -17,9 +17,9 @@ As [plant matter](https://en.wikipedia.org/wiki/Plant_matter "Plant matter") f
 
 once the coal forests fragmented, the new environment was better suited to reptiles, which became more diverse and even varied their diet in the rapidly changing environment
 
-Gondwana was not considered a supercontinent by the earliest definition, since the landmasses of [Baltica](https://en.wikipedia.org/wiki/Baltica "Baltica"), [Laurentia](https://en.wikipedia.org/wiki/Laurentia "Laurentia"), and [Siberia](https://en.wikipedia.org/wiki/Siberia_\(continent\) "Siberia (continent)") were separated from it.[[5]](https://en.wikipedia.org/wiki/Gondwana#cite_note-Bradley-2011-5)
+Gondwana was not considered a supercontinent by the earliest definition, since the landmasses of [Baltica](https://en.wikipedia.org/wiki/Baltica "Baltica"), [Laurentia](https://en.wikipedia.org/wiki/Laurentia "Laurentia"), and [Siberia](https://en.wikipedia.org/wiki/Siberia_\(continent\) "Siberia (continent)") were separated from it.
 
-everal [orogenies](https://en.wikipedia.org/wiki/Orogeny "Orogeny"), collectively known as the [Pan-African orogeny](https://en.wikipedia.org/wiki/Pan-African_orogeny "Pan-African orogeny"), caused the continental fragments of a much older supercontinent, [Rodinia](https://en.wikipedia.org/wiki/Rodinia "Rodinia"), to amalgamate
+several [orogenies](https://en.wikipedia.org/wiki/Orogeny "Orogeny"), collectively known as the [Pan-African orogeny](https://en.wikipedia.org/wiki/Pan-African_orogeny "Pan-African orogeny"), caused the continental fragments of a much older supercontinent, [Rodinia](https://en.wikipedia.org/wiki/Rodinia "Rodinia"), to amalgamate
 
 most of western Gondwana had already been amalgamated
 
@@ -123,7 +123,7 @@ The event coincides precisely with a catastrophic decline in [carbon dioxide le
 
 The plant can grow at great speed in favourable conditions
 
-and can double its biomass over two to three days in such a climate.[[1]](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Azolla_event#cite_note-Brinkhuis2006-1)This rate of growth pushes the plants deep under away from sunlight where death and carbon sequestration occur.
+and can double its biomass over two to three days in such a climate. This rate of growth pushes the plants deep under away from sunlight where death and carbon sequestration occur.
 
 This low-density freshwater formed a [nepheloid layer](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Nepheloid_layer "Nepheloid layer"), floating on the surface of the dense sea
 

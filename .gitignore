@@ -9,3 +9,6 @@ passphrase.txt
 text/synonym_cache.db-journal
 
 synonym_cache.db
+
+# chapbook builds (md2pdf.py)
+text/wiki/out/

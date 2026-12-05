@@ -180,13 +180,13 @@ Maui nearly tricks her into giving him all of her nails, but she catches onto hi
 
 a man steals fire from a bird after he notices the bird cooking snails on burning sticks
 
+the [opossum](https://en.wikipedia.org/wiki/Opossum "Opossum") spread fire to humanity
+
 After death, parts of his body became physical parts of the [universe](https://en.wikipedia.org/wiki/Universe "Universe").
 
 Kujum-Chantu is a female cosmic giant who remained still. 
 
 Both Faust and Prometheus challenge divine boundaries
-
-the [opossum](https://en.wikipedia.org/wiki/Opossum "Opossum") spread fire to humanity
 
 [Supporters of nuclear power](https://en.wikipedia.org/wiki/Pro-nuclear_energy_movement "Pro-nuclear energy movement") have interpreted the anecdote more favorably.
 

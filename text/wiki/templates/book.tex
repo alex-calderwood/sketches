@@ -6,56 +6,96 @@
 %%   <<TH>>                   text height (pt), locked to <<LINES>> whole lines
 %%   <<SPACING>>              line_spacing
 %%   <<TOPSKIP>>              \topskip (pt); the page plans assume it
-%%   <<FONT>>                 \setmainfont line (font: in book.yaml)
+%%   <<FONT>>                 \setmainfont line (font: in book.yaml, else Latin Modern Roman)
+%%   <<HEADING_FONT>>         \headingfont definition (heading_font: in book.yaml)
+%%   <<FALLBACK>>             font for missing characters (fallback_font: in book.yaml)
 %%   <<ADJ_LEFT>> <<ADJ_RIGHT>>  title page offset that undoes the binding margin
 %% Changing the 11pt body size, \topskip or the head height/sep here will
-%% throw off md2pdf's page plans for interpolated chapters (its constants
+%% throw off md2pdf's page plans for rendered chapters (its constants
 %% FONT_BASELINE_PT / TOPSKIP_PT would need to change to match).
-% style/book.tex: book-wide page layout and typography.
-% Built from md2pdf's templates/book.tex: edit that file to change every
-% future build, or this one to change just this build.
-% Chapter-specific settings live at the top of each chapters/*.tex file.
+% =====================================================================
+% style/book.tex
+%
+% This file sets up the book as a whole: the page size and margins, the
+% fonts, the line spacing, the running heads, and the title page. How
+% chapters look is in style/chapters.tex, and anything particular to one
+% chapter is at the top of its own file in chapters/.
+%
+% It comes from md2pdf's templates/book.tex. Edit that file to change
+% every future build, or this copy to change only this build.
+% =====================================================================
 
-% ---------------------------------------------------------------- page
-% The text height is a whole number of lines (<<LINES>> at line spacing
-% <<SPACING>>), which md2pdf's page plans for interpolated chapters rely on.
+
+% =====================================================================
+% PAGE SIZE AND MARGINS
+% This sets the paper size and the book's margins (margins: in
+% book.yaml). The inner margin is the binding side. The text area is
+% made exactly <<LINES>> lines tall (at line spacing <<SPACING>>), so
+% the page plans of rendered chapters line up with real page breaks.
+% =====================================================================
 \usepackage[paperwidth=<<PW>>in,paperheight=<<PH>>in,inner=<<INNER>>in,outer=<<OUTER>>in,
             top=<<TOP>>in,textheight=<<TH>>pt,headheight=14pt,headsep=16pt]{geometry}
 
-% ---------------------------------------------------------------- fonts
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[utf8]{inputenc}
-  \usepackage[T1]{fontenc}
-  \usepackage{lmodern}
-\else
-  \usepackage{fontspec}
-  <<FONT>>
-\fi
 
-% ---------------------------------------------------------------- packages
+% =====================================================================
+% FONTS
+% This picks the fonts: font: in book.yaml for the text, heading_font:
+% for the title page and chapter titles. With neither set, the book is
+% in Latin Modern, LaTeX's classic typeface.
+% Any character those fonts don't have, such as Chinese (混沌), is
+% borrowed from the fallback font (fallback_font: in book.yaml) instead
+% of silently disappearing.
+% =====================================================================
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("chapbookfallback",
+  {"<<FALLBACK>>:mode=harf;"})}
+\defaultfontfeatures{RawFeature={fallback=chapbookfallback}}
+<<FONT>>
+<<HEADING_FONT>>
+
+
+% =====================================================================
+% PACKAGES
+% This loads the tools the rest of the book relies on: colors, line
+% spacing, running heads, finer spacing between letters, and the page
+% offset for the title page. The last line loads md2pdf's helper for
+% the shifting line spacing in rendered chapters; it does nothing
+% outside them.
+% =====================================================================
 \usepackage{xcolor}
 \usepackage{setspace}
 \usepackage{fancyhdr}
 \usepackage{microtype}
 \usepackage{changepage}
-% per-line leading for interpolated chapters (only active inside them)
-\ifLuaTeX\directlua{dofile("style/chapbook-leading.lua")}\fi
+\directlua{dofile("style/chapbook-leading.lua")}
 
-% ---------------------------------------------------------------- spacing
+
+% =====================================================================
+% LINE SPACING AND PAGE BREAKS
+% This sets the line spacing (line_spacing: in book.yaml) and tells
+% LaTeX to break lines and pages wherever they fall, without stretching
+% pages to an even bottom or worrying about lone lines at a page's top
+% or bottom. The rendered chapters' page plans count on these settings.
+% =====================================================================
 \setstretch{<<SPACING>>}
 \setlength{\topskip}{<<TOPSKIP>>pt}   % the page plans assume this value
-\frenchspacing
-\raggedbottom
-\widowpenalty=0
-\clubpenalty=0
-\tolerance=2000
+\frenchspacing                       % one space after a period, not two
+\raggedbottom                        % pages end where the text ends
+\widowpenalty=0                      % allow single lines at a page top...
+\clubpenalty=0                       % ...or bottom
+\tolerance=2000                      % accept looser lines before overflowing
 \emergencystretch=3em
-\hbadness=10000
+\hbadness=10000                      % don't report loose or tight lines
 \vbadness=10000
 
-% ---------------------------------------------------------------- running heads
-% verso: the book title; recto: the current chapter (set by chapter macros)
+
+% =====================================================================
+% RUNNING HEADS
+% This puts the book title at the top of left-hand pages, the current
+% chapter's title at the top of right-hand pages, and the page number
+% at the bottom center. The chapter commands keep \currentchapter up
+% to date.
+% =====================================================================
 \newcommand{\currentchapter}{}
 \pagestyle{fancy}
 \fancyhf{}
@@ -64,14 +104,20 @@
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0pt}
 
-% ---------------------------------------------------------------- title page
+
+% =====================================================================
+% TITLE PAGE
+% This lays out the title page: the book title a third of the way down,
+% the author beneath it, both centered on the paper itself rather than
+% on the text area (which sits off-center because of the binding
+% margin).
+% =====================================================================
 \newcommand{\maketitlepage}{%
   \begin{titlepage}
-    % undo the binding offset so the title centers on the physical page
     \begin{adjustwidth}{<<ADJ_LEFT>>in}{<<ADJ_RIGHT>>in}
     \centering
     \vspace*{0.3\textheight}
-    {\LARGE\scshape\booktitle\par}
+    {\LARGE\headingfont\scshape\booktitle\par}
     \vspace{1.5em}
     {\large\bookauthor\par}
     \end{adjustwidth}

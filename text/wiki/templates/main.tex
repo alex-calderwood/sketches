@@ -2,7 +2,6 @@
 %% Lines starting with %% (like these) are template notes, left out of builds.
 %% md2pdf.py fills in:
 %%   <<PLAIN_TITLE>>  book title as typed in book.yaml (comment only)
-%%   <<ENGINE_NOTE>>  which LaTeX engine the book needs
 %%   <<TITLE>>        book title, LaTeX-escaped
 %%   <<AUTHOR>>       author, LaTeX-escaped
 %%   <<INPUTS>>       one \input line per chapter file, in book order
@@ -20,7 +19,8 @@
 % Each chapter file stands on its own, so a chapter can be taken from
 % another build folder: copy its file into chapters/ and point its
 % input line below at it.
-% <<ENGINE_NOTE>>
+% Compile with LuaLaTeX (the fonts and per-line leading need it).
+% On Overleaf: Menu > Compiler > LuaLaTeX (the latexmkrc file selects it too).
 
 \documentclass[11pt,twoside]{article}
 

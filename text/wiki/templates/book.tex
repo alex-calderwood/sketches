@@ -39,8 +39,10 @@
 % =====================================================================
 % FONTS
 % This picks the fonts: font: in book.yaml for the text, heading_font:
-% for the title page and chapter titles. With neither set, the book is
-% in Latin Modern, LaTeX's classic typeface.
+% for the title page, chapter titles and ## / ### headings (a font from
+% the font files loads from fonts/). With neither set, the book is in
+% Latin Modern, LaTeX's classic typeface. The preface can have a body
+% font of its own (see its chapter file).
 % Any character those fonts don't have, such as Chinese (混沌), is
 % borrowed from the fallback font (fallback_font: in book.yaml) instead
 % of silently disappearing.

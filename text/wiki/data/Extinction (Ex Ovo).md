@@ -3,6 +3,13 @@
 Extinction
 
 # Clips
+
+
+#set line_spacing 1.05
+#set paragraph_space 1.0
+#set outer: 0.6in
+#set inner: 0.6in
+
 Small lizard-like animals quickly gave rise to many descendants
 
 Most pre-rainforest collapse tetrapods remained smaller, probably due to the land being primarily occupied by the gigantic millipedes, scorpions, and flying insects.
@@ -33,11 +40,14 @@ Quillworts and spike mosses dominated Tibetan flora for about a million years
 
 Floral turnovers continued due to repeated perturbations from recurrent volcanic activity
 
+#set line_spacing  0.4
+
 (19% of marine families and 50% of genera went extinct) and glaciation occurred in South America.
 
 The first pulse corresponds to a cooling event and large Southern glaciation, while the second coincided with the thaw. Together, they killed off 27% of all [families](https://en.wikipedia.org/wiki/Family_\(taxonomy\) "Family (taxonomy)"), 57% of all genera and 85% of all [species](https://en.wikipedia.org/wiki/Species "Species").
 
 This extinction annihilated [coral reefs](https://en.wikipedia.org/wiki/Coral_reef "Coral reef") and numerous tropical [benthic](https://en.wikipedia.org/wiki/Benthic_zone "Benthic zone") (seabed-living) animals such as jawless fish
+
 
 the percentage of animals that were [sessile](https://en.wikipedia.org/wiki/Sessility_\(motility\) "Sessility (motility)") (unable to move about) dropped from 67% to 50%
 
@@ -51,6 +61,13 @@ Beetles and cockroaches remained minor elements in this fauna.
 
 the [trilobites](https://en.wikipedia.org/wiki/Trilobite "Trilobite"), became extinct,
 
+
+#set line_spacing 1.05
+#set ease linear
+#set inner 3.0
+#set outer 1.0
+
+
 Most experts believe the cause of the extinction event was volcanism from the [Emeishan Traps](https://en.wikipedia.org/wiki/Emeishan_Traps "Emeishan Traps")
 
 About 23% of all families, 48% of all genera (20% of marine families and 55% of marine genera) and 70% to 75% of all species became extinct.
@@ -62,6 +79,8 @@ the end-Permian extinction was enormous and so was the radiation that followed
 whilst generalist browsers, such as several families of [sauropodomorph](https://en.wikipedia.org/wiki/Sauropodomorpha "Sauropodomorpha") [Saurischia](https://en.wikipedia.org/wiki/Saurischia "Saurischia"), prevailed. The [Cretaceous–Paleogene extinction event](https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event "Cretaceous–Paleogene extinction event") killed off all dinosaurs except birds,
 
 it is unlikely that South Polar dinosaurs migrated out of the polar forests during the winter, as they were either too massive–such as ankylosaurs–or too small–such as [troodontids](https://en.wikipedia.org/wiki/Troodontid "Troodontid")–to travel long distances
+
+Based on a reevaluation of mitogenomes, Gandini et al. 2025 proposed a "long chronology,"
 
 the titanosaurs migrated to Australia from South America, which would have required them to pass through Antarctica
 
@@ -104,6 +123,11 @@ Name formality	Formal
 Regional usage	Global 
 Time span formality	Formal
 
+#set line_spacing 0.75
+#set ease x^2
+#set inner 1.5
+#set outer 1.5
+
 While the study of magma has relied on observing magma after its transition into a [lava flow](https://en.wikipedia.org/wiki/Lava_flow "Lava flow"), magma has been encountered [in situ](https://en.wikipedia.org/wiki/In_situ#Earth_and_atmospheric_sciences "In situ") three times during [geothermal drilling projects](https://en.wikipedia.org/wiki/Geothermal_energy "Geothermal energy"), twice in Iceland (see [Use in energy production](https://en.wikipedia.org/wiki/Magma#Use_in_energy_production)) and once in Hawaii.
 
 Most ultramafic lavas are no younger than the [Proterozoic](https://en.wikipedia.org/wiki/Proterozoic "Proterozoic"), with a few ultramafic magmas known from the [Phanerozoic](https://en.wikipedia.org/wiki/Phanerozoic "Phanerozoic") in Central America that are attributed to a hot [mantle plume](https://en.wikipedia.org/wiki/Mantle_plume "Mantle plume").
@@ -136,6 +160,11 @@ mammals, while still abundant, were not the dominant form of terrestrial life
 
 reef-builders and other major marine groups were hit hard.
 
+#set line_spacing 2.0
+#set ease x^2
+#set inner 1.5
+#set outer 1.5
+
 Overall, reef recovery took approximately 2.5 million years.
 
 All known non-avian [dinosaurs](https://en.wikipedia.org/wiki/Dinosaur "Dinosaur") became extinct during that time.
@@ -145,6 +174,12 @@ The [dentary](https://en.wikipedia.org/wiki/Mandible#Other_vertebrates "Mandibl
 It has been suggested that the original function of [lactation](https://en.wikipedia.org/wiki/Lactation "Lactation") ([milk](https://en.wikipedia.org/wiki/Milk "Milk") production) was to keep eggs moist.
 
 Mammals diversified very quickly, displaying an exponential rise in diversity.
+
+
+#set line_spacing 1.55
+#set ease x^2
+#set inner 1.0
+#set outer 3.0
 
 little to no ice was present on Earth with a smaller difference in temperature from the equator to [the poles](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Polar_regions_of_Earth "Polar regions of Earth").[[49]](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Eocene#cite_note-50) Because of this the maximum sea level was 150 meters higher than current levels
 
@@ -187,6 +222,12 @@ Much of the current interest in [oil exploration](https://en.wikipedia.org/api/
 a global expansion of subtropical [dinoflagellates](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Dinoflagellate "Dinoflagellate"), and an appearance of excursion taxa, including within [planktic](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Planktic "Planktic")[foraminifera](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Foraminifera "Foraminifera") and [calcareous nannofossils](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Calcareous_nannofossils "Calcareous nannofossils"), all occurred
 
 The extreme warmth of the southwestern Pacific extended into the Australo-Antarctic GulF
+
+
+#set line_spacing 1.05
+#set ease x
+#set inner 0.6
+#set outer 0.6
 
  the entire event, from onset though termination, was therefore estimated at 200,000 years
 
@@ -249,6 +290,11 @@ An [endodermis](https://en.wikipedia.org/wiki/Endodermis "Endodermis") may have 
 
 
 
+#set line_spacing 1.05
+#set ease 1/2 * x
+#set inner 3.0
+#set outer 1.0
+
 The transfer of warm surface ocean water to intermediate depths led to thermal dissociation
 
 Orbital increase in insolation (and thus temperature) would force the system over a threshold and unleash positive feedbacks
@@ -267,6 +313,10 @@ the largest lake in [Europe](https://en.wikipedia.org/api/rest_v1/page/mobile-h
 
 the amphibians known as [Allocaudata](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Albanerpetontidae "Albanerpetontidae") disappeared
 
+#set line_spacing 3.0
+#set ease x^2
+#set inner 3.0
+#set outer 1.0
 The oceans were dominated by large carnivores like [megalodons](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Megalodon "Megalodon") and [livyatans](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Livyatan "Livyatan"), 
 
 70% of all pelagic shark species disappeared
@@ -274,6 +324,15 @@ The oceans were dominated by large carnivores like [megalodons](https://en.wiki
 [Ungulates](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Ungulate "Ungulate") in North America became noticeably more [cursorial](https://en.wikipedia.org/api/rest_v1/page/mobile-html/Cursorial "Cursorial") and increased their stride lengths
 
 An explosive radiation of ursids took place 
+
+The second pulse was more severe than the first.
+
+#br
+
+#set line_spacing 2.0
+#set ease x^3
+#set inner 0.6
+#set outer 0.6
 
 The second pulse was more severe than the first.
 
@@ -289,6 +348,10 @@ that the large terror birds were extremely nimble and quick runners
 
 Extinctions have occurred at over 1,000 times the [background extinction rate](https://en.wikipedia.org/wiki/Background_extinction_rate "Background extinction rate") since 1900, and the rate is increasing. The mass extinction is a result of [human activity](https://en.wikipedia.org/wiki/Human_impact_on_the_environment "Human impact on the environment") (an [ecocide](https://en.wikipedia.org/wiki/Ecocide "Ecocide")) driven by [population growth](https://en.wikipedia.org/wiki/Population_growth "Population growth"), [economic growth](https://en.wikipedia.org/wiki/Economic_growth "Economic growth"), and [overconsumption](https://en.wikipedia.org/wiki/Overconsumption "Overconsumption") of the Earth's natural resources.
 
+#set line_spacing 20.0
+#set ease 1/2 * x
+#set inner 0.6
+#set outer 0.6
 
 # Other clips
 

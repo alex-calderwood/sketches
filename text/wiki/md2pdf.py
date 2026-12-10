@@ -11,16 +11,29 @@ filename) and appears as a running header.
 
 `#br` in the clips splits a chapter into paragraphs; each is a real LaTeX
 paragraph with its own line spacing, inner/outer margins and space above.
-Render modes (`renders:`) give `from:` and `to:` settings; a chapter using
-one interpolates paragraph by paragraph, from `from` at its first
-paragraph to `to` at its last. TeX breaks lines and pages as usual; a
+Render modes (`renders:`) give a list of `control_points:`, each setting
+any of line spacing, paragraph space, inner/outer margins and ease. A
+`#controlpoint` line in the markdown places the next one in the list
+where it sits, and the settings are interpolated from control point to
+control point (a chapter with no #controlpoint lines spreads them evenly,
+first paragraph to last). TeX breaks lines and pages as usual; a
 paragraph that crosses a page keeps its width, and its lines are moved
 sideways at shipout so inner/outer land on the right side of each page.
 Line spacing is exact (lines may touch or overlap), down to 0, which
 prints every line on top of the last.
 
+An `ease:` bends the path between control points (a named curve like
+cubic, or a formula in x like x^2 + 3): the render's is the default, and
+a control point's own holds from there on. A paragraph can also change
+line by line, its lines moving
+on toward the next paragraph's settings (#lines, or `by_line: true` in
+the render for every paragraph); the line breaking for those happens in
+style/chapbook-paragraphs.lua.
+
 FORMATTING.md (next to this script) is a cheatsheet of the markdown it reads.
-In any markdown file, %% comments %% and <!-- comments --> are left out.
+In any markdown file, %% comments %% and <!-- comments --> are left out,
+and a [[Note#Heading]] link on a line of its own is replaced by that part
+of the note, as an Obsidian embed (see expand_embeds).
 A preface (`preface:` in book.yaml) is plain prose: blank lines separate
 paragraphs, `## Heading` / `### Heading` become headings, and lines
 starting with `>` a block quote.
@@ -30,6 +43,8 @@ Usage:
     python md2pdf.py other-book.yaml   # a different control file
     python md2pdf.py --tex-only        # just write the LaTeX project (e.g. for Overleaf)
     python md2pdf.py --no-punct        # don't add trailing periods
+    python md2pdf.py --debug           # label each paragraph with its settings
+    python md2pdf.py --debug line_spacing inner   # ...just these ones
 
 Each build writes out/<book title>_<n>/: the PDF plus a self-contained LaTeX
 project (main.tex, style/, chapters/), ready to upload to Overleaf. Each
@@ -42,11 +57,14 @@ future build. Lines starting with %% there are notes that builds leave out.
 """
 
 import argparse
+import ast
+import math
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 # ---------------------------------------------------------------- defaults
@@ -98,7 +116,8 @@ GOOD_ENDINGS = ('.', ';', ',', ':', '!', '?', '-', '—', '–', '…',
 #   #punct alone      -> no punctuation added to this clip
 #   #punct… / #punct?! -> end the clip with that mark instead of a period
 #                        (added even if it already ends in one)
-PUNCT_TAG = re.compile(r'[ \t]*#(?:no)?punct([^\w\s\x12\x13]*)(?!\w)', re.I)
+PUNCT_TAG = re.compile(r'[ \t]*#(?:no)?punct([^\w\s\x12\x13\U000F0000-\U000FFFFD]*)'
+                       r'(?!\w)', re.I)
 
 # #// comments out the rest of the clip, tags included.
 CLIP_COMMENT = re.compile(r'#//')
@@ -114,6 +133,30 @@ BREAK = '\x12'
 # a render. It travels as \x13 until split_paragraphs splits on it.
 SPACE_TAG = re.compile(r'[ \t]*#br\b[ \t]*', re.I)
 SPACE = '\x13'
+
+# #controlpoint places the render's next control point where it sits; the
+# rest of its line is its title (#controlpoint alpha), shown in the
+# build's printout; #lines / #nolines make its paragraph change line by
+# line, or not. Each
+# travels as one private-use character (MARK_BASE + its number) until
+# split_paragraphs sees which paragraph holds it. #set and #nudge are gone
+# (control points took their place): their lines are left out, with a
+# warning.
+CONTROL_TAG = re.compile(r'#control_?point\b[ \t]*([^\n\x12\x13]*)', re.I)
+OLD_SET_TAG = re.compile(r'#(?:set|nudge)\b[ \t]*[^\n\x12\x13]*', re.I)
+LINES_TAG = re.compile(r'#(no)?lines(?![\w\[/])', re.I)
+MARK_BASE = 0xF0000
+MARK = '[\U000F0000-\U000FFFFD]'
+
+# A clip that is just a `## Heading` (or ### and deeper) line prints as a
+# heading, as in the preface, above the paragraph it starts. It travels
+# as \x16 + its level (2 or 3) + its text.
+HEADING_CLIP = re.compile(r'(#{2,6})[ \t]+([^\n\x12\x13]+?)[ \t#]*')
+HEAD = '\x16'
+
+# the end of a clip that punctuation goes in front of: trailing #/n and
+# #br breaks, whitespace and tag markers
+TAIL = re.compile('[\x12\x13\n \U000F0000-\U000FFFFD]*\\Z')
 
 
 def added(mark):
@@ -231,34 +274,192 @@ def extract_title(text, path):
                 return s
     return path.stem
 
+# ---------------------------------------------------------------- embeds
 
-def parse_chapter(path, section_name, add_punct):
-    """Reads one chapter's markdown into (chapter name, paragraphs).
+# An Obsidian link on a line of its own -- [[Note]], [[Note#Heading]],
+# [[Note#Heading#Subheading]], [[Note#^block]], with or without the ! of
+# an embed, and with any |label -- is replaced by that part of the note,
+# as Obsidian shows an embed. A link inside a sentence stays a link (just
+# its text), and ![[picture.png]] is still left out.
+EMBED_LINE = re.compile(r'^[ \t]*!?\[\[([^\]\n]+)\]\][ \t]*$', re.M)
+EMBED_DEPTH = 8          # embeds within embeds, this many deep at most
+OTHER_FILE = re.compile(r'\.(?!md\Z)[A-Za-z][A-Za-z0-9]{0,4}\Z', re.I)
+
+
+def find_note(name, roots):
+    """Finds the markdown file a link names (Note, or folder/Note), as
+    Obsidian does: right in one of the roots, else anywhere under them
+    (the shortest path wins); None if there's none."""
+    rel = Path(name if name.lower().endswith('.md') else name + '.md')
+    for root in roots:
+        if (root / rel).is_file():
+            return root / rel
+    want = [p.lower() for p in rel.parts]
+    hits = set()
+    for root in roots:
+        for p in root.rglob('*.md'):
+            if [q.lower() for q in p.parts[-len(want):]] == want and p.is_file():
+                hits.add(p.resolve())
+    return min(hits, key=lambda p: (len(p.parts), str(p))) if hits else None
+
+
+def heading_key(s):
+    """A heading as a link names it: no emphasis or brackets, any case."""
+    return ' '.join(re.sub(r'[*_`~\[\]]', '', s).split()).lower()
+
+
+def heading_section(text, heading):
+    """The text under a heading (not the heading line itself), down to the
+    next heading of the same level or higher; None if there's no such
+    heading."""
+    for m in re.finditer(r'^(#{1,6})[ \t]+(.+?)[ \t#]*$', text, flags=re.M):
+        if heading_key(m.group(2)) == heading_key(heading):
+            rest = text[m.end():]
+            nxt = re.search(r'^#{1,%d}[ \t]' % len(m.group(1)), rest, flags=re.M)
+            return rest[:nxt.start()] if nxt else rest
+    return None
+
+
+def block_of(text, ident):
+    """The block (paragraph, list, quote) marked ^ident: the one ending in
+    it, or the one just above a line holding only it; None if none is."""
+    chunks = re.split(r'\n\s*\n', text)
+    mark = re.compile(r'(?:\A|[ \t\n])\^%s[ \t]*\Z' % re.escape(ident))
+    for k, chunk in enumerate(chunks):
+        chunk = chunk.rstrip()
+        m = mark.search(chunk)
+        if m:
+            block = chunk[:m.start()].rstrip()
+            return block if block.strip() or not k else chunks[k - 1]
+    return None
+
+
+def note_part(text, sub, section_name):
+    """The part of a note a link asks for: under #Heading (#A#B for B
+    under A), the ^block, or with neither, its `# section_name` section if
+    it has one (a chapter embeds another's clips), else all of it."""
+    if not sub:
+        text = re.sub(r'\A---[ \t]*\n.*?\n---[ \t]*(?:\n|\Z)', '', text, flags=re.S)
+        part = extract_section(text, section_name)
+        return text if part is None else part
+    for piece in sub.split('#'):
+        piece = piece.strip()
+        if piece.startswith('^'):
+            text = block_of(text, piece[1:])
+        elif piece:
+            text = heading_section(text, piece)
+        if text is None:
+            return None
+    return text
+
+
+def expand_embeds(text, path, roots, section_name, seen=()):
+    """Replaces each link on a line of its own (EMBED_LINE) with the text
+    it names, set off by blank lines so it splits into clips like any
+    other; links in what it brings in are followed too. path is the file
+    the text is from, roots the folders notes are looked for in. A link
+    that can't be followed is left out, with a warning."""
+    def embed(m):
+        target = m.group(1).split('|', 1)[0].strip()
+        name, _, sub = target.partition('#')
+        name = name.strip()
+        if OTHER_FILE.search(name):
+            return m.group(0)        # a picture or other file
+        where = '%s: [[%s]]' % (path.name, target)
+        note = find_note(name, roots) if name else path
+        if note is None:
+            print('warning: %s: no note named %r (looked in %s); left out'
+                  % (where, name, ', '.join(str(r) for r in roots)))
+            return ''
+        key = (Path(note).resolve(), sub.strip().lower())
+        if key in seen or len(seen) >= EMBED_DEPTH:
+            print('warning: %s embeds itself; left out' % where)
+            return ''
+        part = note_part(strip_comments(note.read_text(encoding='utf-8')),
+                         sub, section_name)
+        if part is None:
+            print('warning: %s: no "#%s" in %s; left out' % (where, sub, note.name))
+            return ''
+        part = expand_embeds(part, note, roots, section_name, seen + (key,))
+        return '\n\n' + part.strip('\n') + '\n\n'
+    return EMBED_LINE.sub(embed, text)
+
+
+def note_roots(path, roots):
+    """The folders to look for linked notes in: the file's own, then the
+    ones given (each once)."""
+    out = []
+    for r in [path.parent] + list(roots or []):
+        r = Path(r).resolve()
+        if r not in out:
+            out.append(r)
+    return out
+
+
+def parse_chapter(path, section_name, add_punct, roots=None):
+    """Reads one chapter's markdown into (chapter name, paragraphs, tags).
 
     The clips under its `# Clips` heading (blank lines between them) are
     cleaned up, their tags carried out, and periods added; then #br splits
-    them into paragraphs (see split_paragraphs for their shape)."""
+    them into paragraphs (see split_paragraphs for their shape, and for
+    the tags: each paragraph's #controlpoint / #lines). A [[Note#Heading]]
+    line brings in that part of another note first (expand_embeds),
+    looked for beside the chapter and under the folders in roots."""
     text = strip_comments(path.read_text(encoding='utf-8'))
     source = extract_section(text, section_name)
     if source is None:
         print("warning: no '# %s' heading in %s; using whole file"
               % (section_name, path.name))
         source = text
-    phrases = []
+    source = expand_embeds(source, path, note_roots(path, roots), section_name)
+    phrases, marks = [], []
+    controls = [0]     # #controlpoints so far: each takes the next point
+    old_sets = []
+
+    def keep(tag):
+        """Sets a settings tag aside, leaving a marker in its place."""
+        marks.append(tag)
+        return chr(MARK_BASE + len(marks) - 1)
+
+    def control(m):
+        controls[0] += 1
+        return keep({'control': controls[0] - 1,
+                     'title': strip_markdown(m.group(1)).strip()})
+
+    def old_set(m):
+        old_sets.append(m.group().strip())
+        return ''
+
     for chunk in re.split(r'\n\s*\n', source):
         chunk = CLIP_COMMENT.split(chunk, 1)[0].rstrip()
         chunk = BREAK_TAG.sub(BREAK, chunk)
         chunk = SPACE_TAG.sub(SPACE, chunk)
+        # tags come out before the markdown is cleaned (an old #set's
+        # underscores or *s would read as italics)
+        chunk = OLD_SET_TAG.sub(old_set, chunk)
+        chunk = CONTROL_TAG.sub(control, chunk)
+        chunk = LINES_TAG.sub(lambda m: keep({'lines': not m.group(1)}), chunk)
+        # a ## heading (any tags beside it go to the paragraph it starts)
+        h = HEADING_CLIP.fullmatch(re.sub(MARK, '', chunk).strip())
+        if h:
+            title = strip_markdown(h.group(2))
+            if not is_noise(title):
+                phrases.append(HEAD + str(min(len(h.group(1)), 3)) + title)
+            phrases.append(''.join(re.findall(MARK, chunk)))
+            continue
         # the last tag wins: '' = no punctuation, else that mark
         tags = [m.group(1) for m in PUNCT_TAG.finditer(chunk)]
         chunk = PUNCT_TAG.sub('', chunk)
         # a tag alone on its line shouldn't leave an empty line behind
         chunk = re.sub(r'\n[ \t]*(?=\n)', '', chunk).strip()
         s = strip_markdown(chunk)
-        if is_noise(s):
-            continue
-        # punctuation goes before any trailing #/n / #br breaks
-        body = s.rstrip(BREAK + SPACE + '\n ')
+        if is_noise(re.sub(MARK, '', s)):
+            # a clip of nothing but settings tags is kept for the tags
+            s = ''.join(re.findall(MARK, s))
+            if not s:
+                continue
+        # punctuation goes before any trailing #/n / #br breaks and tags
+        body = s[:TAIL.search(s).start()]
         tail = s[len(body):]
         if body:
             if tags:
@@ -267,7 +468,13 @@ def parse_chapter(path, section_name, add_punct):
             elif add_punct:
                 body = punctuate(body)
         phrases.append(body + tail)
-    return extract_title(text, path), split_paragraphs(phrases)
+    if old_sets:
+        print('warning: %s: %d #set / #nudge line(s) left out (e.g. %r); they '
+              'are gone: put a #controlpoint there and its settings in the '
+              'render\'s control_points: in book.yaml'
+              % (path.name, len(old_sets), old_sets[0]))
+    paras, tags = split_paragraphs(phrases, marks)
+    return extract_title(text, path), paras, tags
 
 
 def has_text(s):
@@ -275,43 +482,122 @@ def has_text(s):
     return bool(s.strip(BREAK + SPACE + '\n '))
 
 
-def split_paragraphs(phrases):
-    """Splits the clips into paragraphs at each #br.
+def glyph_count(s):
+    """Counts the printed characters in a piece of clip (no spaces or
+    markers): how far along its paragraph a tag sits is measured in
+    these, as the Lua helper measures its lines in glyphs."""
+    return len(re.sub(r'\s', '', plain(s.replace(BREAK, ' '))))
+
+
+def take_marks(piece, found, before):
+    """Takes the tag markers out of a piece of clip, adding [number,
+    characters before it in the paragraph] for each to found (before
+    is the count up to this piece). A line holding nothing but tags goes
+    with them, so a tag on its own line doesn't leave a line break
+    behind."""
+    for m in re.finditer(MARK, piece):
+        found.append([ord(m.group()) - MARK_BASE,
+                      before + glyph_count(piece[:m.start()])])
+    piece = re.sub(r'(?m)^ *(?:%s *)+(?:\n|\Z)' % MARK, '', piece)
+    return re.sub(' ?' + MARK, '', piece)
+
+
+def merge_tags(found):
+    """Combines the settings tags found in one paragraph, given as (tag,
+    place) pairs, into {points, lines}. place runs from 0 (before any of
+    its text: the first line) to 1 (after all of it: the last line);
+    points is [(place, [(number, title)])] in order, one per place a
+    #controlpoint sits (number counts them through the chapter, from 0;
+    title is the rest of its line, maybe ''). Where two #lines tags meet,
+    the later wins."""
+    tag = {'points': {}, 'lines': None}
+    for t, place in found:
+        if t.get('control') is not None:
+            tag['points'].setdefault(place, []).append((t['control'], t['title']))
+        if t.get('lines') is not None:
+            tag['lines'] = t['lines']
+    tag['points'] = sorted(tag['points'].items())
+    return tag
+
+
+def split_paragraphs(phrases, marks):
+    """Splits the clips into paragraphs at each #br, as (paragraphs, tags).
 
     Each paragraph is a list of (clip text, continues). continues is True
     for the part of a clip after a #br inside it, so that part keeps the
     clip's color and font. Paragraphs with no text (from #br #br, or a
-    #br at the very start) are dropped."""
-    paras = [[]]
+    #br at the very start) are dropped.
+
+    tags has one entry per paragraph (see merge_tags): the settings tags
+    written in it, looked up in marks, each with its place in the
+    paragraph's text (the share of its characters before the tag). Tags
+    in a dropped paragraph move on to the start of the next one (or, at
+    the very end, to the end of the last). A ## heading clip starts a
+    paragraph too, and goes in its tags as headings: [(level, text)]."""
+    paras, found, chars, heads = [[]], [[]], [0], [[]]
+
+    def new_paragraph():
+        paras.append([])
+        found.append([])
+        chars.append(0)
+        heads.append([])
+
     for s in phrases:
+        # a ## heading starts a paragraph (if one has begun) and sits on it
+        if s.startswith(HEAD):
+            if any(has_text(c) for c, _ in paras[-1]):
+                new_paragraph()
+            heads[-1].append((int(s[1]), s[2:]))
+            continue
         colored = False   # has an earlier part of this clip been set?
         for j, piece in enumerate(s.split(SPACE)):
             if j:
-                paras.append([])
-            piece = piece.strip('\n ')
+                new_paragraph()
+            piece = take_marks(piece, found[-1], chars[-1]).strip('\n ')
             if piece:
                 paras[-1].append((piece, colored and has_text(piece)))
                 colored = colored or has_text(piece)
-    return [p for p in paras if any(has_text(c) for c, _ in p)]
+                chars[-1] += glyph_count(piece)
+    kept, kept_found, kept_heads, carry, carry_heads = [], [], [], [], []
+    for p, f, n, hd in zip(paras, found, chars, heads):
+        if any(has_text(c) for c, _ in p):
+            kept.append(p)
+            kept_found.append([(k, 0.0) for k, _ in carry]
+                              + [(k, min(1.0, b / float(n or 1))) for k, b in f])
+            kept_heads.append(carry_heads + hd)
+            carry, carry_heads = [], []
+        else:
+            carry += f
+            carry_heads += hd
+    if carry and kept_found:
+        kept_found[-1] += [(k, 1.0) for k, _ in carry]
+    for _, title in carry_heads:
+        print('warning: heading %r has no clips after it; left out' % plain(title))
+    tags = [merge_tags([(marks[k], place) for k, place in f]) for f in kept_found]
+    for tag, hd in zip(tags, kept_heads):
+        tag['headings'] = hd
+    return kept, tags
 
 
 # a markdown heading line in the preface: its #s and its text
 HEADING_LINE = re.compile(r'^[ \t]*(#{1,6})[ \t]+(.+?)[ \t#]*$')
 
 
-def parse_prose(path):
+def parse_prose(path, roots=None):
     """Reads a plain-prose file like the preface into (name, blocks).
 
     Each block is (kind, text), kind being 'para', 'section' (## heading),
     'subsection' (### or deeper) or 'quote' (lines starting with >). The
     body is the `# Body` section if there is one, otherwise everything
     outside a `# Title` section. Blank lines separate paragraphs; nothing
-    is colored or punctuated."""
+    is colored or punctuated. [[Note#Heading]] lines bring in other notes,
+    as in a chapter."""
     text = strip_comments(path.read_text(encoding='utf-8'))
     body = extract_section(text, 'Body')
     if body is None:
         body = re.sub(r'^#\s*Title\s*$.*?(?=^#[ \t]|\Z)', '', text,
                       flags=re.M | re.S | re.I)
+    body = expand_embeds(body, path, note_roots(path, roots), 'Body')
     blocks = []
     for chunk in re.split(r'\n\s*\n', body):
         lines = chunk.strip('\n').split('\n')
@@ -398,6 +684,159 @@ def lerp(a, b, t):
     return a + (b - a) * t
 
 
+# ---------------------------------------------------------------- easing
+#
+# An ease bends the path from one setting to the next. It's a formula in
+# x, where x runs 0 -> 1 from the start of a stretch to its end. The
+# formula is rescaled so that it starts at the first setting and ends at
+# the second: x^2 + 3 is the same curve as x^2. A formula that ends
+# where it started (like sin(pi*x)) isn't rescaled; it heads out toward
+# the second setting (1 = all the way there) and comes back.
+
+EASES = {
+    'linear': 'x',
+    'ease_in': 'x^2', 'quadratic': 'x^2',
+    'ease_out': '1 - (1-x)^2',
+    'ease_in_out': '3x^2 - 2x^3', 'smooth': '3x^2 - 2x^3',
+    'cubic': 'x^3', 'cubic_in': 'x^3',
+    'cubic_out': '1 - (1-x)^3',
+    'cubic_in_out': '4x^3 if x < 0.5 else 1 - (2 - 2x)^3 / 2',
+    'sine': '(1 - cos(pi*x)) / 2',
+    'sqrt': 'sqrt(x)',
+    'expo': '2^(10x - 10)',
+    'there_and_back': 'sin(pi*x)',
+    'jump': '0 if x < 0.5 else 1',
+}
+
+# what an ease formula may use besides x (t means x too)
+EASE_NAMES = {name: getattr(math, name) for name in (
+    'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh',
+    'exp', 'log', 'log2', 'log10', 'sqrt', 'floor', 'ceil')}
+EASE_NAMES.update(abs=abs, min=min, max=max, pow=math.pow,
+                  pi=math.pi, e=math.e, tau=math.tau)
+EASE_NODES = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Constant, ast.Name,
+              ast.Load, ast.Call, ast.IfExp, ast.Compare, ast.BoolOp,
+              ast.operator, ast.unaryop, ast.cmpop, ast.boolop)
+
+
+def linear(u):
+    """The straight path, which renders take unless told otherwise."""
+    return u
+
+
+def make_ease(spec, context):
+    """Reads an ease (a name from EASES, or a formula in x) as a function
+    taking 0 -> 1 to 0 -> 1 (see the note above on rescaling).
+
+    Formulas are written as on paper: ^ for powers, 3x for 3*x,
+    x(1 - x), and Python's `a if x < 0.5 else b` for a curve in pieces."""
+    text = str(spec).strip()
+    formula = EASES.get(re.sub(r'[\s-]+', '_', text.lower()), text)
+    where = '%s: ease %r' % (context, text)
+    # rewrite it as Python: ^ -> **, and a * wherever one is implied
+    src = formula.lower().replace('^', '**')
+    implied = r'\s*(?=(?!(?:if|else|and|or|not)\b)[a-z(])'
+    src = re.sub(r'(?<![a-z_\d.])(\d*\.?\d+)' + implied, r'\1*', src)  # 3x
+    src = re.sub(r'\)' + implied, ')*', src)                 # (1 - x)(1 + x)
+    src = re.sub(r'\b([xt])\s*(?=\()', r'\1*', src)          # x(1 - x)
+    try:
+        tree = ast.parse(src, mode='eval')
+    except SyntaxError:
+        sys.exit('%s: can\'t read the formula (as Python: %s)' % (where, src))
+    # only arithmetic on x, numbers and EASE_NAMES gets through
+    for n in ast.walk(tree):
+        if (not isinstance(n, EASE_NODES)
+                or isinstance(n, ast.Constant)
+                and not isinstance(n.value, (int, float))
+                or isinstance(n, ast.Call) and not isinstance(n.func, ast.Name)):
+            sys.exit('%s: only arithmetic in x is allowed' % where)
+        if isinstance(n, ast.Name) and n.id not in EASE_NAMES and n.id not in ('x', 't'):
+            sys.exit('%s: unknown name %r (formulas use x; names known: %s)'
+                     % (where, n.id, ', '.join(sorted(EASE_NAMES))))
+    code = compile(tree, '<ease>', 'eval')
+
+    def raw(x):
+        try:
+            return float(eval(code, {'__builtins__': {}},
+                              dict(EASE_NAMES, x=x, t=x)))
+        except (ValueError, ZeroDivisionError, OverflowError, TypeError) as e:
+            sys.exit('%s: fails at x = %g (%s)' % (where, x, e))
+
+    f0, f1 = raw(0.0), raw(1.0)
+    if abs(f1 - f0) > 1e-9:
+        return lambda u: (raw(u) - f0) / (f1 - f0)
+    return lambda u: raw(u) - f0
+
+
+# ---------------------------------------------------------------- control points
+#
+# A render's control_points: entries each set any of these, plus ease
+# (from that point on); see parse_control_point. Names: line_spacing (or
+# spacing), paragraph_space (or space), inner, outer, margins (= inner
+# and outer); values as elsewhere in book.yaml.
+
+TAG_SETTINGS = {'line_spacing': ('spacing',), 'spacing': ('spacing',),
+                'paragraph_space': ('space',), 'space': ('space',),
+                'inner': ('inner',), 'outer': ('outer',),
+                'margins': ('inner', 'outer'), 'margin': ('inner', 'outer')}
+
+
+def setting_value(name, value, where):
+    """Reads a control point's value for one setting: line spacing as a number,
+    paragraph space as in paragraph_space: (points), a margin as a size
+    (inches)."""
+    try:
+        if name == 'spacing':
+            return float(value)
+        if name == 'space':
+            return parse_space(value)
+        return parse_size(value)
+    except (ValueError, SystemExit):
+        sys.exit('%s: bad value %r' % (where, value))
+
+
+def parse_control_point(node, context):
+    """Reads one entry of a render's control_points: as {set: {setting:
+    value}, ease, desc}. It may set line_spacing (or spacing),
+    paragraph_space (or space), inner, outer, margins (inner: / outer:
+    under it, or one size for both) and ease, the ease of the stretch
+    that starts there; values as elsewhere in book.yaml. desc is its
+    settings as written, for the build's printout."""
+    node = as_settings(node)
+    if not isinstance(node, dict):
+        sys.exit('%s: want settings like line_spacing: 2, got %r' % (context, node))
+    point = {'set': {}, 'ease': None, 'desc': ''}
+    shown = []
+    for key, value in node.items():
+        k = str(key).lower()
+        where = '%s: %s' % (context, k)
+        shown.append('%s %s' % (k, ', '.join('%s %s' % kv for kv in value.items())
+                                if isinstance(value, dict) else value))
+        if k == 'ease':
+            point['ease'] = make_ease(value, where)
+            continue
+        if k not in TAG_SETTINGS:
+            print('warning: %s: unknown setting %r (have: %s, ease)'
+                  % (context, k, ', '.join(TAG_SETTINGS)))
+            continue
+        if k in ('margins', 'margin') and isinstance(value, dict):
+            for side, v in value.items():
+                if side in ('inner', 'outer'):
+                    point['set'][side] = setting_value(side, v, where)
+                else:
+                    print('warning: %s: control points change margins '
+                          'inner/outer only; %s ignored' % (context, side))
+            continue
+        names = TAG_SETTINGS[k]
+        v = setting_value(names[0], value, where)
+        if names[0] == 'spacing':
+            v = parse_spacing(v, where)
+        for n in names:
+            point['set'][n] = v
+    point['desc'] = ', '.join(shown) or '(no settings)'
+    return point
+
+
 # ---------------------------------------------------------------- tex project
 #
 # The output folder is a self-contained LaTeX project (Overleaf-ready):
@@ -449,7 +888,8 @@ def template(name, **values):
 def plain(s):
     """Strips the internal emphasis/punctuation/break markers from text,
     for comments and file names."""
-    return re.sub(r'[\x02\x03\x0e\x0f\x10\x11\x12\x13]', '', s).replace('\n', ' ')
+    return re.sub('[\x02\x03\x0e\x0f\x10\x11\x12\x13]|' + MARK, '',
+                  s).replace('\n', ' ')
 
 
 def slug(name, letters_only=False):
@@ -487,6 +927,112 @@ def clip_tex(p, cont=False):
     return tex + ('%' if p.endswith(BREAK) else '')
 
 
+# the styles a font palette entry can ask for, as LaTeX switches
+FONT_STYLES = (('bold', '\\bfseries'), ('italic', '\\itshape'))
+
+
+def font_entry(item, context):
+    """Reads a font palette entry -- `Font Name`, `Font Name: bold`,
+    `Font Name: bold italic`, or `Font Name (italic)` -- as (font name,
+    its LaTeX style switches, '' for regular)."""
+    style = ''
+    if isinstance(item, dict) and len(item) == 1:
+        (name, style), = item.items()
+    else:
+        name = str(item)
+        m = re.fullmatch(r'(.*?)\s*\(((?:\s*(?:bold|italic|regular)\s*)+)\)\s*',
+                         name, flags=re.I)
+        if m:
+            name, style = m.group(1), m.group(2)
+    words = str(style or '').lower().replace(',', ' ').split()
+    known = [w for w, _ in FONT_STYLES] + ['regular']
+    bad = [w for w in words if w not in known]
+    if bad:
+        sys.exit('font %r for %s: unknown style %s (have: bold, italic, '
+                 'bold italic, regular)' % (name, context, ' '.join(bad)))
+    return str(name).strip(), ''.join(tex for w, tex in FONT_STYLES if w in words)
+
+
+# Font files the build brings along. A palette font that isn't installed
+# can come from a folder or a .zip (font_files: in book.yaml; by default
+# a fonts/ folder beside book.yaml and any .zip at the top of the git
+# repository, such as a Google Fonts download). Its files are copied into
+# the project's fonts/ folder and loaded from there, so the project
+# still builds on Overleaf. Files are matched by the usual naming,
+# Family-Regular.ttf / -Bold / -Italic / -BoldItalic, with the family's
+# spaces taken out (Yanone Kaffeesatz -> YanoneKaffeesatz-Regular.ttf);
+# variable fonts (Family-VariableFont_wght.ttf) are passed over, since
+# LuaTeX picks a weight from them poorly.
+FONT_FOLDER = 'fonts'
+FONT_SUFFIXES = ('.ttf', '.otf')
+FONT_FACES = {'regular': None, 'bold': 'BoldFont', 'italic': 'ItalicFont',
+              'bolditalic': 'BoldItalicFont'}
+
+
+def font_candidates(sources):
+    """Lists the font files in the sources (folders, searched all the way
+    down, and .zip files, read in place) as (file name, a function giving
+    its bytes, where it is from)."""
+    out = []
+
+    def usable(name, where):
+        return (Path(name).suffix.lower() in FONT_SUFFIXES
+                and not name.startswith('._') and '__MACOSX' not in where)
+
+    for src in sources:
+        if src.is_dir():
+            for p in sorted(src.rglob('*')):
+                if usable(p.name, str(p)) and p.is_file():
+                    out.append((p.name, p.read_bytes, str(src)))
+        elif src.suffix.lower() == '.zip' and src.is_file():
+            with zipfile.ZipFile(src) as z:
+                members = sorted(z.namelist())
+            for member in members:
+                name = member.rsplit('/', 1)[-1]
+                if usable(name, member):
+                    def read(s=src, m=member):
+                        with zipfile.ZipFile(s) as z:
+                            return z.read(m)
+                    out.append((name, read, src.name))
+    return out
+
+
+def local_font(name, candidates):
+    """Finds a font's files among the candidates (see font_candidates) as
+    {face: (file name, reader, where from)} for the faces regular, bold,
+    italic and bolditalic, or None without a regular one."""
+    key = re.sub(r'[^a-z0-9]', '', name.lower())
+    faces = {}
+    for fname, read, where in candidates:
+        family, _, face = Path(fname).stem.partition('-')
+        face = face.lower()
+        if re.sub(r'[^a-z0-9]', '', family.lower()) == key and face in FONT_FACES:
+            faces.setdefault(face, (fname, read, where))
+    return faces if 'regular' in faces else None
+
+
+def font_sources(cfg, config_dir):
+    """The folders and .zip files palette fonts are looked for in:
+    book.yaml's font_files: (relative to it), else a fonts/ folder beside
+    it and the .zip files at the top of its git repository."""
+    given = cfg.get('font_files')
+    if given:
+        return [config_dir / Path(str(g)).expanduser()
+                for g in (given if isinstance(given, list) else [given])]
+    sources = [config_dir / FONT_FOLDER] + sorted(config_dir.glob('*.zip'))
+    for d in [config_dir] + list(config_dir.parents):
+        if (d / '.git').exists():
+            sources += sorted(d.glob('*.zip'))
+            # ...and the zip unpacked: a top-level folder with font files
+            # a few levels down (Family/static/Family-Regular.ttf)
+            pats = ['*/' * k + '*' + s for k in range(4) for s in FONT_SUFFIXES]
+            sources += sorted(sub for sub in d.iterdir()
+                              if sub.is_dir() and not sub.name.startswith('.')
+                              and any(next(sub.glob(p), None) for p in pats))
+            break
+    return [s for k, s in enumerate(sources) if s not in sources[:k]]
+
+
 def palette_block(prefix, palette, punct, fonts=None):
     """Writes a chapter's style-block lines for its clip colors, its
     added-punctuation colors and its clip fonts."""
@@ -502,11 +1048,26 @@ def palette_block(prefix, palette, punct, fonts=None):
               for i, h in enumerate(punct)]
     lines.append('\\usepunctpalette{%spunct}{%d}' % (prefix, len(punct)))
     lines += ['% Phrase fonts, cycled in order (separately from the colors). Any',
-              '% installed font name; a count of 0 keeps the book\'s font.']
-    lines += ['\\palettefont{%sfont}{%d}{%s}' % (prefix, i, latex_escape(f))
-              for i, f in enumerate(fonts)]
+              '% installed font name; a count of 0 keeps the book\'s font.',
+              '% [\\bfseries] / [\\itshape] in front sets it in its bold / italic.']
+    for i, (f, style, files) in enumerate(fonts):
+        f, opts = fontspec_font(f, files)
+        lines.append('\\palettefont%s{%sfont}{%d}{%s}%s'
+                     % ('[%s]' % style if style else '', prefix, i, f, opts))
     lines.append('\\usefontpalette{%sfont}{%d}' % (prefix, len(fonts)))
     return lines
+
+
+def fontspec_font(name, files):
+    """A font as fontspec loads it, (font, [options] or ''): by name, or
+    if it came from the font files (see local_font) by its regular file,
+    with its other faces, from the project's fonts/ folder."""
+    if not files:
+        return latex_escape(name), ''
+    return files['regular'], '[%s]' % ', '.join(
+        ['Path=%s/' % FONT_FOLDER]
+        + ['%s=%s' % (FONT_FACES[k], files[k])
+           for k in ('bold', 'italic', 'bolditalic') if k in files])
 
 
 def chapter_header(ch):
@@ -530,47 +1091,217 @@ def chapter_header(ch):
     return lines + [rule, '']
 
 
-# what a render's from:/to: may set (margins: inner/outer only)
-RENDER_KEYS = ('line_spacing', 'paragraph_space', 'margins')
+# the paragraph settings: margins in inches, line spacing as a multiple,
+# space above in points; and the ones that can change line by line
+SETTING_KEYS = ('inner', 'outer', 'spacing', 'space')
+LINE_KEYS = ('spacing', 'inner', 'outer')
+LINE_SAMPLES = 9     # evenly spaced points along a line-by-line paragraph
+                     # written out, besides its control points (the Lua
+                     # helper interpolates between them)
+EDGE = 1e-6          # how far short of the next paragraph's start a
+                     # paragraph's last line sits, so the two can differ
 
 
-def render_ends(render, base, context):
-    """Works out a render's from: and to: paragraph settings, each as
-    {inner, outer (in), spacing, space (pt)}.
-
-    Values from: leaves unset come from base (the chapter's own), and
-    values to: leaves unset come from from:. No render means from and to
-    are both base. Settings a render can't change get a warning."""
-    ends, prev = [], base
-    for key in ('from', 'to'):
-        s = render.get(key) or {}
-        for k in s:
-            if k not in RENDER_KEYS:
-                print('warning: %s: render setting %r is not used'
-                      % (context, k))
-        m = as_settings(s.get('margins'))
-        for k in m:
-            if k not in ('inner', 'outer'):
-                print('warning: %s: renders change margins.inner/outer only; '
-                      'margins.%s ignored (for space between paragraphs '
-                      'use paragraph_space)' % (context, k))
-        end = {'inner': parse_size(m['inner']) if m.get('inner') else prev['inner'],
-               'outer': parse_size(m['outer']) if m.get('outer') else prev['outer'],
-               'spacing': (parse_spacing(s['line_spacing'], context)
-                           if 'line_spacing' in s else prev['spacing']),
-               'space': (parse_space(s['paragraph_space'])
-                         if 'paragraph_space' in s else prev['space'])}
-        ends.append(end)
-        prev = end
-    return ends
+def place_pos(i, place):
+    """The position of a place in paragraph i (0 = its first line, 1 = its
+    last line, just short of where paragraph i + 1 starts)."""
+    return i + place * (1 - EDGE)
 
 
-def build_tex(cfg, chapters):
+def place_points(cps, tags, end, context, render_name):
+    """Places a render's control points (parsed, in book.yaml's order)
+    along a chapter, as (points, numbers): points is [(position, point)]
+    (see place_pos), numbers maps each #controlpoint tag's number to its
+    entry's number in the list (from 1; None for no entry).
+
+    There is always a control point before the first clip (position 0)
+    and one after the last (end): the list's first and last entries. The
+    entries in between go to the chapter's #controlpoint tags, in order.
+    Prints a table of them all, with the md's count against book.yaml's,
+    so it's clear what needs to change."""
+    marked = sorted(((place_pos(i, place), k, title, i, place)
+                     for i, t in enumerate(tags) for place, items in t['points']
+                     for k, title in items), key=lambda m: (m[0], m[1]))
+    if not cps:
+        if marked:
+            print('warning: %s: %d #controlpoint line(s), but no render with '
+                  'control_points: to fill them; ignored' % (context, len(marked)))
+        return [], {}
+    middle = cps[1:-1]
+    rows, points, numbers = [], [(0.0, cps[0])], {}
+    rows.append(('1', 'start', 'before the first clip', cps[0]['desc']))
+    for j, (pos, k, title, i, place) in enumerate(marked):
+        where = 'paragraph %d, %d%% in' % (i + 1, round(place * 100))
+        if j < len(middle):
+            points.append((pos, middle[j]))
+            numbers[k] = j + 2
+            rows.append((str(j + 2), title, where, middle[j]['desc']))
+        else:
+            numbers[k] = None
+            rows.append(('-', title, where, '!! no entry in book.yaml'))
+    for j in range(len(marked), len(middle)):
+        rows.append((str(j + 2), '', '!! no #controlpoint in the md',
+                     middle[j]['desc'] + '  (unused)'))
+    if len(cps) > 1:
+        points.append((end, cps[-1]))
+        rows.append((str(len(cps)), 'end', 'after the last clip', cps[-1]['desc']))
+    want = len(marked) + 2
+    count = ('the md has %d #controlpoint line%s + start + end = %d; '
+             'book.yaml has %d' % (len(marked), '' if len(marked) == 1 else 's',
+                                   want, len(cps)))
+    if len(cps) == want:
+        count += '  (match)'
+    elif len(cps) < want:
+        count += '  !! add %d to book.yaml' % (want - len(cps))
+    else:
+        count += '  !! %d too many in book.yaml (or add #controlpoints)' % (len(cps) - want)
+    print('  control points, %s (render %s): %s' % (context, render_name, count))
+    tw = max([len(r[1]) for r in rows] + [5])
+    ww = max(len(r[2]) for r in rows)
+    for no, title, where, desc in rows:
+        print('    %3s  %-*s  %-*s  %s' % (no, tw, title, ww, where, desc))
+    return points, numbers
+
+
+def settings_path(base, points, ease):
+    """Works out a chapter's settings as a function of position, at(pos)
+    -> {inner, outer, spacing, space}, where paragraph i starts at
+    position i.
+
+    points is [(position, control point)] in order (place_points). Each
+    setting runs through the control points that name it (where two
+    share a position, the later wins); between two it follows the ease
+    in force at the first (the render's, until a control point's own
+    ease takes over from there on); before the first and after the last
+    it stays put. A setting none of them names stays at base (the
+    chapter's own)."""
+    eases = sorted([(pos, p['ease']) for pos, p in points if p['ease']],
+                   key=lambda e: e[0])
+    pins = {}
+    for k in SETTING_KEYS:
+        pts = {}
+        for pos, p in points:
+            if k in p['set']:
+                pts[pos] = p['set'][k]
+        pins[k] = sorted(pts.items()) or [(0.0, base[k])]
+
+    def ease_at(pos):
+        cur = ease
+        for p, e in eases:
+            if p <= pos + 1e-9:
+                cur = e
+        return cur
+
+    def at(pos):
+        v = {}
+        for k, pts in pins.items():
+            if pos <= pts[0][0]:
+                v[k] = pts[0][1]
+            elif pos >= pts[-1][0]:
+                v[k] = pts[-1][1]
+            else:
+                for (pa, va), (pb, vb) in zip(pts, pts[1:]):
+                    if pa <= pos <= pb:
+                        v[k] = lerp(va, vb, ease_at(pa)((pos - pa) / (pb - pa)))
+                        break
+        return v
+    return at
+
+
+def clamped(v):
+    """Keeps line spacing at 0 or above (an ease can overshoot)."""
+    return dict(v, spacing=max(0.0, v['spacing']))
+
+
+def line_samples(at, i, places):
+    """Works out a line-by-line paragraph's settings at points from its
+    first line (place 0) to its last (place 1): evenly spaced, plus each
+    place given (where its control points sit), so those land exactly.
+    Each is its settings with 'place' added."""
+    places = sorted(set([j / (LINE_SAMPLES - 1.0) for j in range(LINE_SAMPLES)]
+                        + list(places)))
+    return [dict(clamped(at(place_pos(i, p))), place=p) for p in places]
+
+
+def thin_samples(samples):
+    """Drops line-by-line samples that add nothing: all of them if the
+    settings stay the same through the paragraph, all but the ends if
+    they change evenly."""
+    first, last = samples[0], samples[-1]
+
+    def near(a, b):
+        return all(abs(a[k] - b[k]) < 1e-6 for k in LINE_KEYS)
+    if all(near(s, first) for s in samples):
+        return []
+    if all(near(s, {k: lerp(first[k], last[k], s['place']) for k in LINE_KEYS})
+           for s in samples):
+        return [first, last]
+    return samples
+
+
+def lines_tex(samples):
+    """Writes \\clipparalines for a line-by-line paragraph: its settings
+    at points from its first line (0) to its last (1), each as
+    place: line spacing/inner/outer."""
+    items = ['%.4f: %.3f/%.4fin/%.4fin'
+             % (s['place'], s['spacing'], s['inner'], s['outer'])
+             for s in samples]
+    rows = [', '.join(items[j:j + 3]) for j in range(0, len(items), 3)]
+    return '\\clipparalines{%s}%%  line by line' % ',\n    '.join(rows)
+
+
+# what --debug can show, and how each looks (as named in control_points:)
+DEBUG_SHOWN = {'spacing': 'line_spacing', 'space': 'paragraph_space',
+               'inner': 'inner', 'outer': 'outer'}
+
+
+def debug_keys(names):
+    """Reads --debug's setting names (none = all) as settings, in order."""
+    keys = []
+    for name in names or list(DEBUG_SHOWN.values()):
+        if name.lower() not in TAG_SETTINGS:
+            sys.exit('--debug: unknown setting %r (have: %s)'
+                     % (name, ', '.join(TAG_SETTINGS)))
+        keys += [k for k in TAG_SETTINGS[name.lower()] if k not in keys]
+    return keys
+
+
+def debug_tex(keys, v, space, samples, points=()):
+    """Writes the --debug label for a paragraph: the control points that
+    sit in it ((entry number in control_points: from 1, title)), its settings run
+    together (line_spacing 1.05   inner 2.1in), and for a line-by-line
+    paragraph its last line's, in \\clipparadebug, which prints it over
+    the paragraph's top."""
+    units = {'spacing': '', 'space': 'pt', 'inner': 'in', 'outer': 'in'}
+
+    def num(x, unit=''):
+        s = ('%.3f' % x).rstrip('0').rstrip('.')
+        return ('0' if s in ('', '-0') else s) + unit
+
+    def show(s, k):
+        return '%s %s' % (DEBUG_SHOWN[k], num(s[k], units[k]))
+    parts = ['#controlpoint %s%s' % (title or '', ' (%s)' % no if no else ' (no entry)')
+             for no, title in points]
+    parts += [show(dict(v, space=space), k) for k in keys]
+    line_keys = [k for k in keys if k in LINE_KEYS]
+    if samples and line_keys:
+        parts.append('-> last line: ' + ', '.join(show(samples[-1], k)
+                                                  for k in line_keys))
+    # \quad between them, since TeX would fold a run of spaces into one
+    return '\\clipparadebug{%s}%%' % ' \\quad '.join(latex_escape(p)
+                                                    for p in parts)
+
+
+def build_tex(cfg, chapters, debug=None, heading_font=None):
     """Writes the whole LaTeX project, as {relative path: file text}.
 
-    chapters is a list of dicts {name, paras, palette, render, punct, ...}
-    (or {name, prose} for the preface). Each chapter becomes one file in
-    chapters/; the style files come from templates/."""
+    chapters is a list of dicts {name, paras, tags, palette, render, ...}
+    (or {name, prose, font} for the preface). Each chapter becomes one
+    file in chapters/; the style files come from templates/. debug is
+    --debug's list of setting names (None = no labels, [] = all
+    settings). heading_font is heading_font: from book.yaml as (name,
+    style, files) (see with_files in main), or None."""
+    shown = debug_keys(debug) if debug is not None else []
     margins = as_settings(cfg.get('margins'))
     outer_in = parse_size(margins.get('outer', '0.6in'))
     inner_in = (parse_size(margins['inner']) if margins.get('inner')
@@ -580,6 +1311,8 @@ def build_tex(cfg, chapters):
     spacing = parse_spacing(cfg.get('line_spacing', 1.3), 'book.yaml')
     para_space = parse_space(cfg.get('paragraph_space', 1))
     pace = float(cfg.get('fill', 1.0))
+    if pace <= 0:
+        sys.exit('book.yaml: fill must be above 0')
 
     # lock the text height to a whole number of lines (at the book's line
     # spacing), so full pages of plain text end on a line
@@ -628,11 +1361,19 @@ def build_tex(cfg, chapters):
             body = '\n\n'.join(PROSE_TEX[kind] % emph_tex(latex_escape(s))
                                .replace('\n', '\\newline\n')
                                for kind, s in ch['prose'])
+            font = []
+            if ch.get('font'):
+                name, style, ffiles = ch['font']
+                f, opts = fontspec_font(name, ffiles)
+                font = ['% Its body text font (preface: font: in book.yaml); the',
+                        '% title and headings keep the heading font.',
+                        '\\prosefont%s{%s}%s' % ('[%s]' % style if style else '',
+                                                 f, opts)]
             files[path] = '\n'.join(head + [
                 STYLE_RULE,
                 '% Plain prose in the body text color. Its layout and headings',
                 '% are \\beginpreface / \\prosesection etc. in style/chapters.tex.']
-                + own_margins(ch) + [
+                + font + own_margins(ch) + [
                 '', CONTENT_RULE,
                 '\\beginpreface{%s}' % esc_name, body, '\\finishpreface', ''])
             continue
@@ -641,45 +1382,91 @@ def build_tex(cfg, chapters):
         # clippara carrying its own line spacing, margins and space above.
         # Without a render every paragraph gets the chapter's own settings
         # (its margins, the book's line_spacing and paragraph_space); with
-        # one, paragraph i of n sits fraction t = i/(n-1) of the way from
-        # from: to to: (fill: speeds that up or slows it down).
+        # one, the settings run through the render's control points, each
+        # placed by a #controlpoint tag (or, with none, spread evenly from
+        # the first paragraph to the last; fill: speeds that up or slows
+        # it down), along the eases (place_points, settings_path).
         colors = palette_block(slug(ch['name'], letters_only=True),
                                ch['palette'], ch.get('punct'), ch.get('fonts'))
+        name = plain(ch['name'])
         inner, outer, _, _ = chapter_margins(ch)
         base = {'inner': inner, 'outer': outer,
                 'spacing': spacing, 'space': para_space}
-        frm, to = render_ends(ch.get('render') or {}, base, plain(ch['name']))
-        paras = ch['paras']
+        render = ch.get('render') or {}
+        by_line = render.get('by_line', False)
+        paras, tags = ch['paras'], ch['tags']
         n = len(paras)
-        body = []
-        for i, para in enumerate(paras):
-            t = min(1.0, pace * i / (n - 1.0)) if n > 1 else 0.0
-            v = {k: lerp(frm[k], to[k], t) for k in frm}
+        # the end control point lands on the last paragraph's first line,
+        # or with by_line on its last line (the end of position n)
+        span = n if by_line else n - 1
+        points, numbers = place_points(render.get('points') or [], tags,
+                                       span / pace, name, ch.get('render_name'))
+        at = settings_path(base, points, render.get('ease') or linear)
+
+        def check(v, i):
             if PAPER_W - v['inner'] - v['outer'] < MIN_WIDTH_IN - 1e-6:
                 sys.exit('%s: paragraph %d margins leave <%gin of text width'
-                         % (plain(ch['name']), i + 1, MIN_WIDTH_IN))
+                         % (name, i + 1, MIN_WIDTH_IN))
+
+        body = []
+        for i, para in enumerate(paras):
+            tag = tags[i]
+            v = clamped(at(i))
+            check(v, i)
+            # a line-by-line paragraph carries on along the path, through
+            # any control points inside it, from its own settings to its
+            # last line, just before where the next paragraph starts
+            samples = []
+            if tag['lines'] if tag['lines'] is not None else by_line:
+                samples = line_samples(at, i, [p for p, _ in tag['points']])
+                for s in samples:
+                    check(s, i)
+                samples = thin_samples(samples)
             # space above: paragraph_space as a fixed distance, the same at
             # any line spacing; none above the first paragraph (it sits
             # under the title)
             space = v['space'] if i else 0.0
+            # a ## heading goes above, at the paragraph's margins, taking
+            # its space above with it (the paragraph then sits right under)
+            for level, title in tag['headings']:
+                body.append('\\clip%s{%.4fin}{%.4fin}{%.2fpt}{%s}'
+                            % ('section' if level <= 2 else 'subsection',
+                               v['inner'], v['outer'], space,
+                               emph_tex(latex_escape(title))))
+                space = 0.0
+            if samples:
+                body.append(lines_tex(samples))
             body.append('\\begin{clippara}{%.4f}{%.4fin}{%.4fin}{%.2fpt}'
                         '%%  %d of %d'
                         % (v['spacing'], v['inner'], v['outer'],
                            space, i + 1, n))
+            if not ch.get('justified', True):
+                body.append('\\raggedclips%  justified: false in book.yaml')
+            if shown:
+                body.append(debug_tex(shown, v, space, samples,
+                                      [(numbers.get(k), title)
+                                       for _, items in tag['points']
+                                       for k, title in items]))
             body += [clip_tex(p, cont) for p, cont in para]
             body += ['\\end{clippara}', '']
 
         # a note in the style block on reading and editing those settings
-        how = ('Interpolated by the "%s" render, first paragraph to last.'
-               % ch['render_name'] if ch.get('render_name') else
-               "All at the chapter's own settings.")
+        how = ("All at the chapter's own settings." if not ch.get('render_name')
+               else 'Interpolated by the "%s" render through its control points%s'
+               % (ch['render_name'],
+                  ' (ease: %s)' % render['ease_name']
+                  if render.get('ease_name') else ''))
         para_note = [
             '% Each paragraph (split at #br) opens with',
             '%   \\begin{clippara}{line spacing}{inner margin}{outer margin}'
             '{space above}',
-            '% ' + how + ' Edit any of them by',
-            '% hand; line spacing 1 = single, 0 = every line printed on top of',
-            '% the last (the lowest it goes).']
+            '% ' + how + ',',
+            '% placed by the #controlpoint tags in the markdown (control_points:',
+            '% in book.yaml). Edit any of them by hand; line',
+            '% spacing 1 = single, 0 = every line printed on top of the last (the',
+            '% lowest it goes). A paragraph that changes line by line has',
+            '%   \\clipparalines{place: spacing/inner/outer, ...}',
+            '% above it: its settings at places from its first line (0) to its last (1).']
         # a chapter with a render gets its title on a page of its own
         begin = ('beginchapterwithtitlepage' if ch.get('render_name')
                  else 'beginchapter')
@@ -701,9 +1488,11 @@ def build_tex(cfg, chapters):
         FONT='\\setmainfont{%s}' % latex_escape(
             str(cfg.get('font') or 'Latin Modern Roman')),
         FALLBACK=str(cfg.get('fallback_font') or 'FandolSong-Regular.otf'),
-        HEADING_FONT=('\\newfontfamily\\headingfont{%s}'
-                      % latex_escape(str(cfg['heading_font']))
-                      if cfg.get('heading_font') else
+        HEADING_FONT=('\\newfontfamily\\headingfamily{%s}%s\n'
+                      '\\newcommand{\\headingfont}{\\headingfamily%s}'
+                      % (fontspec_font(heading_font[0], heading_font[2])
+                         + (heading_font[1],))
+                      if heading_font else
                       '\\newcommand{\\headingfont}{}   % same as the body font'),
         ADJ_LEFT='%g' % ((outer_in - inner_in) / 2),
         ADJ_RIGHT='%g' % ((inner_in - outer_in) / 2))
@@ -833,6 +1622,11 @@ def main():
     ap.add_argument('--tex-only', action='store_true',
                     help='write the LaTeX project but skip compiling '
                          '(e.g. for Overleaf)')
+    ap.add_argument('--debug', nargs='*', metavar='SETTING',
+                    help='label every paragraph with its control points and '
+                         'settings, in purple: the ones named (line_spacing, '
+                         'paragraph_space, inner, outer, margins), or all of '
+                         'them if none are named')
     args = ap.parse_args()
 
     try:
@@ -887,12 +1681,47 @@ def main():
             spec = [spec]
         return [hex_color(c) for c in spec]
 
-    # The named font palettes; a chapter picks one with fonts:.
+    # The named font palettes; a chapter picks one with fonts:. A font
+    # found in the font files (see FONT_FOLDER) is loaded from its files,
+    # which go into the project; others are looked up by name.
     font_palettes = cfg.get('font_palettes') or {}
+    candidates = None
+    font_copies = {}      # file name -> reader, for the project's fonts/
+    found_fonts = {}
+
+    def with_files(name, style):
+        """A font as (name, style, {face: file name} or None)."""
+        nonlocal candidates
+        if name not in found_fonts:
+            sources = font_sources(cfg, args.config.parent)
+            if candidates is None:
+                candidates = font_candidates(sources)
+            faces = local_font(name, candidates)
+            found_fonts[name] = faces
+            if faces:
+                print('font: %s from %s (%s)'
+                      % (name, faces['regular'][2], ', '.join(sorted(faces))))
+                for fname, read, _ in faces.values():
+                    font_copies[fname] = read
+            else:
+                # say where it looked, and what it saw there, so a missing
+                # font can be told from a misnamed one
+                seen = sorted(set(f for f, _, _ in candidates
+                                  if re.sub(r'[^a-z0-9]', '', name.lower())[:4]
+                                  in re.sub(r'[^a-z0-9]', '', f.lower())))
+                print('font: %s isn\'t in the font files, so it must be installed; '
+                      'looked in: %s%s'
+                      % (name, ', '.join('%s (%s)' % (s, 'found' if s.exists()
+                                                      else 'not there')
+                                         for s in sources) or 'nothing',
+                         '; similar files: ' + ', '.join(seen[:8]) if seen else ''))
+        faces = found_fonts[name]
+        return (name, style, {k: v[0] for k, v in faces.items()} if faces else None)
 
     def resolve_fonts(spec, context):
         """Looks up a chapter's fonts: (a font palette name, or a list of
-        font names given right there) as a list of font names, or None."""
+        font names given right there) as a list of (font name, style,
+        files), or None (see font_entry, with_files)."""
         if spec is None:
             return None
         if isinstance(spec, str):
@@ -900,18 +1729,40 @@ def main():
                 sys.exit('unknown font palette %r for %s (have: %s)'
                          % (spec, context, ', '.join(font_palettes) or 'none'))
             spec = font_palettes[spec]
-        if isinstance(spec, str):
+        if not isinstance(spec, list):
             spec = [spec]
-        return [str(f) for f in spec]
+        return [with_files(*font_entry(f, context)) for f in spec]
 
-    # The named renders, each a from: and a to: (either may be empty).
+    # The named renders, each a list of control_points: (the first before
+    # a chapter's first clip, the last after its last, the rest at its
+    # #controlpoint lines), an optional ease: and by_line:.
     renders = {}
-    for item in cfg.get('renders') or []:
-        item = as_settings(item)
+    for raw in cfg.get('renders') or []:
+        # control_points: is a list of settings, which as_settings would
+        # run together into one
+        cps = raw.get('control_points') if isinstance(raw, dict) else None
+        item = as_settings({k: v for k, v in raw.items() if k != 'control_points'}
+                           if isinstance(raw, dict) else raw)
         if not item.get('name'):
             sys.exit('render entry needs a name: %r' % (item,))
-        renders[item['name']] = {'from': item.get('from') or {},
-                                 'to': item.get('to') or {}}
+        context = 'render %s' % item['name']
+        for k in item:
+            if k in ('from', 'to'):
+                print('warning: %s: %s: is gone; list the settings under '
+                      'control_points: instead (the first is the start, the '
+                      'last the end)' % (context, k))
+            elif k not in ('name', 'ease', 'by_line'):
+                print('warning: %s: setting %r is not used' % (context, k))
+        if cps is not None and not isinstance(cps, list):
+            sys.exit('%s: control_points: should be a list (- line_spacing: 2 ...)'
+                     % context)
+        ease = item.get('ease')
+        renders[item['name']] = {
+            'points': [parse_control_point(p, '%s: control point %d'
+                                           % (context, j + 1))
+                       for j, p in enumerate(cps or [])],
+            'ease': (make_ease(ease, context) if ease is not None else None),
+            'ease_name': ease, 'by_line': bool(item.get('by_line', False))}
 
     # The chapter list. An entry is a bare path or {file: ..., color: ...,
     # render: ...}; a lone {color: ...} / {render: ...} item attaches to
@@ -924,7 +1775,7 @@ def main():
             entries.append(dict(item))
         elif isinstance(item, dict) and entries and (
                 any(k in item for k in ('color', 'palette', 'punctuation',
-                                        'fonts', 'render', 'margins'))):
+                                        'fonts', 'render', 'margins', 'justified'))):
             for k, v in item.items():
                 entries[-1].setdefault(k, v)
         else:
@@ -946,15 +1797,18 @@ def main():
         path = args.config.parent / Path(str(pfile)).expanduser()
         if not path.is_file():
             sys.exit('preface not found: %s' % path)
-        name, paras = parse_prose(path)
+        name, paras = parse_prose(path, [args.config.parent])
         chapters.append({'name': name, 'prose': paras, 'source': str(pfile),
+                         'font': (with_files(*font_entry(pentry['font'], 'preface'))
+                                  if pentry.get('font') else None),
                          'margins': as_settings(pentry.get('margins'))})
         print('preface: %s  (%d paragraphs)' % (name, len(paras)))
     for entry in entries:
         path = (args.config.parent / Path(str(entry['file'])).expanduser())
         if not path.is_file():
             sys.exit('chapter not found: %s' % path)
-        name, paras = parse_chapter(path, section_name, add_punct)
+        name, paras, tags = parse_chapter(path, section_name, add_punct,
+                                          [args.config.parent])
         if not paras:
             print('warning: no phrases in %s; skipping' % path.name)
             continue
@@ -970,7 +1824,7 @@ def main():
         pal = resolve_palette(color, path.name)
         fonts = resolve_fonts(entry.get('fonts'), path.name)
         punct_spec = entry.get('punctuation')
-        chapters.append({'name': name, 'paras': paras,
+        chapters.append({'name': name, 'paras': paras, 'tags': tags,
                          'palette': pal, 'render': render,
                          'punct': resolve_punct(punct_spec, path.name),
                          'punct_name': (punct_spec if isinstance(punct_spec, str)
@@ -983,13 +1837,16 @@ def main():
                          'palette_name': (color if isinstance(color, str)
                                           else None),
                          'render_name': entry.get('render'),
+                         'justified': bool(entry.get('justified', True)),
                          'margins': as_settings(entry.get('margins'))})
-        print('chapter: %s  (%d clips in %d paragraphs, %d colors%s%s)'
+        marked = sum(len(items) for t in tags for _, items in t['points'])
+        print('chapter: %s  (%d clips in %d paragraphs, %d colors%s%s%s)'
               % (name, sum(1 for p in paras for c, cont in p
                              if has_text(c) and not cont),
                  len(paras), len(pal),
                  ', %d fonts' % len(fonts) if fonts else '',
-                 ', render: %s' % entry['render'] if entry.get('render') else ''))
+                 ', render: %s' % entry['render'] if entry.get('render') else '',
+                 ', %d #controlpoints' % marked if marked else ''))
     if not chapters:
         sys.exit('no chapters with any phrases')
 
@@ -1004,20 +1861,27 @@ def main():
     proj_dir.mkdir(parents=True, exist_ok=True)
 
     # one pass: every paragraph's settings are known up front
-    files = build_tex(cfg, chapters)
+    heading_font = (with_files(*font_entry(cfg['heading_font'], 'heading_font'))
+                    if cfg.get('heading_font') else None)
+    files = build_tex(cfg, chapters, args.debug, heading_font)
     for rel, text in files.items():
         p = proj_dir / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding='utf-8')
+    for fname, read in font_copies.items():
+        p = proj_dir / FONT_FOLDER / fname
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(read())
     print('wrote %s/ (%s + %d chapter files)'
           % (proj_dir, MAIN_TEX,
              sum(1 for r in files if r.startswith('chapters/'))))
     if args.tex_only:
         print_summary(chapters)
+        print('\nLaTeX project: %s' % proj_dir.resolve())
         return
     aux, total_pages = compile_pdf(proj_dir, out_pdf)
-    print('wrote %s' % out_pdf)
     print_summary(chapters, aux, total_pages)
+    print('\nPDF: %s' % out_pdf.resolve())
 
 
 if __name__ == '__main__':

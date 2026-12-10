@@ -21,6 +21,11 @@
 %                                              has a page to itself
 %   \begin{clippara}{..}{..}{..}{..} ... \end{clippara}
 %                                              one paragraph of clips
+%   \clipparalines{...}                        (above one) it changes
+%                                              line by line
+%   \clipparadebug{...}                        md2pdf --debug's label
+%   \raggedclips                               (inside one) not justified
+%   \clipsection / \clipsubsection             a ## / ### heading clip
 % =====================================================================
 \makeatletter
 
@@ -63,14 +68,20 @@
 \newcommand{\usepunctpalette}[2]{%
   \def\chapbook@pun{#1}\def\chapbook@punn{#2}\setcounter{chapbookpunct}{0}}
 
-% \palettefont{name}{i}{Font Name}: font number i of font palette "name"
+% \palettefont{name}{i}{Font Name}: font number i of font palette "name";
+%   \palettefont[\bfseries]{..}{..}{..} sets it in that font's bold,
+%   [\itshape] its italic, [\bfseries\itshape] both. A font loaded from
+%   the project's fonts/ folder names its file, with fontspec options
+%   after it: {Quicksand-Regular.ttf}[Path=fonts/, BoldFont=...]
 % \usefontpalette{name}{n}: clips use fonts 0 ... n-1 of that palette;
 %   with n = 0 every clip stays in the book's font
 \newcounter{chapbookfont}
 \def\chapbook@fpal{}
 \def\chapbook@fpaln{0}
-\newcommand{\palettefont}[3]{%
-  \expandafter\setfontfamily\csname chapbook@font@#1@#2\endcsname{#3}}
+\NewDocumentCommand{\palettefont}{O{} m m m O{}}{%
+  \expandafter\setfontfamily\csname chapbook@family@#2@#3\endcsname[#5]{#4}%
+  \expandafter\def\csname chapbook@font@#2@#3\endcsname{%
+    \csname chapbook@family@#2@#3\endcsname#1}}
 \newcommand{\usefontpalette}[2]{%
   \def\chapbook@fpal{#1}\def\chapbook@fpaln{#2}\setcounter{chapbookfont}{0}}
 
@@ -131,10 +142,23 @@
 % A paragraph keeps its width across a page break; its lines are moved
 % to the right side of each page as the page is printed (see
 % style/chapbook-paragraphs.lua), so "inner" is always the binding side.
+%
+% A paragraph that changes line by line has, just above it,
+%   \clipparalines{place: spacing/inner/outer, place: ..., ...}
+% its settings at places from its first line (0) to its last (1): md2pdf
+% writes 9 evenly spaced ones plus one for each #controlpoint inside the
+% paragraph, or just the two ends when they change evenly. A line's
+% place is the share of the paragraph's text that comes before it, so
+% each line gets the settings that far through, and the gap above it
+% that line spacing.
 % =====================================================================
 % single spacing for the 11pt type (line spacing 1 = this)
 \newdimen\chapbook@base
 \chapbook@base=13.6pt
+
+% \clipparalines{...}: the next clippara changes line by line
+\def\chapbook@lines{}
+\newcommand{\clipparalines}[1]{\gdef\chapbook@lines{#1}}
 
 \newenvironment{clippara}[4]{%
   \par
@@ -149,8 +173,54 @@
   \directlua{chapbook.para(
     \number\dimexpr #2-1in-\hoffset-\oddsidemargin\relax,
     \number\dimexpr #3-1in-\hoffset-\evensidemargin\relax)}%
+  % ...or each line, if it changes line by line
+  \ifx\chapbook@lines\@empty\else
+    \directlua{chapbook.lines("\chapbook@lines",
+      \number\chapbook@base, \number\baselineskip,
+      \number\dimexpr 1in+\hoffset+\oddsidemargin\relax,
+      \number\dimexpr 1in+\hoffset+\evensidemargin\relax,
+      \number\paperwidth)}%
+    \global\let\chapbook@lines\@empty
+  \fi
   \noindent\ignorespaces}
  {\par\directlua{chapbook.done()}}
+
+% \raggedclips (just inside a clippara): its lines aren't justified. All
+% the spare room on a line goes after its last word, so word spaces stay
+% at their natural width, and since no line is ever "loose", TeX fits as
+% many words on each line as it can. (justified: false in book.yaml.)
+\newcommand{\raggedclips}{\rightskip=0pt plus 1fil\relax}
+
+% \clipparadebug{text}: md2pdf --debug's label of a paragraph's
+% settings: bold white type on a solid purple tag, just above its first
+% line, covering whatever is printed there before it. It takes up no
+% room, so the page is laid out exactly as without it.
+\definecolor{chapbookdebug}{HTML}{6A0DAD}
+\newfontfamily\chapbook@debugfont{Latin Modern Mono}[FakeBold=2.5]
+\newcommand{\clipparadebug}[1]{%
+  \makebox[0pt][l]{\raisebox{1.1\chapbook@base}[0pt][0pt]{%
+    \setlength{\fboxsep}{2.5pt}%
+    \colorbox{chapbookdebug}{%
+      \chapbook@debugfont\normalsize\color{white}\strut#1}}}}
+
+% A ## Heading / ### Heading clip, set like the preface's \prosesection /
+% \prosesubsection (bold, in the heading font and black) on a line of its
+% own at the margins of the paragraph below it; a ## also starts a new
+% page (take out its \clearpage to keep it in the flow):
+%   \clipsection{inner}{outer}{space above}{Heading}
+% "space above" is that paragraph's own (which then sits right under
+% the heading), plus the preface's space above a heading.
+\newcommand{\clipsection}[4]{%
+  \clearpage%                               a ## heading starts a new page
+  \begin{clippara}{1}{#1}{#2}{\dimexpr#3+1.1em\relax}%
+    {\headingfont\bfseries #4}%
+  \end{clippara}%
+  \nobreak\vspace{1em}}%                    space below
+\newcommand{\clipsubsection}[4]{%
+  \begin{clippara}{1}{#1}{#2}{\dimexpr#3+\medskipamount\relax}%
+    {\headingfont\bfseries #4}%
+  \end{clippara}%
+  \nobreak\vspace{0.6em}}%                  space below
 
 % move each page's paragraph lines just before the page is printed
 \AddToHook{shipout/before}{%
@@ -203,22 +273,31 @@
 % makes the next paragraph start flush left (no indent)
 \def\chapbook@noindentnext{\everypar{{\setbox\z@\lastbox}\everypar{}}}
 
+% \prosefont[style]{Font}[options] (written in the preface's style block
+% for font: under preface: in book.yaml) sets the preface's body text in
+% that font; its title and headings keep \headingfont
+\let\chapbook@prosefont\relax
+\NewDocumentCommand{\prosefont}{O{} m O{}}{%
+  \setfontfamily\chapbook@prosefamily[#3]{#2}%
+  \def\chapbook@prosefont{\chapbook@prosefamily#1}}
+
 \newcommand{\beginpreface}[1]{%
   \chapbook@start{#1}%
   \chapterheading{#1}%
   \vspace{1.5em}%                         space under the title
+  \begingroup\chapbook@prosefont
   \chapbook@noindentnext}
-\newcommand{\finishpreface}{\chapbook@finish}
+\newcommand{\finishpreface}{\par\endgroup\chapbook@finish}
 
-% ## Heading
+% ## Heading (in the heading font, heading_font: in book.yaml)
 \newcommand{\prosesection}[1]{%
   \par\addvspace{1.1em}%                  space above
-  \noindent{\bfseries #1}\par\nobreak
+  \noindent{\headingfont\bfseries #1}\par\nobreak
   \vspace{0.35em}}%                       space below
 % ### Heading
 \newcommand{\prosesubsection}[1]{%
   \par\medskip
-  \noindent{\bfseries #1}\par\nobreak}
+  \noindent{\headingfont\bfseries #1}\par\nobreak}
 % > quoted lines
 \newenvironment{prosequote}{\begin{quote}}{\end{quote}}
 

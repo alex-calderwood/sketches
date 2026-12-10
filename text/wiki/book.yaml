@@ -4,18 +4,40 @@
 title: Ex Ovo      # <- book title (title page + output folder name)
 author: Alex Calderwood       # optional, shown under the title
 
-# fonts: any installed font name. Leave both commented out for Latin Modern
-# (LaTeX's classic look). heading_font is the title page + chapter titles;
-# it defaults to the body font.
-# font: TeX Gyre Heros            # Wikipedia's look: Helvetica-like body text
-# heading_font: Linux Libertine O #   + Wikipedia's serif headings/wordmark
-# font: TeX Gyre Pagella          # Palatino-like
-# font: TeX Gyre Termes           # Times-like
-# font: EB Garamond
-# font: Libertinus Serif
-# font: Baskerville               # macOS system font (not available on Overleaf)
+# fonts: any installed font name, or one from the font files (font_files:
+# below). Leave both commented out for Latin Modern (LaTeX's classic look).
+# heading_font is the title page, chapter titles and ## / ### headings;
+# it defaults to the body font. The preface's body font is font: under
+# preface: below.
+heading_font: Libertinus Serif    # serif (slab); Google Font, from the zip
+# font: TeX Gyre Heros            # sans-serif; Wikipedia's look: Helvetica-like body text
+# heading_font: Linux Libertine O # serif;   + Wikipedia's headings/wordmark
+# font: TeX Gyre Pagella          # serif; Palatino-like
+# font: TeX Gyre Termes           # serif; Times-like
+# font: EB Garamond               # serif
+# font: Libertinus Serif          # serif
+# font: Baskerville               # serif; macOS system font (not available on Overleaf)
+# font: Bitter                    # serif (slab); Google Font, from the zip
+# font: Quicksand                 # sans-serif (rounded); Google Font, from the zip
+# font: Signika                   # sans-serif; Google Font, from the zip
+# font: Yanone Kaffeesatz         # sans-serif (condensed); Google Font, from the zip
+# font: Noto Sans Mayan Numerals  # symbols: Mayan numerals only, no letters
 # fallback_font: FandolSong-Regular.otf  # for characters the fonts above lack, e.g.
 #                                        # Chinese (混沌); this default ships with TeX Live
+# font_files: [fonts, ../../Bitter.zip]  # where palette fonts that aren't installed come
+#                                        # from (folders or .zip files, relative to this file);
+#                                        # by default a fonts/ folder here plus any .zip at
+#                                        # the top of the git repo. Their .ttf/.otf files
+#                                        # are copied into the build's fonts/ folder
+
+preface:                       # optional; plain paragraphs (no clips/colors), printed before chapter 1
+  file: data/Preface.md
+  font: TeX Gyre Heros      # its body text font (title + headings use heading_font)
+  margins:                     # its own margins (any chapter can have these too; a render
+                               # starts from them)
+    inner: 1.0in               # equal inner/outer = text block centered on the page
+    outer: 1.0in
+
 
 section: Clips                # which H1 heading of each chapter to pull phrases from
 punctuate: true               # add a period to phrases that don't end in punctuation
@@ -31,7 +53,8 @@ line_spacing: 1.05           # multiple of single spacing, as in Word: 1.0 = sin
 paragraph_space: 1           # extra space between paragraphs (#br): in lines of single
                              # spacing (1 = 13.6pt, the same at any line_spacing), or a
                              # size like 6pt / 0.2in; negative overlaps them
-fill: 1.0                    # render pacing: >1 reaches the "to" settings before the last paragraph, <1 never quite gets there
+fill: 1.0                    # render pacing: >1 puts the end control point before the end
+                             # of the chapter, <1 past it (never quite gets there)
 margins:
   outer: 0.6in                # inner (binding) side defaults to 2x outer
   inner: 2.1in
@@ -48,10 +71,21 @@ palettes:                      # phrase colors, cycled in order; a chapter picks
     - "#1A737A"   # teal
     - "#8C2640"   # wine
     - "#4D5466"   # slate
-  second:
-    - "#290085"
-    - "#B20029"
-    - "#2E1140"
+  extinction:
+    - "#2b4963"
+    - "#56705f"
+    - "#834c59"
+    - "#674489"
+    - "#3a5d45"
+    - "#678871"
+    - '#534f00'
+    - '#803a00'
+    - '#ad9209'
+    - '#6d4300'
+    - '#00453e'
+    - '#004f00'
+    - '#003a00'
+    - '#009209'
   third:
     - '#534f00'
     - '#803a00'
@@ -73,98 +107,62 @@ punctuation_palette:          # color of added punctuation (periods, #punctX); a
     - '#DD0000'
 
 font_palettes:                 # clip fonts, cycled in order (separately from the colors);
-  first:                       # a chapter picks one with fonts: (font names as for font:)
-    - Latin Modern Roman       # the book's default font
-    - TeX Gyre Heros           # Wikipedia's body font (Helvetica-like)
+                               # a chapter picks one with fonts: (font names as for font:).
+                               # "- Font Name: bold" / ": italic" / ": bold italic" sets
+                               # it in that font's own bold / italic
+  extinction:
+    # - Latin Modern Roman: bold         # serif; the book's default font, bold
+    # - Latin Modern Roman: bold italic  # serif; every other clip also italic
+    - Bitter                   # serif (slab)
+    - Quicksand                # sans-serif (rounded)
+    - Signika                  # sans-serif
+    - Yanone Kaffeesatz
+  first:
+    - Latin Modern Roman       # serif; the book's default font
+    - TeX Gyre Heros           # sans-serif; Wikipedia's body font (Helvetica-like)
   serifs:
-    - Latin Modern Roman
-    - TeX Gyre Pagella
-    - EB Garamond
-    - Libertinus Serif
+    - Latin Modern Roman       # serif
+    - TeX Gyre Pagella         # serif; Palatino-like
+    - EB Garamond              # serif
+    - Libertinus Serif         # serif
   mixed:
-    - TeX Gyre Heros           # Helvetica-like
-    - Linux Libertine O
-    - TeX Gyre Cursor          # Courier-like
-    - TeX Gyre Termes          # Times-like
+    - TeX Gyre Heros           # sans-serif; Helvetica-like
+    - Linux Libertine O        # serif
+    - TeX Gyre Cursor          # monospace (with serifs); Courier-like
+    - TeX Gyre Termes          # serif; Times-like
   wiki:                        # the fonts a Wikipedia page is set in (* = macOS system font,
                                # not on Overleaf; swap in the TeX Gyre look-alike there)
-    - TeX Gyre Heros           # body text as Macs show it (Helvetica-like)
-    - Linux Libertine O        # the wordmark and article/section titles
-    - Arial                    # * body text as Windows shows it
-    - Georgia                  # * the titles' fallback when Libertine is missing
-    - Latin Modern Roman       # math formulas (rendered by LaTeX, Computer Modern)
-    - DejaVu Sans              # body text as Linux shows it
-
-renders:                       # step each paragraph from "from" (first) to "to" (last); can set
-                               # line_spacing, paragraph_space, margins: inner / outer
-  - name: normal
-  - name: expanding_columns
-    from:
-      - line_spacing: 3.0
-      - margins:
-          - outer: 0.8in
-          - inner: 0.8in
-    to:
-      - line_spacing: 0.01
-      - margins:
-          - outer: 0.6in
-          - inner: 0.6in
-
-  - name: hatching
-    from:
-      - line_spacing: 0.01
-      - paragraph_space: 0in
-      - margins:
-          - outer: 0.6in
-          - inner: 0.6in
-    to:
-      - line_spacing: 5.0
-      - paragraph_space: 1
-      - margins:
-          - outer: 0.6in
-          - inner: 0.6in
-
-  - name: squishing_columns
-    from:
-      - line_spacing: 4.0
-      - margins:
-          - outer: 0.6in
-          - inner: 0.6in
-    to:
-      - line_spacing: 0.25
-      - margins:
-          - outer: 0.6in
-          - inner: 4.6in
-  - name: lowering             # was top: 3.0in -> 0.6in, back when renders went page by page
-    from:
-      - paragraph_space: 2.4in
-      - margins:
-          - outer: 1.5in
-          - inner: 1.5in
-    to:
-      - paragraph_space: 0in
-      - margins:
-          - outer: 1.5in
-          - inner: 1.5in
-
-preface:                       # optional; plain paragraphs (no clips/colors), printed before chapter 1
-  file: data/Preface.md
-  margins:                     # its own margins (any chapter can have these too; a render
-                               # starts from them)
-    inner: 1.0in               # equal inner/outer = text block centered on the page
-    outer: 1.0in
+    - Latin Modern Roman       # serif; the book's default font
+    - TeX Gyre Heros           # sans-serif; Wikipedia's body font (Helvetica-like)
+    - Latin Modern Roman       # serif; math formulas (rendered by LaTeX, Computer Modern)
+    - Arial                    # sans-serif; * body text as Windows shows it
+    # - Georgia                  # serif; * the titles' fallback when Libertine is missing
+    # - DejaVu Sans              # sans-serif; body text as Linux shows it
+  hatch:                       # the Google Fonts from the zip at the top of the repo
+                               # (read from it, no install needed; see font_files: below)
+    - Bitter                   # serif (slab)
+    - Quicksand                # sans-serif (rounded)
+    - Signika                  # sans-serif
+    - Yanone Kaffeesatz        # sans-serif (condensed)
+    # - Noto Sans Mayan Numerals # symbols: Mayan numerals only, so a clip's letters
+    #                            # would print blank (or in the fallback font)
 
 chapters:                      # per chapter: color:, punctuation:, fonts: (palette names
-                               # from above) and render:; all optional
+                               # from above), render:, and justified: false (ragged
+                               # right: natural word spaces, lines as full as they
+                               # go); all optional
   - file: data/Hatch.md
     color: black
     punctuation: black
-    fonts: wiki
+    fonts: hatch
     render: hatching
+    justified: true
   - file: data/Extinction (Ex Ovo).md
-    color: second
-    render: squishing_columns
-  - file: data/physics wikipedia story.md
+    color: extinction
+    fonts: extinction
+    render: extinction
+    justified: true
+  - file: data/physics ex ovo.md
     color: first
     punctuation: first
     render: lowering
@@ -172,3 +170,97 @@ chapters:                      # per chapter: color:, punctuation:, fonts: (pale
     color: third
     render: expanding_columns
  
+
+
+renders:                       # control_points: a list of settings the paragraphs are
+                               # interpolated through. The FIRST is the start (before the
+                               # chapter's first clip), the LAST the end (after its last
+                               # clip); the ones in between go, in order, to the chapter's
+                               # #controlpoint lines (#controlpoint alpha = titled "alpha").
+                               # Each can set line_spacing, paragraph_space, margins
+                               # (inner: / outer:), and ease: (the path's shape from that
+                               # point on). A setting a point leaves out keeps following its
+                               # path. Every build prints each chapter's points, md vs
+                               # book.yaml, so you can see what needs to change.
+                               # optional, next to name:
+                               #   ease: cubic       the default path shape (else linear):
+                               #                     linear, ease_in, ease_out, ease_in_out,
+                               #                     cubic, cubic_out, cubic_in_out, sine,
+                               #                     sqrt, expo, there_and_back, jump, or a
+                               #                     formula in x like "x^2 + 3" (rescaled
+                               #                     to run from one point to the next)
+                               #   by_line: true     every paragraph changes line by line, and
+                               #                     the end lands on the last line, not the
+                               #                     last paragraph's first (#nolines opts one out)
+                               # (see FORMATTING.md); python md2pdf.py --debug labels each paragraph
+  - name: normal
+  - name: expanding_columns
+    control_points:
+      - line_spacing: 3.0                     # start
+        margins: {outer: 0.8in, inner: 0.8in}
+      - line_spacing: 0.01                    # end
+        margins: {outer: 0.6in, inner: 0.6in}
+
+  - name: hatching
+    by_line: true
+    control_points:
+      - line_spacing: 0.01                   
+        paragraph_space: 1
+        margins: {outer: 0.6in, inner: 0.6in}
+      - line_spacing: 0.06                    # 2   L18, after Slide Open1 (the old #sets
+        paragraph_space: 0.25                 #     there: 0.004, then 0.06 at the same spot,
+        ease: x                               #     so 0.06 won)
+      - line_spacing: 0.2                     # 3   L31, after Slide Open 1
+      - line_spacing: 0.3                     # 4   L41, after Slide Open 3
+      - line_spacing: 0.5                     # 5   L47, before "Ginnungagap..."
+        ease: linear
+      - line_spacing: 1.05                    # 6   L88, before "the unaging Chronos..."
+      - line_spacing: 1.4                     # 7   L511, start of "the universe takes on the form of a sphere..."
+      - line_spacing: 1.4                     # 8   L632, end of the paragraph before the riddles
+      - line_spacing: 5.0                     # 9   L717, end of the paragraph before "in the beginning there was no death"
+      - line_spacing: 10.0                    # 10  L756, end of the death paragraph
+      - line_spacing: 1.05                    # 11  L761, start of ## Afterward
+      - line_spacing: 1.05                    # 12  L792, after the last clip
+      - line_spacing: 1.05                    # end: after the last clip (old to:'s paragraph
+        paragraph_space: 1                    #     space; keeps it easing 0.25 -> 1 across the chapter)
+
+  - name: extinction
+    by_line: true
+    control_points:
+      - line_spacing: 1.05                    # start (was L8-11)
+        paragraph_space: 1.0
+        margins: {outer: 0.6in, inner: 0.6in}
+      - line_spacing: 0.4                     # 2   was L43
+      - line_spacing: 1.05                    # 3   was L65-68
+        ease: linear
+        margins: {inner: 3.0in, outer: 1.0in}
+      - line_spacing: 0.75                    # 4   was L126-129
+        ease: x^2
+        margins: {inner: 1.5in, outer: 1.5in}
+      - line_spacing: 2.0                     # 5   was L163-166
+        ease: x^2
+        margins: {inner: 1.5in, outer: 1.5in}
+      - line_spacing: 1.55                    # 6   was L179-182
+        ease: x^2
+        margins: {inner: 1.0in, outer: 3.0in}
+      - line_spacing: 1.05                    # 7   was L227-230
+        ease: x
+        margins: {inner: 0.6in, outer: 0.6in}
+      - line_spacing: 1.05                    # 8   was L293-296
+        ease: 1/2 * x
+        margins: {inner: 3.0in, outer: 1.0in}
+      - line_spacing: 3.0                     # 9   was L316-319
+        ease: x^2
+        margins: {inner: 3.0in, outer: 1.0in}
+      - line_spacing: 2.0                     # 10  was L332-335 (after the #br)
+        ease: x^3
+        margins: {inner: 0.6in, outer: 0.6in}
+      - line_spacing: 20.0                    # end (was L351-354, after the last clip)
+        margins: {inner: 0.6in, outer: 0.6in}
+
+  - name: lowering             # was top: 3.0in -> 0.6in, back when renders went page by page
+    control_points:
+      - paragraph_space: 2.4in                # start
+        margins: {outer: 1.5in, inner: 1.5in}
+      - paragraph_space: 0in                  # end
+        margins: {outer: 1.5in, inner: 1.5in}

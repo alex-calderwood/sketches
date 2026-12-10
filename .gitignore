@@ -12,3 +12,6 @@ synonym_cache.db
 
 # chapbook builds (md2pdf.py)
 text/wiki/out/
+
+# word ladder output (text/word_cache/ladder.py), too big for GitHub
+ladder_output*.txt

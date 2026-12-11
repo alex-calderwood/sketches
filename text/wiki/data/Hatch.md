@@ -17,14 +17,8 @@ Cosmic Egg
 
 #controlpoint
 
-%%#set line_spacing 0.004
-#set ease x
-#set paragraph_space 0.25
-#set line_spacing 0.06%%
-
 [[Hatch Unordered Clips#Slide Open 1]]
 
-%%#set line_spacing 0.2%%
 
 #controlpoint
 
@@ -34,7 +28,6 @@ Cosmic Egg
 
 [[Hatch Unordered Clips#Slide Open 3]]
 
-%%#set line_spacing 0.3%%
 
 #controlpoint
 
@@ -64,8 +57,9 @@ In other words, there is no essence arisen from nothingness that is unique and p
 
 The world does not have its origin in a primordial being such as [brahman](https://en.wikipedia.org/wiki/Brahman "Brahman") or the [creator god](https://en.wikipedia.org/wiki/Creator_god "Creator god").
 
-The bodies of Form realm beings do not have sexual distinctions.
+There were no other things or gods, nor had any destinies been foretold.
 
+The bodies of Form realm beings do not have sexual distinctions.
 
 #// the origin (arche) is Chaos
 
@@ -87,6 +81,8 @@ Creation by the splitting or ordering of a primordial unity such as the cracking
 %%#set line_spacing 1.05%%
 #controlpoint
 
+The narrative begins before creation, when only the primordial entities [Apsu](https://en.wikipedia.org/wiki/Apsu "Apsu") and [Tiamat](https://en.wikipedia.org/wiki/Tiamat "Tiamat") existed, co-mingled together. 
+
 the unaging [Chronos](https://en.wikipedia.org/wiki/Chronos "Chronos") produced [Aether](https://en.wikipedia.org/wiki/Aether_\(mythology\) "Aether (mythology)") and Chaos and made a silvery egg in divine Aether
 
 blackwinged Night laid a germless egg in the bosom of the infinite deeps of Erebus,
@@ -99,6 +95,12 @@ When Phanetas appeared, a light shone forth that resulted in "substance, prudenc
 
 #br
 
+from the void that was the rest of the universe, the first god, [Ōmeteōtl](https://en.wikipedia.org/wiki/Ōmeteōtl "Ōmeteōtl"), created itself. Ōmeteōtl created the four [Tezcatlipocas](https://en.wikipedia.org/wiki/Tezcatlipocas "Tezcatlipocas"), who each preside over one of the four cardinal directions
+
+#br
+
+We see the three main themes of cosmovision (worldmaking, worldcentering, and worldrenewing)
+
 a ridiculous cosmological belief found among pagans:  according to the description given, there is a primordial chaos which, over time, solidified into an egg.
 
 God and his first creation are envisaged in the form of ducks.
@@ -108,6 +110,8 @@ The name of the Goose is reportedly _Satanael_ and it claims to be a god.
 Four of these gods are male, and have the heads of frogs
 
 At some point these eight gods, in one way or another, bring about the formation of a cosmic egg
+
+The qualities of these gods and their attributes changed over time
 
 In any case, the egg in turn gives rise to the deity who forms the rest of the world as well as the first land to arise out of the primordial waters
 
@@ -152,6 +156,12 @@ creation is through the thought, word, dream, or bodily secretions
 
 #br
 
+[Xiuhtecuhtli](https://en.wikipedia.org/wiki/Xiuhtecuhtli "Xiuhtecuhtli"): meaning "old god" and "turquoise lord", god of origin,
+
+"man, the imitator of the Creator," had emulated the polyphony of the heavens so as to enjoy "the continuous duration of the time of the world in a fraction of an hour."
+
+#br
+
 the mother of [Ganesh](https://en.wikipedia.org/wiki/Ganesh "Ganesh"), [Parvati](https://en.wikipedia.org/wiki/Parvati "Parvati"), made Ganesh from her skin.
 
 "The Goddess of All Things" who arose naked from Chaos to part sea from sky so that she could dance upon the waves
@@ -172,7 +182,12 @@ every deity including the [Demiurge](https://en.wikipedia.org/wiki/Demiurge#Gnos
 
 [[TODO another god making the universe]]
 
-the demiurge declares that he has made the world by himself
+the demiurge declares that he has made the world by himself #punct :
+
+I made the four winds, that every man might breathe in his time ...
+I made the great inundation, that the humble might benefit by it like the great ...
+I made every man like his fellow; and I did not command that they do wrong. It is their hearts which disobey what I have said ...
+I have created the gods from my sweat, and the people from the tears of my eye.
 
 [Mircea Eliade](https://en.wikipedia.org/wiki/Mircea_Eliade "Mircea Eliade") calls this supreme being a _[deus otiosus](https://en.wikipedia.org/wiki/Deus_otiosus "Deus otiosus")_ (an "idle god")
 
@@ -250,13 +265,53 @@ Og fell down and died upon hitting the ground.
 
 #br
 
+The shepherds discovered seven scrolls (see [§ Qumran caves and their contents](https://en.wikipedia.org/wiki/Dead_Sea_Scrolls#Qumran_caves_and_their_contents)) housed in jars
+
+The Bedouins and the dealers returned to the site, leaving one scroll with Kando and selling three others to a dealer for seven [Jordanian pounds](https://en.wikipedia.org/wiki/Palestine_pound "Palestine pound") (approximately $28, or $404 in 2025 dollars).
+
+it is necessary and critical to have a clear and complete list of the canonical books.
+
+In contrast to the [Pyramid Texts](https://en.wikipedia.org/wiki/Pyramid_Texts "Pyramid Texts") which focus on the [celestial realm](https://en.wikipedia.org/wiki/Heaven "Heaven"), the coffin texts emphasize the subterranean elements
+
+The codex is made of animal skins folded into 39 sheets.
+
+The codex is read from right to left.
+
+Pages 9 to 13 are divided into four quarters #punct 
+
+Page 10 has 41, and from there on the 42 lines appear #punct
+
+making the sheet edges hardly visible
+
+It is not known exactly how long the Bible took to print #punct
+
+As the fragility of the scrolls makes it impossible to display
+
+the surviving panels of the original composition were each divided into three registers. Thus making it unclear about whether or not scenes from other tombs are actually part of the story
+
+The epic itself does not [rhyme](https://en.wikipedia.org/wiki/Rhyme "Rhyme"), and has no [meter](https://en.wikipedia.org/wiki/Metre_\(poetry\) "Metre (poetry)");
+
+the books were combined gradually over time by the slow accumulation of "fragments" of text, or that a basic text was "supplemented"
+
+They evolved over time, beginning with the [Pyramid Texts](https://en.wikipedia.org/wiki/Pyramid_Texts "Pyramid Texts") in the [Old Kingdom](https://en.wikipedia.org/wiki/Old_Kingdom "Old Kingdom") through the [Coffin Texts](https://en.wikipedia.org/wiki/Coffin_Texts "Coffin Texts") of the [Middle Kingdom](https://en.wikipedia.org/wiki/Middle_Kingdom_of_Egypt "Middle Kingdom of Egypt")
+
+160 and 185 copies were printed, with about three-quarters on paper
+
+and later still it was detached from the history and used to round off the Pentateuch.
+
+The scenes were found on all of the walls of the tombs
+
+The oldest copy currently known belonged to a woman named Ankh
+
+the text introduced the prized concepts such as _Rta_ (active realization of truth, cosmic harmony) which inspired the later Hindu concept of [Dharma](https://en.wikipedia.org/wiki/Dharma "Dharma").
+
 The Tibetan text describes, and is intended to guide one through, the experiences that the consciousness has after death, in the _[bardo](https://en.wikipedia.org/wiki/Bardo "Bardo")_, the interval between death and the next [rebirth](https://en.wikipedia.org/wiki/Rebirth_\(Buddhism\) "Rebirth (Buddhism)").
 
 depicts the rebirth of humanity as a journey from beyond infinity back to earth in the form of a cosmic human embryo (or “Star Child”)
 
-Topics include Yggdrasil, an immense and central sacred tree along with the [nine worlds](https://en.wikipedia.org/wiki/Nine_worlds "Nine worlds"), including [Asgard](https://en.wikipedia.org/wiki/Asgard "Asgard"), [Jötunheimr](https://en.wikipedia.org/wiki/J%C3%B6tunheimr "Jötunheimr") and [Midgard](https://en.wikipedia.org/wiki/Midgard "Midgard") to name a few.
+The texts address common fears of the living, such as having to do manual labor, with spells to allow the deceased to avoid these unpleasant tasks.
 
-the text introduced the prized concepts such as _Rta_ (active realization of truth, cosmic harmony) which inspired the later Hindu concept of [Dharma](https://en.wikipedia.org/wiki/Dharma "Dharma").
+Topics include Yggdrasil, an immense and central sacred tree along with the [nine worlds](https://en.wikipedia.org/wiki/Nine_worlds "Nine worlds"), including [Asgard](https://en.wikipedia.org/wiki/Asgard "Asgard"), [Jötunheimr](https://en.wikipedia.org/wiki/J%C3%B6tunheimr "Jötunheimr") and [Midgard](https://en.wikipedia.org/wiki/Midgard "Midgard") to name a few.
 
 #br 
 
@@ -300,11 +355,17 @@ the turtle started to grow
 
 The first people were a brother and sister. Once, the brother hit his sister with a fish and told her to multiply.
 
+a miraculously conceived girl named Hainuwele, whose murdered corpse sprouts into the people's staple food crops #punct,
+
 a girl who became the sun #punct
 
 was said to have been sent by the Nah-too-si to teach people how to live a sinless life,
 
-a miraculously conceived girl named Hainuwele, whose murdered corpse sprouts into the people's staple food crops #punct,
+[Tlaloc](https://en.wikipedia.org/wiki/Tláloc "Tláloc") was crowned the new sun.
+
+Tlaloc was replaced with his own wife, Chalchiuhtlicue, who became the new sun.
+
+a representation of "the gender ambiguity embodied in the cult of lunar deities"
 
 Moon Man, another cosmic being, is benevolent towards humans and their souls
 
@@ -338,7 +399,15 @@ Hahgwehdiyu heals disease, defeats [demons](https://en.wikipedia.org/wiki/Demon 
 
 Pachamama embodies the interconnectedness of life and nature,
 
-**The Celestial Jaguar** #nopunct,
+[Yacatecuhtli](https://en.wikipedia.org/wiki/Yacatecuhtli "Yacatecuhtli"): meaning "nose lord",
+
+Five [Rabbit](https://en.wikipedia.org/wiki/Rabbit "Rabbit")), the god of [drunkenness](https://en.wikipedia.org/wiki/Drunkenness "Drunkenness")[citation needed]
+
+"Divine Crocodile" was the name of a survivor of the flood who rescued himself in a canoe and again repopulated the earth.
+
+she who eats _tlahēlli_ or filthy excrescence [sin]"
+
+Always hungry, every joint on its body was adorned with an extra mouth.
 
 At some point these eight gods, in one way or another, bring about the formation of a cosmic egg
 
@@ -354,6 +423,8 @@ There are two types of world parent
 
 The two parents are commonly identified as [Sky](https://en.wikipedia.org/wiki/Sky_father "Sky father") (usually male) and [Earth](https://en.wikipedia.org/wiki/Earth_Mother "Earth Mother") (usually female), who were so tightly bound to each other in the primeval state that no offspring could emerge.
 
+Many gods had multiple aspects with different names,
+
 this produced five elements (earth, air, fire, water, and space) which came together into a vast "[cosmic egg](https://en.wikipedia.org/wiki/World_egg "World egg")", from which a primordial being, Belchen Kékhö, was born.
 
 Camac is the life force that inhabits everything in reality. It does not distinguish between living and dead and inhabits things in different quantities
@@ -363,6 +434,8 @@ the father God, named Patako-ko, is divided into two separate parts, one celesti
  Generally, he is described as helpful or positive, and serves as a seed for the creation of the world
 
 creation ex nihilo may also take place through a creator's bodily secretions
+
+[TODO introduce a she]
 
 She gives birth to [Ur](https://en.wikipedia.org/wiki/Ur_\(Mandaeism\) "Ur (Mandaeism)"), also referred to as [Leviathan](https://en.wikipedia.org/wiki/Leviathan "Leviathan").
 
@@ -413,6 +486,12 @@ After death, parts of his body became physical parts of the [universe](https://e
 a ray of light from above enters the body of man and gives him a soul
 
 #br
+
+Quetzalcoatl throws himself into a [bonfire](https://en.wikipedia.org/wiki/Human_sacrifice_in_Aztec_culture "Human sacrifice in Aztec culture") after adorning his regalia. Once he started burning, his ashes were lifted and various beautiful birds were sacrificed until Quetzalcoatl's spirit leaves his heart as a star and becomes a part of the sky.
+
+When both of them had been consumed by this great fire, the gods sat down to await the reappearance of Nanahuatzin; where, they wondered, would he appear. Their waiting was long. Suddenly the sky turned red; everywhere the light of dawn appeared.
+
+#br 
 
 Greek women would plant "gardens of Adonis"
 
@@ -549,26 +628,30 @@ culminating in his escape and the birth of [Amaterasu](https://en.wikipedia.org/
 
 but on the third evening, she loses one of her shoes 
 
+"four-hundred [rabbits](https://en.wikipedia.org/wiki/Rabbit "Rabbit")"; also **Centzontōtōchtin**) are a group of divine rabbits who meet for frequent drunken parties.
+
+[TODO continue]
+
 #br
 
-Wiraqocha Pachayachachic form giants to see if humans would work well at that size
-
-as soon as the Giants are born they begin hurling "rocks
+The conflation of Gog and Magog #punct:
 
 Og was so large #punct,
 
 he stands just about knee-deep in the ocean.
 
-whose descendants included Gog and Magog
+Wiraqocha Pachayachachic form giants to see if humans would work well at that size
+
+as soon as the Giants are born they begin hurling "rocks
+
 
 Descriptions of Goliath's immense stature vary among biblical sources, with various texts describing him as either 6 ft 9 in or 9 ft 9 in tall
 
 The most detailed account of the Gigantomachy is that #nopunct 
 
-The conflation of Gog and Magog #punct,
-
 Gogmagog was one of these last giants, and was slain by [Corineus](https://en.wikipedia.org/wiki/Corineus "Corineus"), a member of the invading [Trojan](https://en.wikipedia.org/wiki/Troy "Troy") colonisers
 
+whose descendants included Gog and Magog
 
 The Lord Mayor's account of Gogmagog
 
@@ -661,6 +744,13 @@ In this question, the spider is standing in debate with the [beetle](https://en.
 
 When he woke, she told him that he was what she valued most in the castle; he took her back with him to the castle and once again recognized her as his wife.
 
+#br
+
+The destinies of Summer and Winter are then described,
+
+Enlil eventually intervenes and declares Winter the winner of the debate
+
+Bendt Alster explains "Winter prevails over Summer, because Winter provides the water that was so essential to agriculture
 
 #br
 
@@ -688,6 +778,8 @@ all the constituent forms (_[sankharas](https://en.wikipedia.org/wiki/Sankhara "
 
 Indeed, one can consider any momentary state of consciousness a bardo, since it lies between our past and future existences;
 
+it was easily practiced in mundane sociocultural contexts (i.e., non-elites could perform autosacrifice)
+
 #br 
 
 there existed no sound or color prior until Gici Niwaskw desired it
@@ -701,8 +793,6 @@ He believed that this harmony—while inaudible—could be heard by the soul
 Because planets with larger eccentricities have a greater variation in speed they produce more "notes."
 
 why the harmony of the worlds appeals to the intellectual soul in the same manner that the harmony of music appeals to the human soul.
-
-"man, the imitator of the Creator," had emulated the polyphony of the heavens so as to enjoy "the continuous duration of the time of the world in a fraction of an hour."
 
 stars have many [resonant](https://en.wikipedia.org/wiki/Resonance "Resonance") modes and frequencies, and the path of sound waves passing through a star depends on the local [speed of sound](https://en.wikipedia.org/wiki/Speed_of_sound "Speed of sound")
 
@@ -722,29 +812,37 @@ in the beginning there was no death
 
 it was the result of a debate between two people or animals in which one would favour death and the other immortality
 
-[Raven](https://en.wikipedia.org/wiki/Raven_in_mythology#North_American "Raven in mythology") wanted death as there would otherwise be too many men. [Coyote](https://en.wikipedia.org/wiki/Coyote_\(mythology\) "Coyote (mythology)") preferred sleep to death but was outvoted by Crow, Fly and Maggot
-	 
+Old Man and Old Woman arguing over whether people should die
+
 Atropos (known as the one who cuts the thread of life) #punct
 
 believed that limited and unlimited things were the components of the cosmos, and these had existed ever since.
 
-death came to humanity as a result of [Tano](https://en.wikipedia.org/wiki/Tano_\(mythology\) "Tano (mythology)") being unable to best [Owuo](https://en.wikipedia.org/wiki/Owuo "Owuo")
+good and evil animals decide whether or not the world should be forever 
 
-Old Man and Old Woman arguing over whether people should die
+[Raven](https://en.wikipedia.org/wiki/Raven_in_mythology#North_American "Raven in mythology") wanted death as there would otherwise be too many men. [Coyote](https://en.wikipedia.org/wiki/Coyote_\(mythology\) "Coyote (mythology)") preferred sleep to death but was outvoted by Crow, Fly and Maggot
+
+death came to humanity as a result of [Tano](https://en.wikipedia.org/wiki/Tano_\(mythology\) "Tano (mythology)") being unable to best [Owuo](https://en.wikipedia.org/wiki/Owuo "Owuo")
 
 death being one of the results of his opening of [Pandora's box](https://en.wikipedia.org/wiki/Pandora's_box "Pandora's box"), which she brought with her
 
+the beings in 4 Jaguar (giants) were consumed by jaguars; the beings in 4 Wind (monkeys) were destroyed by great winds; the beings in 4 Water were consumed by water; the being in 4 Rain (turkeys) were killed by rains of fire.
+
 #br
+
+Mictēcacihuātl was represented with a [flayed](https://en.wikipedia.org/wiki/Flaying "Flaying") body and with jaw agape to swallow the stars during the day.
 
 Now the eye winks, and every time the eye of Owuo winks, someone dies.
 
 By repeatedly killing, one can continually accumulate power through the replacement of old _arutam_ souls with new ones. This “trade-in” mechanism is an important feature
 
-good and evil animals decide whether or not the world should be forever 
+The next 13-day cycle would begin with one jaguar (_Ocelotl_) and continue until 13 death (_Miquiztli_).
 
 beings are reborn due to their merits and development
 
 after which they will be reborn in one of the higher worlds as the result of an earlier karma that had not yet ripened.
+
+And they say that, even though all the gods died, In truth, still he did not move. (It was) not possible for the Sun, Tonatiuh, To follow his path. In this way, [Ehecatl](https://en.wikipedia.org/wiki/Ehecatl "Ehecatl") did his work. [Ehecatl](https://en.wikipedia.org/wiki/Ehecatl "Ehecatl") stood up straight. He grew extremely strong. He ran and blew lightly. Instantly, he moved (the sun). Like so, he follows his path.
 
 The _chikhai bardo_ or "bardo of the moment of death", which features the experience of the ["clear light of reality"](https://en.wikipedia.org/wiki/Ösel_\(yoga\)) #punct 
 
@@ -790,23 +888,16 @@ an emerging diversity of thought, including monotheism, polytheism, henotheism a
 
 #controlpoint
 
-%%#set line_spacing 1.05%%
-
-
 ![[Screenshot 2026-11-30 at 8.13.29 PM.png]]
-
-# Unordered Clips
-
-
-
-----
 
 
 
 ![[Screenshot 2026-12-04 at 12.08.01 PM.png]]
+![[Yacatecuhtli.jpg]]
 
----
-# Notes
+![[Cipactli.jpg]]
+
+# Pages
 
 [List of protoplasts in religion - Wikipedia](https://en.wikipedia.org/wiki/List_of_protoplasts_in_religion)
 
@@ -814,14 +905,15 @@ https://en.wikipedia.org/wiki/List_of_peace_activists
 
 Other cosmogonies in ancient literature in https://en.wikipedia.org/wiki/Theogony
 
-
 https://en.wikipedia.org/wiki/Creation_myth
 
 https://en.wikipedia.org/wiki/Native_American_religions
 
 https://en.wikipedia.org/wiki/Rigveda
 
+https://en.wikipedia.org/wiki/T%C5%8Dnalp%C5%8Dhualli
 
+https://en.wikipedia.org/wiki/List_of_religious_texts
 https://en.wikipedia.org/wiki/Haudenosaunee_mythology
 ----
 

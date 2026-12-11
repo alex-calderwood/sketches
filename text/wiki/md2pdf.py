@@ -59,11 +59,13 @@ future build. Lines starting with %% there are notes that builds leave out.
 import argparse
 import ast
 import math
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 import zipfile
 from pathlib import Path
 
@@ -157,6 +159,105 @@ HEAD = '\x16'
 # the end of a clip that punctuation goes in front of: trailing #/n and
 # #br breaks, whitespace and tag markers
 TAIL = re.compile('[\x12\x13\n \U000F0000-\U000FFFFD]*\\Z')
+
+
+# ---------------------------------------------------------------- the printout
+#
+# The build prints in sections rather than as it goes: fonts, control
+# points and warnings are gathered here while the chapters are read and
+# the LaTeX written, and print_report shows them before LaTeX runs; the
+# chapter table (print_summary) comes last.
+
+WARNINGS = []         # (where, message): where is a file name, or ''
+CONTROL_TABLES = []   # (heading, all matched, verdict, rows) per rendered chapter
+FONT_NOTES = {}       # font name -> the folder or .zip its files came from,
+                      # or None (no files found: it must be installed)
+FONT_PLACES = []      # the folders and .zips font files were looked for in
+STYLED = sys.stdout.isatty()   # bold and colors only on a terminal
+BOLD, DIM, RED, GREEN, YELLOW = '1', '2', '31', '32', '33'
+
+
+def warn(where, message):
+    """Notes a problem for the printout's warnings section; where is the
+    file (or setting) it's about."""
+    WARNINGS.append((str(where or ''), message))
+
+
+def styled(text, code):
+    """Text in a terminal style (BOLD, DIM, RED...), or as is when the
+    output isn't a terminal."""
+    return '\033[%sm%s\033[0m' % (code, text) if STYLED and text and code else text
+
+
+def short_path(p):
+    """A path as the printout shows it: relative to the folder the build
+    runs from if that's close by, else from ~."""
+    p = Path(p).resolve()
+    rel = os.path.relpath(p)
+    if rel.count('..') <= 2:
+        return rel
+    try:
+        return '~/' + str(p.relative_to(Path.home()))
+    except ValueError:
+        return str(p)
+
+
+def section(title):
+    """Starts a section of the printout."""
+    print()
+    print(styled(title, BOLD))
+
+
+def print_report():
+    """Prints the fonts, control points and warnings gathered so far."""
+    if FONT_NOTES:
+        # two kinds: fonts whose files were found, which the build copies
+        # into its own fonts/ folder (so it also builds on Overleaf), and
+        # fonts with no files found, which LuaLaTeX has to find installed
+        section('fonts')
+        groups = {}
+        for name, src in FONT_NOTES.items():
+            groups.setdefault(src, []).append(name)
+        bundled = [(', '.join(names), 'from ' + short_path(src))
+                   for src, names in groups.items() if src]
+        if bundled:
+            print('  bundled ' + styled("(copied into the build's fonts/ folder)",
+                                        DIM))
+            width = max(len(names) for names, _ in bundled)
+            for names, src in bundled:
+                print('    %s  %s' % (names.ljust(width), styled(src, DIM)))
+        if None in groups:
+            looked = (' in ' + ' or '.join(short_path(s) for s in FONT_PLACES)
+                      if FONT_PLACES else '')
+            print('  from this computer ' + styled(
+                '(no font files for them%s, so LuaLaTeX uses the installed '
+                'font, and stops if there isn\'t one)' % looked, DIM))
+            print('    ' + ', '.join(groups[None]))
+    if CONTROL_TABLES:
+        section('control points')
+        for k, (heading, ok, verdict, rows) in enumerate(CONTROL_TABLES):
+            if k:
+                print()
+            print('  %s   %s' % (styled(heading, BOLD),
+                                 styled(('✓ ' if ok else '✗ ') + verdict,
+                                        GREEN if ok else RED)))
+            widths = [max(len(r[c]) for r in rows) for c in range(3)]
+            for no, title, where, desc, flag in rows:
+                line = '  %s  %s  %s  ' % (styled(no.rjust(widths[0] + 2), DIM),
+                                           title.ljust(widths[1]),
+                                           styled(where.ljust(widths[2]),
+                                                  RED if flag else DIM))
+                print(line + styled(desc, RED if flag == 'missing' else
+                                    DIM if flag else ''))
+    if WARNINGS:
+        section('warnings (%d)' % len(WARNINGS))
+        width = min(28, max(len(where) for where, _ in WARNINGS))
+        cols = shutil.get_terminal_size((100, 20)).columns
+        for where, message in WARNINGS:
+            lines = textwrap.wrap(message, max(40, cols - width - 4)) or ['']
+            print('  %s  %s' % (styled(where.ljust(width), YELLOW), lines[0]))
+            for more in lines[1:]:
+                print('  %s  %s' % (' ' * width, more))
 
 
 def added(mark):
@@ -365,20 +466,21 @@ def expand_embeds(text, path, roots, section_name, seen=()):
         name = name.strip()
         if OTHER_FILE.search(name):
             return m.group(0)        # a picture or other file
-        where = '%s: [[%s]]' % (path.name, target)
+        link = '[[%s]]' % target
         note = find_note(name, roots) if name else path
         if note is None:
-            print('warning: %s: no note named %r (looked in %s); left out'
-                  % (where, name, ', '.join(str(r) for r in roots)))
+            warn(path.name, '%s left out: no note named "%s" (looked in %s)'
+                 % (link, name, ', '.join(short_path(r) for r in roots)))
             return ''
         key = (Path(note).resolve(), sub.strip().lower())
         if key in seen or len(seen) >= EMBED_DEPTH:
-            print('warning: %s embeds itself; left out' % where)
+            warn(path.name, '%s left out: it embeds itself' % link)
             return ''
         part = note_part(strip_comments(note.read_text(encoding='utf-8')),
                          sub, section_name)
         if part is None:
-            print('warning: %s: no "#%s" in %s; left out' % (where, sub, note.name))
+            warn(path.name, '%s left out: no heading "%s" in %s'
+                 % (link, sub, note.name))
             return ''
         part = expand_embeds(part, note, roots, section_name, seen + (key,))
         return '\n\n' + part.strip('\n') + '\n\n'
@@ -408,8 +510,8 @@ def parse_chapter(path, section_name, add_punct, roots=None):
     text = strip_comments(path.read_text(encoding='utf-8'))
     source = extract_section(text, section_name)
     if source is None:
-        print("warning: no '# %s' heading in %s; using whole file"
-              % (section_name, path.name))
+        warn(path.name, 'no "# %s" heading, so the whole file is used'
+             % section_name)
         source = text
     source = expand_embeds(source, path, note_roots(path, roots), section_name)
     phrases, marks = [], []
@@ -469,11 +571,11 @@ def parse_chapter(path, section_name, add_punct, roots=None):
                 body = punctuate(body)
         phrases.append(body + tail)
     if old_sets:
-        print('warning: %s: %d #set / #nudge line(s) left out (e.g. %r); they '
-              'are gone: put a #controlpoint there and its settings in the '
-              'render\'s control_points: in book.yaml'
-              % (path.name, len(old_sets), old_sets[0]))
-    paras, tags = split_paragraphs(phrases, marks)
+        warn(path.name, '%d #set / #nudge line%s left out (e.g. "%s"): they\'re '
+             'gone; put a #controlpoint there and its settings in the '
+             'render\'s control_points: in book.yaml'
+             % (len(old_sets), '' if len(old_sets) == 1 else 's', old_sets[0]))
+    paras, tags = split_paragraphs(phrases, marks, path.name)
     return extract_title(text, path), paras, tags
 
 
@@ -520,8 +622,9 @@ def merge_tags(found):
     return tag
 
 
-def split_paragraphs(phrases, marks):
-    """Splits the clips into paragraphs at each #br, as (paragraphs, tags).
+def split_paragraphs(phrases, marks, where=''):
+    """Splits the clips into paragraphs at each #br, as (paragraphs, tags)
+    (where: the chapter's file name, for warnings).
 
     Each paragraph is a list of (clip text, continues). continues is True
     for the part of a clip after a #br inside it, so that part keeps the
@@ -572,7 +675,7 @@ def split_paragraphs(phrases, marks):
     if carry and kept_found:
         kept_found[-1] += [(k, 1.0) for k, _ in carry]
     for _, title in carry_heads:
-        print('warning: heading %r has no clips after it; left out' % plain(title))
+        warn(where, 'heading "%s" left out: no clips after it' % plain(title))
     tags = [merge_tags([(marks[k], place) for k, place in f]) for f in kept_found]
     for tag, hd in zip(tags, kept_heads):
         tag['headings'] = hd
@@ -810,22 +913,24 @@ def parse_control_point(node, context):
     for key, value in node.items():
         k = str(key).lower()
         where = '%s: %s' % (context, k)
-        shown.append('%s %s' % (k, ', '.join('%s %s' % kv for kv in value.items())
-                                if isinstance(value, dict) else value))
+        if isinstance(value, dict):
+            shown += ['%s %s' % kv for kv in sorted(value.items())]
+        else:
+            shown.append('%s %s' % (k, value))
         if k == 'ease':
             point['ease'] = make_ease(value, where)
             continue
         if k not in TAG_SETTINGS:
-            print('warning: %s: unknown setting %r (have: %s, ease)'
-                  % (context, k, ', '.join(TAG_SETTINGS)))
+            warn('book.yaml', '%s: unknown setting "%s" ignored (have: %s, ease)'
+                 % (context, k, ', '.join(TAG_SETTINGS)))
             continue
         if k in ('margins', 'margin') and isinstance(value, dict):
             for side, v in value.items():
                 if side in ('inner', 'outer'):
                     point['set'][side] = setting_value(side, v, where)
                 else:
-                    print('warning: %s: control points change margins '
-                          'inner/outer only; %s ignored' % (context, side))
+                    warn('book.yaml', '%s: margins %s ignored (control points '
+                         'change inner and outer only)' % (context, side))
             continue
         names = TAG_SETTINGS[k]
         v = setting_value(names[0], value, where)
@@ -833,7 +938,7 @@ def parse_control_point(node, context):
             v = parse_spacing(v, where)
         for n in names:
             point['set'][n] = v
-    point['desc'] = ', '.join(shown) or '(no settings)'
+    point['desc'] = ' · '.join(shown) or '(no settings)'
     return point
 
 
@@ -880,8 +985,8 @@ def template(name, **values):
         text = text.replace('<<%s>>' % k, str(v))
     left = sorted(set(re.findall(r'<<([A-Z_]+)>>', text)))
     if left:
-        print('warning: templates/%s: unknown placeholder(s) %s left as is'
-              % (name, ', '.join(left)))
+        warn('templates/' + name, 'unknown placeholder%s %s left as is'
+             % ('' if len(left) == 1 else 's', ', '.join(left)))
     return text
 
 
@@ -983,7 +1088,7 @@ def font_candidates(sources):
         if src.is_dir():
             for p in sorted(src.rglob('*')):
                 if usable(p.name, str(p)) and p.is_file():
-                    out.append((p.name, p.read_bytes, str(src)))
+                    out.append((p.name, p.read_bytes, str(p.parent)))
         elif src.suffix.lower() == '.zip' and src.is_file():
             with zipfile.ZipFile(src) as z:
                 members = sorted(z.namelist())
@@ -993,7 +1098,7 @@ def font_candidates(sources):
                     def read(s=src, m=member):
                         with zipfile.ZipFile(s) as z:
                             return z.read(m)
-                    out.append((name, read, src.name))
+                    out.append((name, read, str(src)))
     return out
 
 
@@ -1117,49 +1222,51 @@ def place_points(cps, tags, end, context, render_name):
     There is always a control point before the first clip (position 0)
     and one after the last (end): the list's first and last entries. The
     entries in between go to the chapter's #controlpoint tags, in order.
-    Prints a table of them all, with the md's count against book.yaml's,
-    so it's clear what needs to change."""
+    Adds a table of them all to the printout (CONTROL_TABLES), with the
+    md's count against book.yaml's, so it's clear what needs to change."""
     marked = sorted(((place_pos(i, place), k, title, i, place)
                      for i, t in enumerate(tags) for place, items in t['points']
                      for k, title in items), key=lambda m: (m[0], m[1]))
     if not cps:
         if marked:
-            print('warning: %s: %d #controlpoint line(s), but no render with '
-                  'control_points: to fill them; ignored' % (context, len(marked)))
+            warn(context, '%d #controlpoint line%s ignored: the chapter has no '
+                 'render with control_points:'
+                 % (len(marked), '' if len(marked) == 1 else 's'))
         return [], {}
+    # rows: (number, title, where it sits, its settings, flag), flag being
+    # None, 'missing' (no entry in book.yaml) or 'unused' (no #controlpoint)
     middle = cps[1:-1]
     rows, points, numbers = [], [(0.0, cps[0])], {}
-    rows.append(('1', 'start', 'before the first clip', cps[0]['desc']))
+    rows.append(('1', 'start', 'before the first clip', cps[0]['desc'], None))
     for j, (pos, k, title, i, place) in enumerate(marked):
-        where = 'paragraph %d, %d%% in' % (i + 1, round(place * 100))
+        where = 'paragraph %d, %d%%' % (i + 1, round(place * 100))
         if j < len(middle):
             points.append((pos, middle[j]))
             numbers[k] = j + 2
-            rows.append((str(j + 2), title, where, middle[j]['desc']))
+            rows.append((str(j + 2), title, where, middle[j]['desc'], None))
         else:
             numbers[k] = None
-            rows.append(('-', title, where, '!! no entry in book.yaml'))
+            rows.append(('–', title, where, 'no entry in book.yaml', 'missing'))
     for j in range(len(marked), len(middle)):
-        rows.append((str(j + 2), '', '!! no #controlpoint in the md',
-                     middle[j]['desc'] + '  (unused)'))
+        rows.append((str(j + 2), '', 'no #controlpoint', middle[j]['desc'],
+                     'unused'))
     if len(cps) > 1:
         points.append((end, cps[-1]))
-        rows.append((str(len(cps)), 'end', 'after the last clip', cps[-1]['desc']))
+        rows.append((str(len(cps)), 'end', 'after the last clip',
+                     cps[-1]['desc'], None))
     want = len(marked) + 2
-    count = ('the md has %d #controlpoint line%s + start + end = %d; '
-             'book.yaml has %d' % (len(marked), '' if len(marked) == 1 else 's',
-                                   want, len(cps)))
+    wanted = 'start + %d #controlpoint%s + end' % (len(marked),
+                                                 '' if len(marked) == 1 else 's')
     if len(cps) == want:
-        count += '  (match)'
+        verdict = '%d in book.yaml = %s' % (want, wanted)
     elif len(cps) < want:
-        count += '  !! add %d to book.yaml' % (want - len(cps))
+        verdict = ('the md wants %d (%s), book.yaml has %d: add %d'
+                   % (want, wanted, len(cps), want - len(cps)))
     else:
-        count += '  !! %d too many in book.yaml (or add #controlpoints)' % (len(cps) - want)
-    print('  control points, %s (render %s): %s' % (context, render_name, count))
-    tw = max([len(r[1]) for r in rows] + [5])
-    ww = max(len(r[2]) for r in rows)
-    for no, title, where, desc in rows:
-        print('    %3s  %-*s  %-*s  %s' % (no, tw, title, ww, where, desc))
+        verdict = ('book.yaml has %d, the md wants %d (%s): %d unused'
+                   % (len(cps), want, wanted, len(cps) - want))
+    CONTROL_TABLES.append(('%s · %s' % (context, render_name),
+                           len(cps) == want, verdict, rows))
     return points, numbers
 
 
@@ -1532,7 +1639,8 @@ def compile_pdf(proj_dir, out_pdf):
         sys.exit('%s not found. Install it with:  brew install --cask mactex\n'
                  'or upload the project folder to Overleaf: %s'
                  % (ENGINE, proj_dir))
-    print('compiling with %s ...' % ENGINE)
+    print()
+    print(styled('compiling with %s …' % ENGINE, DIM))
     sys.stdout.flush()
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / 'book'
@@ -1581,27 +1689,30 @@ def print_summary(chapters, aux='', total_pages=None):
             words = sum(word_count(c) for p in ch['paras'] for c, _ in p)
         start, end = labels.get((i + 1, 'start')), labels.get((i + 1, 'end'))
         pages = end - start + 1 if start and end else None
-        rows.append((plain(ch['name']), clips, paras, words, pages))
+        rows.append((plain(ch['name']), clips, paras, words, pages,
+                     ch.get('render_name') or ''))
 
     def cell(v):
-        return '-' if v is None else str(v)
+        return '–' if v is None else str(v)
 
     width = min(32, max([len(r[0]) for r in rows] + [5]))
-    line = '  %-*s %6s %11s %7s %6s'
-    print()
-    print(line % (width, '', 'clips', 'paragraphs', 'words', 'pages'))
-    for name, *nums in rows:
+    line = '  %-*s %6s %11s %7s %6s   %s'
+    section('chapters')
+    print(styled(line % (width, '', 'clips', 'paragraphs', 'words', 'pages',
+                         'render'), DIM))
+    for name, *nums, render in rows:
         if len(name) > width:
             name = name[:width - 1] + '…'
-        print(line % ((width, name) + tuple(cell(v) for v in nums)))
+        print(line % ((width, name) + tuple(cell(v) for v in nums)
+                      + (styled(render, DIM),)))
     totals = ['total']
     for col in range(1, 5):
         vals = [r[col] for r in rows if r[col] is not None]
         totals.append(sum(vals) if vals else None)
-    print(line % ((width,) + tuple(cell(v) for v in totals)))
+    print(styled(line % ((width,) + tuple(cell(v) for v in totals) + ('',)), BOLD))
     if total_pages:
-        print('  the PDF: %d pages (with the title page and any blank pages)'
-              % total_pages)
+        print(styled('  %d pages in the PDF, with the title page and any blank pages'
+                     % total_pages, DIM))
 
 # ---------------------------------------------------------------- main
 
@@ -1698,23 +1809,21 @@ def main():
                 candidates = font_candidates(sources)
             faces = local_font(name, candidates)
             found_fonts[name] = faces
+            FONT_PLACES[:] = [s for s in sources if s.exists()]
             if faces:
-                print('font: %s from %s (%s)'
-                      % (name, faces['regular'][2], ', '.join(sorted(faces))))
+                FONT_NOTES[name] = faces['regular'][2]
                 for fname, read, _ in faces.values():
                     font_copies[fname] = read
             else:
-                # say where it looked, and what it saw there, so a missing
-                # font can be told from a misnamed one
+                FONT_NOTES[name] = None    # it must be installed
+                # files with a similar name suggest a misspelled font
                 seen = sorted(set(f for f, _, _ in candidates
                                   if re.sub(r'[^a-z0-9]', '', name.lower())[:4]
                                   in re.sub(r'[^a-z0-9]', '', f.lower())))
-                print('font: %s isn\'t in the font files, so it must be installed; '
-                      'looked in: %s%s'
-                      % (name, ', '.join('%s (%s)' % (s, 'found' if s.exists()
-                                                      else 'not there')
-                                         for s in sources) or 'nothing',
-                         '; similar files: ' + ', '.join(seen[:8]) if seen else ''))
+                if seen:
+                    warn('fonts', '%s isn\'t in the font files (so it must be '
+                         'installed), but these look close: %s'
+                         % (name, ', '.join(seen[:8])))
         faces = found_fonts[name]
         return (name, style, {k: v[0] for k, v in faces.items()} if faces else None)
 
@@ -1748,11 +1857,11 @@ def main():
         context = 'render %s' % item['name']
         for k in item:
             if k in ('from', 'to'):
-                print('warning: %s: %s: is gone; list the settings under '
-                      'control_points: instead (the first is the start, the '
-                      'last the end)' % (context, k))
+                warn('book.yaml', '%s: %s: is gone; list the settings under '
+                     'control_points: instead (the first is the start, the '
+                     'last the end)' % (context, k))
             elif k not in ('name', 'ease', 'by_line'):
-                print('warning: %s: setting %r is not used' % (context, k))
+                warn('book.yaml', '%s: setting "%s" is not used' % (context, k))
         if cps is not None and not isinstance(cps, list):
             sys.exit('%s: control_points: should be a list (- line_spacing: 2 ...)'
                      % context)
@@ -1802,7 +1911,6 @@ def main():
                          'font': (with_files(*font_entry(pentry['font'], 'preface'))
                                   if pentry.get('font') else None),
                          'margins': as_settings(pentry.get('margins'))})
-        print('preface: %s  (%d paragraphs)' % (name, len(paras)))
     for entry in entries:
         path = (args.config.parent / Path(str(entry['file'])).expanduser())
         if not path.is_file():
@@ -1810,7 +1918,7 @@ def main():
         name, paras, tags = parse_chapter(path, section_name, add_punct,
                                           [args.config.parent])
         if not paras:
-            print('warning: no phrases in %s; skipping' % path.name)
+            warn(path.name, 'left out: no clips in it')
             continue
         render = None
         if entry.get('render'):
@@ -1839,14 +1947,6 @@ def main():
                          'render_name': entry.get('render'),
                          'justified': bool(entry.get('justified', True)),
                          'margins': as_settings(entry.get('margins'))})
-        marked = sum(len(items) for t in tags for _, items in t['points'])
-        print('chapter: %s  (%d clips in %d paragraphs, %d colors%s%s%s)'
-              % (name, sum(1 for p in paras for c, cont in p
-                             if has_text(c) and not cont),
-                 len(paras), len(pal),
-                 ', %d fonts' % len(fonts) if fonts else '',
-                 ', render: %s' % entry['render'] if entry.get('render') else '',
-                 ', %d #controlpoints' % marked if marked else ''))
     if not chapters:
         sys.exit('no chapters with any phrases')
 
@@ -1872,16 +1972,20 @@ def main():
         p = proj_dir / FONT_FOLDER / fname
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(read())
-    print('wrote %s/ (%s + %d chapter files)'
-          % (proj_dir, MAIN_TEX,
-             sum(1 for r in files if r.startswith('chapters/'))))
+    # the printout: what was found along the way, then the build
+    print(styled(cfg['title'], BOLD)
+          + styled('   %s → %s/' % (short_path(args.config), short_path(proj_dir)),
+                   DIM))
+    print_report()
     if args.tex_only:
         print_summary(chapters)
-        print('\nLaTeX project: %s' % proj_dir.resolve())
+        section('LaTeX project')
+        print('  %s/' % short_path(proj_dir))
         return
     aux, total_pages = compile_pdf(proj_dir, out_pdf)
     print_summary(chapters, aux, total_pages)
-    print('\nPDF: %s' % out_pdf.resolve())
+    section('PDF')
+    print('  %s' % short_path(out_pdf))
 
 
 if __name__ == '__main__':

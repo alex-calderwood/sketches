@@ -12,7 +12,11 @@ he answers only to those who are capable of capturing him.
 
 she lays the Cosmic Egg
 
-#// Gods
+everything formed a part of a pair.
+
+cosmovision linked space and time in a way that provided necessary structure to life.
+
+#// Gods / Pantheon
 
 Pachamama who ensures agricultural success and provides the clay for ceramics;
 
@@ -25,6 +29,23 @@ The "Mother" is called "Gaulčováng", and, beyond the creator-goddess having cr
 _[Ta'xet](https://en.wikipedia.org/wiki/Ta'xet "Ta'xet")_ and _[Tia](https://en.wikipedia.org/wiki/Tia_\(goddess\) "Tia (goddess)")_ are death gods
 
 The deities are regarded in a hierarchical system.[[61]](https://en.wikipedia.org/wiki/Aymara_people#cite_note-:0-61)
+
+The Meli Küyen are the four moon spirits; the Meli Wangülen are the four spirits of the stars.
+
+Ngünechen is also known as Chaw Dios (Old Man God) and Ñuke Dios (Old Woman God)
+
+The root of this divinity's name, _genche_, first appeared in 1601 to describe a Spanish landowner.
+
+The _ngen_ are nature spirits.[[8]](https://en.wikipedia.org/wiki/Mapuche_religion#cite_note-FOOTNOTEBacigalupo200748-8) They populate the earth and are in turn prayed to by other spirits.
+
+The _foki_ spirits are intermediaries between the forest and humanity, connecting the two through the rainbow.
+
+[Cocijo](https://en.wikipedia.org/wiki/Cocijo "Cocijo") (Zapotec) - Chief rain god; deity of water, fertility, rain, and storms, also with mountain associations. Recognizable by his goggle-like eyes and distinctive fangs.
+
+"Smoking Mirror"; guileful omnipresent deity of cosmic struggle, feuds, rulers, sorcerers, and warriors; the [jaguar](https://en.wikipedia.org/wiki/Jaguar "Jaguar") is his animal counterpart.
+
+
+Occasionally, two distinct gods were conflated into one, and quite often, deities transformed into one another
 
 #// Cultures
 
@@ -40,6 +61,8 @@ the outside civilization is the "Younger Brothers" who were sent away from The H
 
 The stillborn llama (_sullus_), mummified by exposure to the cold, dry conditions of the Altiplano, are sold in all sizes from tiny to near fully formed
 
+created and developed their own version of the "**Five Suns**"
+
 #// Transformation
 
 they take the form of a monstrous animal, a half-animal/half-human, or a giant [arachnid](https://en.wikipedia.org/wiki/Arachnid "Arachnid");
@@ -54,9 +77,27 @@ In other words, we are born, we live and we die; some sooner than others but the
 
 According to the Kaiabi the universe is divided up into overlapping segments. It is home to various powerful beings. Some of these beings take on the form of animals
 
+the cosmos consists of three vertical planes, each comprising a different force that remains in conflict with the other two.
+
+The word Wallmapu originally meant "Universe" as well as "set of surrounding lands".
+
+saw these urban centers as [axis mundi](https://en.wikipedia.org/wiki/Axis_mundi "Axis mundi"), places where divine power reaches the earth, and is diffused from there.
+
+These centers held ritual events that gave people access to “making” or generating a world that aligned with cosmovision
+
 #// Plants
 
 When deforestation happens, the forest loses part of its soul and it has bad consequences on the villages of that area. The souls of the tree are gone when the vegetation dies and the inhabitants of the land are not protected by the spirit of the forest. It is believed that deforestation and the recent increase in oil pollution is related to a higher incidence of diseases in the communities.
+
+#// Stories/Books
+
+Cosmovision is depicted in the hero stories of [Hunahpu and Xbalanque](https://en.wikipedia.org/wiki/Maya_Hero_Twins "Maya Hero Twins"),
+
+We see the three main themes of cosmovision (worldmaking, worldcentering, and worldrenewing)
+
+#// Time
+
+there were multiple intertwining calendars
 
 # Slide Open 2
 

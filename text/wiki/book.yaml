@@ -1,15 +1,15 @@
-# chapbook control file — read by md2pdf.py
+# control file — read by md2pdf.py
 # paths are relative to this file
 
-title: Ex Ovo      # <- book title (title page + output folder name)
-author: Alex Calderwood       # optional, shown under the title
+title: Ex Ovo
+author: Alex Calderwood
 
 # fonts: any installed font name, or one from the font files (font_files:
 # below). Leave both commented out for Latin Modern (LaTeX's classic look).
 # heading_font is the title page, chapter titles and ## / ### headings;
 # it defaults to the body font. The preface's body font is font: under
 # preface: below.
-heading_font: Libertinus Serif    # serif (slab); Google Font, from the zip
+heading_font: Libertinus Serif    # serif; ships with TeX Live
 # font: TeX Gyre Heros            # sans-serif; Wikipedia's look: Helvetica-like body text
 # heading_font: Linux Libertine O # serif;   + Wikipedia's headings/wordmark
 # font: TeX Gyre Pagella          # serif; Palatino-like
@@ -17,37 +17,31 @@ heading_font: Libertinus Serif    # serif (slab); Google Font, from the zip
 # font: EB Garamond               # serif
 # font: Libertinus Serif          # serif
 # font: Baskerville               # serif; macOS system font (not available on Overleaf)
-# font: Bitter                    # serif (slab); Google Font, from the zip
-# font: Quicksand                 # sans-serif (rounded); Google Font, from the zip
-# font: Signika                   # sans-serif; Google Font, from the zip
-# font: Yanone Kaffeesatz         # sans-serif (condensed); Google Font, from the zip
+# font: Bitter                    # serif (slab); Google Font, in fonts/
+# font: Quicksand                 # sans-serif (rounded); Google Font, in fonts/
+# font: Signika                   # sans-serif; Google Font, in fonts/
+# font: Yanone Kaffeesatz         # sans-serif (condensed); Google Font, in fonts/
 # font: Noto Sans Mayan Numerals  # symbols: Mayan numerals only, no letters
 # fallback_font: FandolSong-Regular.otf  # for characters the fonts above lack, e.g.
 #                                        # Chinese (混沌); this default ships with TeX Live
-# font_files: [fonts, ../../Bitter.zip]  # where palette fonts that aren't installed come
-#                                        # from (folders or .zip files, relative to this file);
-#                                        # by default a fonts/ folder here plus any .zip at
-#                                        # the top of the git repo. Their .ttf/.otf files
-#                                        # are copied into the build's fonts/ folder
+# font_files: [fonts, ../../Bitter.zip]  # where fonts that aren't installed come from
+#                                        # (folders, searched all the way down, or .zip
+#                                        # files; relative to this file). By default the
+#                                        # fonts/ folder here, plus any .zip at the top of
+#                                        # the git repo. Their .ttf/.otf files are copied
+#                                        # into the build's fonts/ folder
 
-preface:                       # optional; plain paragraphs (no clips/colors), printed before chapter 1
+preface:
   file: data/Preface.md
-  font: TeX Gyre Heros      # its body text font (title + headings use heading_font)
-  margins:                     # its own margins (any chapter can have these too; a render
-                               # starts from them)
+  font: TeX Gyre Heros         # Preface body text font
+  margins:
     inner: 1.0in               # equal inner/outer = text block centered on the page
     outer: 1.0in
 
 
 section: Clips                # which H1 heading of each chapter to pull phrases from
 punctuate: true               # add a period to phrases that don't end in punctuation
-                              # clip tags (#punct and #nopunct are interchangeable):
-                              #   #punct / #nopunct   = add nothing to this clip
-                              #   #punct… / #nopunct?! = end it with that mark instead
-                              #   #// = drop the rest of the clip (a comment)
-                              #   #/n = line break here
-                              #   #br = new paragraph (each has its own spacing + margins)
-
+                              
 line_spacing: 1.05           # multiple of single spacing, as in Word: 1.0 = single,
                              # 0 = every line printed on top of the last (the minimum)
 paragraph_space: 1           # extra space between paragraphs (#br): in lines of single
@@ -56,21 +50,21 @@ paragraph_space: 1           # extra space between paragraphs (#br): in lines of
 fill: 1.0                    # render pacing: >1 puts the end control point before the end
                              # of the chapter, <1 past it (never quite gets there)
 margins:
-  outer: 0.6in                # inner (binding) side defaults to 2x outer
+  outer: 0.6in
   inner: 2.1in
   top: 0.85in
   bottom: 0.6in
 
 palettes:                      # phrase colors, cycled in order; a chapter picks one with color:
   first: 
-    - "#295285"   # ink blue
-    - "#B24C29"   # rust
-    - "#2E6B42"   # forest
-    - "#733878"   # plum
-    - "#997014"   # ochre
-    - "#1A737A"   # teal
-    - "#8C2640"   # wine
-    - "#4D5466"   # slate
+    - "#295285"
+    - "#B24C29"
+    - "#2E6B42"  
+    - "#733878"
+    - "#997014" 
+    - "#1A737A"
+    - "#8C2640"
+    - "#4D5466" 
   extinction:
     - "#2b4963"
     - "#56705f"
@@ -98,18 +92,15 @@ palettes:                      # phrase colors, cycled in order; a chapter picks
   black: 
     - '#000000'
 
-punctuation_palette:          # color of added punctuation (periods, #punctX); a chapter
-  default:                     # picks one with punctuation:, otherwise it gets "default"
+punctuation_palette: # color of added punctuation (periods, #punctX)
+  default:
     - "#000000"
   first:
     - "#132740"
   black:
     - '#DD0000'
 
-font_palettes:                 # clip fonts, cycled in order (separately from the colors);
-                               # a chapter picks one with fonts: (font names as for font:).
-                               # "- Font Name: bold" / ": italic" / ": bold italic" sets
-                               # it in that font's own bold / italic
+font_palettes:
   extinction:
     # - Latin Modern Roman: bold         # serif; the book's default font, bold
     # - Latin Modern Roman: bold italic  # serif; every other clip also italic
@@ -138,14 +129,12 @@ font_palettes:                 # clip fonts, cycled in order (separately from th
     - Arial                    # sans-serif; * body text as Windows shows it
     # - Georgia                  # serif; * the titles' fallback when Libertine is missing
     # - DejaVu Sans              # sans-serif; body text as Linux shows it
-  hatch:                       # the Google Fonts from the zip at the top of the repo
-                               # (read from it, no install needed; see font_files: below)
+  hatch:                       # the Google Fonts in fonts/ (no install needed; they're
+                               # copied into each build; see font_files: above)
     - Bitter                   # serif (slab)
     - Quicksand                # sans-serif (rounded)
     - Signika                  # sans-serif
     - Yanone Kaffeesatz        # sans-serif (condensed)
-    # - Noto Sans Mayan Numerals # symbols: Mayan numerals only, so a clip's letters
-    #                            # would print blank (or in the fallback font)
 
 chapters:                      # per chapter: color:, punctuation:, fonts: (palette names
                                # from above), render:, and justified: false (ragged
@@ -172,33 +161,26 @@ chapters:                      # per chapter: color:, punctuation:, fonts: (pale
  
 
 
-renders:                       # control_points: a list of settings the paragraphs are
-                               # interpolated through. The FIRST is the start (before the
-                               # chapter's first clip), the LAST the end (after its last
-                               # clip); the ones in between go, in order, to the chapter's
-                               # #controlpoint lines (#controlpoint alpha = titled "alpha").
-                               # Each can set line_spacing, paragraph_space, margins
-                               # (inner: / outer:), and ease: (the path's shape from that
-                               # point on). A setting a point leaves out keeps following its
-                               # path. Every build prints each chapter's points, md vs
-                               # book.yaml, so you can see what needs to change.
-                               # optional, next to name:
-                               #   ease: cubic       the default path shape (else linear):
-                               #                     linear, ease_in, ease_out, ease_in_out,
-                               #                     cubic, cubic_out, cubic_in_out, sine,
-                               #                     sqrt, expo, there_and_back, jump, or a
-                               #                     formula in x like "x^2 + 3" (rescaled
-                               #                     to run from one point to the next)
-                               #   by_line: true     every paragraph changes line by line, and
-                               #                     the end lands on the last line, not the
-                               #                     last paragraph's first (#nolines opts one out)
-                               # (see FORMATTING.md); python md2pdf.py --debug labels each paragraph
+# Renders
+# control_points: a list of settings the paragraphs are
+# interpolated through.
+# optional, next to name:
+#   ease: cubic       the default path shape (else linear):
+#                     linear, ease_in, ease_out, ease_in_out,
+#                     cubic, cubic_out, cubic_in_out, sine,
+#                     sqrt, expo, there_and_back, jump, or a
+#                     formula in x like "x^2 + 3" (rescaled
+#                     to run from one point to the next)
+#   by_line: true     every paragraph changes line by line, and
+#                     the end lands on the last line, not the
+#                     last paragraph's first (#nolines opts one out)
+renders:  
   - name: normal
   - name: expanding_columns
     control_points:
-      - line_spacing: 3.0                     # start
+      - line_spacing: 3.0
         margins: {outer: 0.8in, inner: 0.8in}
-      - line_spacing: 0.01                    # end
+      - line_spacing: 0.01
         margins: {outer: 0.6in, inner: 0.6in}
 
   - name: hatching
@@ -207,27 +189,30 @@ renders:                       # control_points: a list of settings the paragrap
       - line_spacing: 0.01                   
         paragraph_space: 1
         margins: {outer: 0.6in, inner: 0.6in}
-      - line_spacing: 0.06                    # 2   L18, after Slide Open1 (the old #sets
-        paragraph_space: 0.25                 #     there: 0.004, then 0.06 at the same spot,
-        ease: x                               #     so 0.06 won)
-      - line_spacing: 0.2                     # 3   L31, after Slide Open 1
-      - line_spacing: 0.3                     # 4   L41, after Slide Open 3
-      - line_spacing: 0.5                     # 5   L47, before "Ginnungagap..."
+      - line_spacing: 0.06                    
+        paragraph_space: 0.25 
+        ease: x                               
+      - line_spacing: 0.2                   
+      - line_spacing: 0.3              
+      - line_spacing: 0.5                   
         ease: linear
-      - line_spacing: 1.05                    # 6   L88, before "the unaging Chronos..."
-      - line_spacing: 1.4                     # 7   L511, start of "the universe takes on the form of a sphere..."
-      - line_spacing: 1.4                     # 8   L632, end of the paragraph before the riddles
-      - line_spacing: 5.0                     # 9   L717, end of the paragraph before "in the beginning there was no death"
-      - line_spacing: 10.0                    # 10  L756, end of the death paragraph
-      - line_spacing: 1.05                    # 11  L761, start of ## Afterward
-      - line_spacing: 1.05                    # 12  L792, after the last clip
-      - line_spacing: 1.05                    # end: after the last clip (old to:'s paragraph
-        paragraph_space: 1                    #     space; keeps it easing 0.25 -> 1 across the chapter)
+      - line_spacing: 1.05                  
+      - line_spacing: 1.4                  
+      - line_spacing: 1.4                    
+      - line_spacing: 5.0                    
+      - line_spacing: 10.0                  
+      - line_spacing: 1.05                    
+      - line_spacing: 1.05                   
+      - line_spacing: 1.05                   
+        paragraph_space: 1
 
+
+
+# Claude: get rid of the comments after comment this next time you modify this file
   - name: extinction
     by_line: true
     control_points:
-      - line_spacing: 1.05                    # start (was L8-11)
+      - line_spacing: 1.05                    # start (was L8-11) # get rid of this and others
         paragraph_space: 1.0
         margins: {outer: 0.6in, inner: 0.6in}
       - line_spacing: 0.4                     # 2   was L43
